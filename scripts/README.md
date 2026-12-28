@@ -48,7 +48,9 @@ Perintah untuk memeriksa data ke sumber aslinya (`unduh`, `ekstrak`, `cocokkan`,
 
 | Pesan | Solusi |
 |---|---|
-| `Python ... terlalu lama` | Pasang Python 3.13, minimal 3.11 |
+| `Python ... terlalu lama` | Pasang Python 3.13 atau 3.12 |
+| `pip` gagal memasang `numpy` atau `xgboost` | Versi Python tidak cocok. Pakai 3.13 atau 3.12, bukan 3.11 atau 3.14 |
+| PowerShell menolak menjalankan `activate` | Lewati aktivasi dan panggil langsung `.venv\Scripts\python` sebagai pengganti `python` |
 | `File repo tidak lengkap` | Clone seluruh repositori, jangan mengunduh file satu per satu |
 | `Library Python belum lengkap` | `python -m pip install -r requirements.txt` |
 | `Isi dataset berbeda dari yang dikunci di protokol` | `python -m scripts.collect_data susun` |

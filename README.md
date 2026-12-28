@@ -1,4 +1,4 @@
-# Validasi Antarprovinsi dan Kebocoran Data pada Prediksi Stunting Kabupaten/Kota
+# Validasi Antarprovinsi dan Kebocoran Data dalam Evaluasi Model Machine Learning untuk Prediksi Prevalensi Stunting Kabupaten/Kota di Indonesia
 
 Proyek ini menguji apakah penilaian model machine learning untuk prevalensi stunting berubah ketika model diuji di provinsi yang belum pernah dilihatnya, dan ketika ada variabel bocor di dalam data. Hasilnya ditujukan untuk peneliti dan pembuat kebijakan yang memakai prediksi stunting tingkat kabupaten/kota.
 
@@ -116,7 +116,7 @@ Notebook hanya untuk eksplorasi. Angka paper diambil dari `reports/`.
 
 ## Cara Menjalankan
 
-Prasyarat: Git dan Python 3.13 (minimal 3.11). Tidak perlu GPU. Kalau ada yang kurang, program berhenti dengan pesan `BERHENTI:` berisi penyebab dan cara memperbaikinya.
+Prasyarat: Git dan **Python 3.13 atau 3.12**. Python 3.11 dan 3.14 tidak bisa dipakai, karena sebagian library di `requirements.txt` tidak tersedia untuk versi itu. Mac dengan prosesor Intel juga tidak didukung oleh versi torch yang dipakai, jadi gunakan Kaggle. Tidak perlu GPU. Kalau ada yang kurang, program berhenti dengan pesan `BERHENTI:` berisi penyebab dan cara memperbaikinya.
 
 1. **Clone repositori:**
 ```bash
@@ -153,7 +153,7 @@ Hasil resmi dibuat di Kaggle dengan Python 3.13.18. Buat notebook baru, nyalakan
 !zip -qr /kaggle/working/hasil.zip reports data/processed/oof
 ```
 
-Jalankan dengan **Save Version > Save & Run All**, lalu unduh `hasil.zip`.
+Jalankan dengan **Save Version > Save & Run All**, lalu unduh `hasil.zip`. Kaggle memakai library bawaannya sendiri. Kalau versinya sudah berubah, angkanya bisa sedikit berbeda, dan `reports/ringkasan_hasil.md` akan menyebutkannya.
 
 ## Struktur Direktori
 
@@ -189,7 +189,7 @@ Stunting-Validasi-Antarprovinsi/
 |---|---|
 | Arah proyek: fokus ke paper, notebook hanya untuk eksplorasi, dan aturan pencatatan log | Menulis dan memperbarui log sesuai format yang diminta |
 | Persetujuan protokol, uji plasebo sebagai RQ4, cluster bootstrap, 5 seed MLP, dan uji tuning 30 percobaan | Menyusun draf protokol dan menjelaskan pilihan serta kelemahannya |
-| Keputusan bahwa data harus disusun sepenuhnya oleh kode dan repositori harus bisa dijalankan siapa pun | Menulis sebagian besar kode di `scripts/` dan `run.py`, notebook 01, dan analisis tambahan di notebook 03 |
+| Keputusan bahwa data harus disusun sepenuhnya oleh kode dan repositori harus bisa dijalankan siapa pun | Menulis sebagian besar kode di `scripts/` dan `run.py`, serta membantu pembuatan ketiga notebook |
 | Penyediaan data mentah, serta run notebook dan `run.py` di Kaggle | Mencocokkan data dengan sumber dan memeriksa hasil run |
 | Pemilihan judul untuk diajukan ke dosen | Mengusulkan judul, mencari penelitian terdahulu, serta menulis draf README dan draf teks paper |
 

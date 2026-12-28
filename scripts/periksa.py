@@ -21,8 +21,8 @@ def berhenti(judul, *baris):
 
 
 def repo_dan_library(library=tuple(LIBRARY)):
-    if sys.version_info < (3, 11):
-        berhenti(f"Python {sys.version.split()[0]} terlalu lama.", "Proyek ini memakai Python 3.13.18. Minimal 3.11.",
+    if sys.version_info < (3, 12):
+        berhenti(f"Python {sys.version.split()[0]} terlalu lama.", "Proyek ini memakai Python 3.13.18. Yang didukung: 3.13 dan 3.12.",
                  "Unduh: https://www.python.org/downloads/")
     kurang = [f for f in FILE_REPO if not (AKAR / f).is_file()]
     if kurang:
@@ -30,7 +30,8 @@ def repo_dan_library(library=tuple(LIBRARY)):
                  f"  git clone {REPO}.git", "  cd Stunting-Validasi-Antarprovinsi")
     kurang = [LIBRARY[m] for m in library if importlib.util.find_spec(m) is None]
     if kurang:
-        berhenti("Library Python belum lengkap.", f"Yang kurang: {', '.join(kurang)}", "", "Jalankan dari folder repo:", "  python -m pip install -r requirements.txt")
+        berhenti("Library Python belum lengkap.", f"Yang kurang: {', '.join(kurang)}", "", "Jalankan dari folder repo:", "  python -m pip install -r requirements.txt",
+                 *(["", f"Anda memakai Python {sys.version.split()[0]}. Versi library proyek ini hanya tersedia untuk Python 3.13 dan 3.12."] if sys.version_info >= (3, 14) else []))
 
 
 def baca_sumber():
