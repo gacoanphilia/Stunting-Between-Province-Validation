@@ -1,41 +1,41 @@
-# Pengaturan pipeline. Isinya mengikuti configs/protokol.md.
-# Jangan diubah setelah hasil keluar. Setiap perubahan dicatat di bagian 10 protokol.
+# Pipeline settings, following configs/protokol.md.
+# Do not change after results are known. Every change is recorded in section 10 of the protocol.
 
 seed = 42
 
 [data]
-nama_file = "stunting_kabkota_gabungan_2022_2023_2024.csv"
+file_name = "stunting_kabkota_gabungan_2022_2023_2024.csv"
 md5 = "32e51e696a4fc488fc3c0685a380d6c6"
 target = "stunting_pct"
-grup = "province_bps34"
-x_kabkota = ["penduduk_miskin", "rata_lama_sekolah", "pengeluaran_per_kapita", "air_minum_layak", "sanitasi_layak"]
-x_provinsi = [
+group = "province_bps34"
+x_district = ["penduduk_miskin", "rata_lama_sekolah", "pengeluaran_per_kapita", "air_minum_layak", "sanitasi_layak"]
+x_province = [
   "prov_imunisasi_dasar_lengkap", "prov_persalinan_nakes_faskes", "prov_kb_modern", "prov_asi_eksklusif", "prov_mp_asi",
   "prov_ketidakcukupan_pangan_pou", "prov_apk_paud", "prov_kepemilikan_jkn", "prov_penerima_bansos_pangan",
 ]
-# Hanya untuk RQ2 (uji kebocoran). Tidak pernah menjadi X di model utama.
-bocor = ["wasting_pct_DO_NOT_USE_AS_X", "underweight_pct_DO_NOT_USE_AS_X"]
+# Only for RQ2 (leakage test). Never predictors in the main models.
+leaky = ["wasting_pct_DO_NOT_USE_AS_X", "underweight_pct_DO_NOT_USE_AS_X"]
 
-[validasi]
-lipatan = 5
-ulangan = 3
+[validation]
+folds = 5
+repeats = 3
 
 [model]
-pasangan = ["Ridge", "XGBoost"]   # (linear, pohon)
-percobaan = 8
-seed_mlp = [42, 43, 44, 45, 46]
+pair = ["Ridge", "XGBoost"]   # (linear, tree)
+trials = 8
+mlp_seeds = [42, 43, 44, 45, 46]
 
-[uji]
+[inference]
 bootstrap = 5000
-plasebo = 20
-seed_plasebo_awal = 1000
+placebo = 20
+placebo_first_seed = 1000
 
-[sensitivitas]
-percobaan_tuning = 30
-jumlah_seed = 10
-tetangga = [0, 1, 2, 4, 8]
-min_kabkota = 12
-ulangan_tetangga = 10
+[sensitivity]
+tuning_trials = 30
+n_seeds = 10
+neighbours = [0, 1, 2, 4, 8]
+min_districts = 12
+neighbour_repeats = 10
 
-[eksploratif]
-alpha = 0.10                      # interval prediksi 90%
+[exploratory]
+alpha = 0.10                      # 90% prediction interval
