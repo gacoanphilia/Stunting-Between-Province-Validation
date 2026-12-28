@@ -29,36 +29,48 @@ Pencocokan di atas memakai skrip lama di arsip, bukan `scripts/collect_data.py`.
 | SSGI 2022 | https://www.badankebijakan.kemkes.go.id/repositori/id/eprint/4855/ |
 | SKI 2023 | https://www.badankebijakan.kemkes.go.id/ski-2023-dalam-angka/ |
 
-## Susunan file mentah
+## Cara mendapatkan data
 
-Taruh isi folder `4_data_mentah` dari arsip lama ke `data/raw/`. Folder ini tidak ikut ke GitHub.
+Jalankan ini dulu. Script menampilkan data yang sudah ada, yang kurang, di mana menaruhnya, dan tautannya:
+
+```
+python -m scripts.collect_data
+```
+
+### Untuk menjalankan analisis: cukup satu file
+`run.py` dan ketiga notebook hanya membutuhkan dataset akhir `stunting_kabkota_gabungan_2022_2023_2024.csv` (MD5 `32e51e696a4fc488fc3c0685a380d6c6`).
+
+- **Tautan unduh:** belum tersedia, sedang disiapkan di Kaggle. Sementara ini, minta lewat [Issues](https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi/issues).
+- **Di komputer:** simpan di `data/raw/`. **Di Kaggle:** pasang lewat Add Input.
+- Jangan buka lalu simpan ulang di Excel, karena isinya bisa berubah dan `run.py` akan menolaknya.
+
+### Untuk memeriksa asal data (tidak wajib)
+Data sumber memeriksa isi dataset akhir. **Script ini tidak menyusun ulang dataset akhir dari nol**, karena skrip penyusun awalnya tidak tersimpan.
 
 ```
 data/raw/
-├── stunting_kabkota_gabungan_2022_2023_2024.csv   dataset akhir, MD5 32e51e696a4fc488fc3c0685a380d6c6
-├── BPS_2022/   5 file CSV
-├── BPS_2023/   5 file CSV
-└── teks_sumber/
-    ├── Laporan_IKPS_2022_2023.txt
-    ├── Buku_Saku_SSGI_2022.txt
-    └── SKI_2023.txt      belum ada di arsip. Buat dari PDF: pdftotext -layout <pdf> SKI_2023.txt
+├── stunting_kabkota_gabungan_2022_2023_2024.csv
+├── BPS_2022/      5 CSV dari situs BPS
+├── BPS_2023/      5 CSV dari situs BPS
+└── teks_sumber/   3 file teks dari PDF resmi
 ```
 
-Lalu jalankan:
+| Data | Cara mendapatkannya |
+|---|---|
+| Tabel BPS, lewat browser | Buka tautan di atas, pilih tahun, unduh CSV. Jangan mengganti isinya |
+| Tabel BPS, lewat script | `python -m scripts.collect_data unduh`. Perlu kunci gratis dari https://webapi.bps.go.id/developer/ |
+| `SKI_2023.txt` | Unduh PDF, lalu `pdftotext -layout <pdf> SKI_2023.txt` |
+| `Laporan_IKPS_2022_2023.txt` dan `Buku_Saku_SSGI_2022.txt` | Teks PDF yang dipakai kelompok. Alat konversinya tidak tercatat. `pdftotext` boleh dicoba, tetapi belum diuji untuk dua file ini |
+
+Setelah file ada:
 
 ```
-python -m scripts.collect_data ekstrak
-python -m scripts.collect_data cocokkan
-python -m scripts.collect_data catat
+python -m scripts.collect_data ekstrak      baca semua sumber yang ada
+python -m scripts.collect_data cocokkan     bandingkan dengan dataset akhir
+python -m scripts.collect_data catat        catat ukuran dan MD5 file mentah
 ```
 
-Mengunduh ulang X dari BPS bersifat opsional. Perlu kunci gratis dari https://webapi.bps.go.id/developer/ yang disimpan di variabel lingkungan `BPS_API_KEY`:
-
-```
-python -m scripts.collect_data unduh --tahun 2022 2023
-```
-
-BPS bisa merevisi tabelnya, jadi hasil unduhan baru mungkin berbeda dari dataset akhir. Dataset akhir tetap yang dikunci di protokol.
+BPS bisa merevisi tabelnya, jadi unduhan baru mungkin berbeda dari dataset akhir. Yang dipakai di paper tetap dataset akhir.
 
 ## Yang harus dilengkapi kelompok
 
@@ -70,6 +82,7 @@ BPS bisa merevisi tabelnya, jadi hasil unduhan baru mungkin berbeda dari dataset
 ## Batasan data
 
 - 22 daerah NTT pada 2022 adalah hasil prediksi, bukan survei, sehingga dikeluarkan dari analisis 2022.
+- Selain NTT, 6 kabupaten tidak didata pada SSGI 2022 karena alasan keamanan ([paparan Kemenkes, 3 Februari 2023](https://journal.ummat.ac.id/journals/9/articles/17596/supp/17596-57363-1-SP.pdf)). Namanya tidak disebut, sedangkan Buku Saku tetap memuat angkanya. Jadi 4 sampai 6 dari 490 daerah pada 2022 mungkin bukan hasil survei langsung.
 - Puncak dan Puncak Jaya tidak masuk 2022 karena label grafiknya ganda.
 - 15 daerah tidak punya Y 2023, dan 13 di antaranya di wilayah Papua.
 - SSGI (2022) dan SKI (2023) adalah survei berbeda. Naik-turun antartahun tidak ditafsirkan.

@@ -1,41 +1,40 @@
-"""Pengambilan data sumber dan pencocokannya dengan dataset akhir. Terpisah dari analisis: run.py tidak memanggil file ini.
+"""Memeriksa, mengambil, dan mencocokkan data sumber. Terpisah dari analisis: run.py tidak memanggil file ini.
 
-    python -m scripts.collect_data unduh --tahun 2022 2023    unduh 5 X kab/kota lewat WebAPI BPS (perlu BPS_API_KEY)
-    python -m scripts.collect_data ekstrak                    baca CSV BPS, teks IKPS, SSGI, dan SKI di data/raw/
-    python -m scripts.collect_data cocokkan                   bandingkan hasil ekstrak dengan dataset akhir
-    python -m scripts.collect_data catat                      catat ukuran dan MD5 semua file mentah
+Mulai dari sini. Tanpa perintah pun, script menampilkan data yang sudah ada, yang kurang, dan tautannya:
 
-File yang dibaca (data/raw/):
-    BPS_2022/*.csv, BPS_2023/*.csv      ekspor tabel dari situs BPS, satu file per indikator
-    BPS_API_2022/, BPS_API_2023/        hasil perintah 'unduh'. Dipakai kalau folder ekspor di atas tidak ada
-    teks_sumber/Laporan_IKPS_2022_2023.txt, Buku_Saku_SSGI_2022.txt, SKI_2023.txt
-        teks dari PDF resmi. SKI dibuat dengan: pdftotext -layout ski2023.pdf SKI_2023.txt
+    python -m scripts.collect_data
 
-Script ini tidak pernah menimpa dataset akhir. Asal data dicatat di data/SUMBER_DATA.md.
+Perintah lain:
+    python -m scripts.collect_data unduh       unduh 5 X kab/kota lewat WebAPI BPS (perlu kunci gratis, lihat pesannya)
+    python -m scripts.collect_data ekstrak     baca CSV BPS dan teks IKPS, SSGI, SKI di data/raw/
+    python -m scripts.collect_data cocokkan    bandingkan hasil ekstrak dengan dataset akhir
+    python -m scripts.collect_data catat       catat ukuran dan MD5 semua file mentah
+
+Script ini tidak pernah menimpa dataset akhir. Daftar data dan tautannya ada di data/sumber.toml, penjelasannya di data/SUMBER_DATA.md.
 """
 import argparse
 import csv
 import json
 import os
 import re
+import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-import pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # supaya "python scripts/collect_data.py" juga bisa
+from scripts import periksa  # noqa: E402
 
-from .preprocess import AKAR, baca_config, cari_data, md5_file
+periksa.repo_dan_library(("numpy", "pandas"))
+import pandas as pd  # noqa: E402
+
+from scripts.preprocess import AKAR, md5_file  # noqa: E402
 
 MENTAH, HASIL = AKAR / "data" / "raw", AKAR / "data" / "processed" / "sumber"
-TABEL = "https://www.bps.go.id/id/statistics-table/2/"
-# Nomor variabel diambil dari kode di URL tabel BPS (base64), misalnya NjIxIzI= berarti 621#2.
-BPS = {
-    "penduduk_miskin": (621, "penduduk_miskin", TABEL + "NjIxIzI=/persentase-penduduk-miskin-p0-menurut-kabupaten-kota-persen.html"),
-    "rata_lama_sekolah": (415, "lama_sekolah", TABEL + "NDE1IzI=/-metode-baru--rata-rata-lama-sekolah.html"),
-    "pengeluaran_per_kapita": (416, "pengeluaran_per_kapita", TABEL + "NDE2IzI=/-metode-baru--pengeluaran-per-kapita-disesuaikan.html"),
-    "air_minum_layak": (2830, "air_minum_layak", TABEL + "MjgzMCMy/persentase-rumah-tangga-yang-memiliki-akses-terhadap-sumber-air-minum-layak-menurut-kabupaten-kota.html"),
-    "sanitasi_layak": (2748, "sanitasi_layak", TABEL + "Mjc0OCMy/6-2-1-persentase-rumah-tangga-yang-memiliki-akses-terhadap-sanitasi-layak-menurut-kabupaten-kota-persen.html"),
-}
+KOLOM_BPS = {b["kolom"]: b for b in periksa.baca_sumber()["bps"]}
+KUNCI_API = "https://webapi.bps.go.id/developer/"
 IKPS = {
     "Imunisasi": "prov_imunisasi_dasar_lengkap",
     "Penolong persalinan oleh tenaga kesehatan di fasilitas kesehatan": "prov_persalinan_nakes_faskes",
@@ -78,24 +77,79 @@ def kunci_buku(nama):
     return ALIAS_BUKU.get(s, s)
 
 
+# ---------------------------------------------------------------- status
+def status():
+    """Apa yang sudah ada, apa yang kurang, di mana menaruhnya, dan tautannya."""
+    p, d = periksa.cari_dataset(), periksa.baca_sumber()["dataset"]
+    print("\n1. DATASET AKHIR (cukup ini untuk menjalankan run.py dan notebook)\n")
+    if p and md5_file(p) == d["md5"]:
+        print(f"   [ADA]    {p}")
+    elif p:
+        print(f"   [BEDA]   {p}\n            Isinya tidak sama dengan yang dikunci di protokol. Pakai file aslinya.")
+    else:
+        print(f"   [KURANG] {d['file']}\n")
+        print("\n".join("            " + x if x else "" for x in periksa.cara_mendapat_dataset()[:-2]))
+    print("\n2. DATA SUMBER (hanya untuk memeriksa asal data, tidak wajib untuk run.py)")
+    print("   Semua lokasi di bawah ada di dalam folder data/raw/\n")
+    daftar, grup = periksa.daftar_mentah(), {}
+    for nama, lokasi, ada, md5, tautan in daftar:
+        grup.setdefault(tautan, []).append((nama, lokasi, ada, md5))
+    kurang = sum(ada is None for _, _, ada, _, _ in daftar)
+    for tautan, isi in grup.items():
+        for nama, _, ada, md5 in isi:
+            sama = "" if ada is None or md5 is None or "BPS_API" in str(ada) else " (sama dengan file kelompok)" if md5_file(ada) == md5 else " (isinya beda dari file kelompok)"
+            print(f"   [{'KURANG' if ada is None else 'ADA'}]".ljust(12) + nama + sama)
+        if any(ada is None for _, _, ada, _ in isi):
+            print("            Taruh di : " + "\n                       ".join(lokasi for _, lokasi, ada, _ in isi if ada is None))
+            print(f"            Unduh di : {tautan}\n")
+    print(f"\n   {len(daftar) - kurang} dari {len(daftar)} data sumber sudah ada.")
+    if kurang:
+        print("   Tabel BPS bisa diunduh sekaligus: python -m scripts.collect_data unduh")
+        print("   File teks (.txt) adalah isi PDF resmi. Cara membuatnya ada di data/SUMBER_DATA.md.")
+    if kurang < len(daftar):
+        print("   Berikutnya: python -m scripts.collect_data ekstrak")
+
+
 # ---------------------------------------------------------------- unduh (WebAPI BPS)
 def unduh(tahun_dipilih):
-    """Kunci API gratis dari https://webapi.bps.go.id/developer/. Simpan di variabel lingkungan BPS_API_KEY, jangan di kode."""
-    kunci = os.environ.get("BPS_API_KEY")
+    """Kunci dibaca dari variabel lingkungan BPS_API_KEY dan tidak pernah ditampilkan."""
+    kunci = os.environ.get("BPS_API_KEY", "").strip()
     if not kunci:
-        raise SystemExit("BPS_API_KEY belum diisi. Daftar di https://webapi.bps.go.id/developer/ lalu isi variabel lingkungan itu.")
+        periksa.berhenti("Kunci WebAPI BPS belum diisi.", f"1. Daftar gratis di {KUNCI_API}", "2. Isi kuncinya di terminal yang sama:",
+                         '     Windows PowerShell : $env:BPS_API_KEY = "kunci-anda"', '     Windows CMD        : set BPS_API_KEY=kunci-anda',
+                         '     Mac atau Linux     : export BPS_API_KEY="kunci-anda"', "3. Jalankan lagi: python -m scripts.collect_data unduh", "",
+                         "Tanpa kunci, unduh CSV-nya lewat browser. Tautannya: python -m scripts.collect_data status")
     for tahun in tahun_dipilih:
         folder = MENTAH / f"BPS_API_{tahun}"
-        folder.mkdir(parents=True, exist_ok=True)
-        for kolom, (var, _, _) in BPS.items():
-            url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var}/th/{tahun - 1900}/key/{kunci}"
-            with urllib.request.urlopen(url, timeout=60) as r:
-                isi = json.load(r)
-            baris = urai_api(isi, var, tahun)
+        for kolom, b in KOLOM_BPS.items():
+            isi = panggil_api(b["var"], tahun, kunci, b["tautan"])
+            try:
+                baris = urai_api(isi, b["var"], tahun)
+            except (RuntimeError, KeyError, TypeError) as e:
+                periksa.berhenti(f"Jawaban BPS untuk '{b['nama']}' {tahun} tidak bisa dibaca.", f"Rincian: {e}", "",
+                                 "Unduh manual lewat browser:", f"  {b['tautan']}", f"lalu simpan CSV-nya di data/raw/BPS_{tahun}/")
+            folder.mkdir(parents=True, exist_ok=True)
             (folder / f"{kolom}.json").write_text(json.dumps(isi, ensure_ascii=False), encoding="utf-8")
             baris.to_csv(folder / f"{kolom}.csv", index=False)
             print(f"{tahun} {kolom}: {baris['nilai'].notna().sum()} nilai")
             time.sleep(1)
+    print("\nSelesai. Berikutnya: python -m scripts.collect_data ekstrak")
+
+
+def panggil_api(var, tahun, kunci, tautan):
+    url = f"https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/0000/var/{var}/th/{tahun - 1900}/key/{kunci}"
+    manual = ["", "Alternatif, unduh lewat browser:", f"  {tautan}", f"lalu simpan CSV-nya di data/raw/BPS_{tahun}/"]
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        sebab = f"Kunci API ditolak. Cek kuncinya di {KUNCI_API}" if e.code in (401, 403) else "Server BPS menolak permintaan. Coba lagi nanti."
+        periksa.berhenti(f"WebAPI BPS menjawab dengan kode {e.code}.", sebab, *manual)
+    except (urllib.error.URLError, TimeoutError) as e:
+        periksa.berhenti("Tidak bisa terhubung ke WebAPI BPS.", f"Rincian: {getattr(e, 'reason', e)}",
+                         "Cek koneksi internet. Di Kaggle, nyalakan Internet di pengaturan notebook.", *manual)
+    except json.JSONDecodeError:
+        periksa.berhenti("Jawaban WebAPI BPS bukan JSON.", "Situs BPS mungkin sedang gangguan atau memblokir permintaan otomatis.", *manual)
 
 
 def urai_api(isi, var, tahun):
@@ -115,15 +169,17 @@ def urai_api(isi, var, tahun):
 # ---------------------------------------------------------------- ekstrak
 def baca_bps(tahun):
     """Lima X kab/kota. Baris nama provinsi (huruf besar semua) dibuang."""
-    ekspor, api, semua = MENTAH / f"BPS_{tahun}", MENTAH / f"BPS_API_{tahun}", []
-    for kolom, (_, kata, _) in BPS.items():
-        if ekspor.is_dir():
-            cocok = [p for p in ekspor.glob("*.csv") if kata in re.sub(r"[^a-z]+", "_", p.name.lower())]
-            if len(cocok) != 1:
-                raise FileNotFoundError(f"{ekspor.name}: harus ada tepat satu file '{kata}', ditemukan {len(cocok)}")
-            d = pd.read_csv(cocok[0], skiprows=3, header=None, usecols=[0, 1], names=["nama", "nilai"])
+    semua = []
+    for kolom, b in KOLOM_BPS.items():
+        ekspor, api = periksa.file_bps(b["kata"], tahun), MENTAH / f"BPS_API_{tahun}" / f"{kolom}.csv"
+        if len(ekspor) > 1:
+            raise ValueError(f"ada {len(ekspor)} file untuk '{b['kata']}' di BPS_{tahun}/. Sisakan satu.")
+        if ekspor:
+            d = pd.read_csv(ekspor[0], skiprows=3, header=None, usecols=[0, 1], names=["nama", "nilai"])
+        elif api.is_file():
+            d = pd.read_csv(api)
         else:
-            d = pd.read_csv(api / f"{kolom}.csv")
+            raise FileNotFoundError(f"'{b['nama']}' {tahun} belum ada. Taruh di data/raw/BPS_{tahun}/. Unduh di: {b['tautan']}")
         d = d[d["nama"].notna()]
         d = d[~d["nama"].str.strip().str.isupper()]
         d = d.assign(nilai=pd.to_numeric(d["nilai"], errors="coerce"), kunci=d["nama"].map(kunci_bps))
@@ -205,32 +261,42 @@ def baca_ski2023(teks):
 
 
 def ekstrak():
+    """Setiap sumber dibaca terpisah: satu yang gagal tidak menghentikan yang lain."""
+    teks = {t["id"]: t for t in periksa.baca_sumber()["teks"]}
+    baca_teks = {"ikps": baca_ikps, "ssgi_2022": baca_ssgi2022, "ski_2023": baca_ski2023}
+    minimal = {"ikps": 68, "ssgi_2022": 490, "ski_2023": 499}
     HASIL.mkdir(parents=True, exist_ok=True)
-    teks, ada = MENTAH / "teks_sumber", 0
-    for tahun in (2022, 2023):
-        if (MENTAH / f"BPS_{tahun}").is_dir() or (MENTAH / f"BPS_API_{tahun}").is_dir():
-            d = baca_bps(tahun)
-            d.to_csv(HASIL / f"bps_{tahun}.csv", index=False)
-            print(f"bps_{tahun}: {len(d)} daerah")
-            ada += 1
-    for nama, file, f in [("ikps", "Laporan_IKPS_2022_2023.txt", baca_ikps), ("ssgi_2022", "Buku_Saku_SSGI_2022.txt", baca_ssgi2022),
-                          ("ski_2023", "SKI_2023.txt", baca_ski2023)]:
-        if (teks / file).is_file():
-            d = f((teks / file).read_text(encoding="utf-8"))
-            d.to_csv(HASIL / f"{nama}.csv", index=False)
-            print(f"{nama}: {len(d)} baris")
-            ada += 1
-        else:
-            print(f"{nama}: dilewati, {file} tidak ada di data/raw/teks_sumber/")
-    if not ada:
-        raise SystemExit("Tidak ada file mentah di data/raw/. Lihat data/SUMBER_DATA.md.")
+    ok, gagal = 0, 0
+    for nama in ("bps_2022", "bps_2023", *baca_teks):
+        try:
+            if nama.startswith("bps"):
+                d = baca_bps(int(nama[-4:]))
+            else:
+                p = MENTAH / teks[nama]["file"]
+                if not p.is_file():
+                    raise FileNotFoundError(f"{teks[nama]['file']} belum ada di data/raw/. Sumber: {teks[nama]['tautan']}")
+                d = baca_teks[nama](p.read_text(encoding="utf-8"))
+        except FileNotFoundError as e:
+            print(f"[DILEWATI] {nama}: {e}")
+            continue
+        except Exception as e:
+            gagal += 1
+            print(f"[GAGAL]    {nama}: isi file tidak sesuai format yang dikenali ({type(e).__name__}: {e})\n"
+                  "           Cara membuat file teks ada di data/SUMBER_DATA.md. Tabel BPS harus CSV asli dari situs, bukan hasil simpan ulang Excel.")
+            continue
+        d.to_csv(HASIL / f"{nama}.csv", index=False)
+        ok += 1
+        kurang = f" PERINGATAN: biasanya minimal {minimal[nama]}. Cek hasil konversi PDF." if len(d) < minimal.get(nama, 0) else ""
+        print(f"[SELESAI]  {nama}: {len(d)} baris.{kurang}")
+    if not ok:
+        periksa.berhenti("Belum ada data sumber yang bisa dibaca.", "Lihat daftar yang kurang dan tautannya:", "  python -m scripts.collect_data status")
+    print(f"\n{ok} sumber terbaca, {gagal} gagal. Hasilnya di data/processed/sumber/. Berikutnya: python -m scripts.collect_data cocokkan")
 
 
 # ---------------------------------------------------------------- cocokkan
 def cocokkan(path=None):
     """Berapa nilai di dataset akhir yang sama dengan sumbernya. NTT 2022 dilewati karena tidak ada di Buku Saku."""
-    cfg = baca_config()
-    p = cari_data(cfg, path)
+    p = periksa.dataset(path)
     semua, ringkas, beda = pd.read_csv(p), [], []
 
     def bandingkan(sumber, tahun, akhir, asal, kolom):
@@ -249,7 +315,7 @@ def cocokkan(path=None):
 
     for tahun in (2022, 2023):
         if (f := HASIL / f"bps_{tahun}.csv").is_file():
-            bandingkan("BPS", tahun, akhir(tahun, kunci_bps), pd.read_csv(f), list(BPS))
+            bandingkan("BPS", tahun, akhir(tahun, kunci_bps), pd.read_csv(f), list(KOLOM_BPS))
         if (f := HASIL / "ikps.csv").is_file():
             d = pd.read_csv(f)
             d = d[d["tahun"] == tahun].drop(columns="tahun").assign(kunci=lambda x: x["provinsi"].map(huruf))
@@ -261,7 +327,7 @@ def cocokkan(path=None):
     if (f := HASIL / "ski_2023.csv").is_file():
         bandingkan("SKI", 2023, akhir(2023, kunci_buku), pd.read_csv(f), ["stunting_pct", "stunting_ci_lo", "stunting_ci_hi"])
     if not ringkas:
-        raise SystemExit("Belum ada hasil ekstrak. Jalankan: python -m scripts.collect_data ekstrak")
+        periksa.berhenti("Belum ada hasil ekstrak.", "Jalankan dulu: python -m scripts.collect_data ekstrak")
     r = pd.DataFrame(ringkas)
     r.to_csv(HASIL / "cek_sumber.csv", index=False)
     pd.DataFrame(beda, columns=["sumber", "tahun", "kolom", "daerah", "dataset_akhir", "di_sumber"]).to_csv(HASIL / "cek_sumber_beda.csv", index=False)
@@ -284,15 +350,16 @@ def catat():
         baris.append({"file": nama, "ukuran_byte": p.stat().st_size, "md5": md5, "dicatat_wib": r.get("dicatat_wib") or kini,
                       "tanggal_unduh": r.get("tanggal_unduh", ""), "pengunduh": r.get("pengunduh", "")})
     if not baris:
-        raise SystemExit("data/raw/ masih kosong.")
+        periksa.berhenti("Folder data/raw/ masih kosong.", "Lihat yang dibutuhkan: python -m scripts.collect_data status")
     pd.DataFrame(baris).to_csv(tujuan, index=False, encoding="utf-8-sig")
     print(f"{len(baris)} file dicatat di data/manifest_mentah.csv. Isi kolom tanggal_unduh dan pengunduh secara manual.")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    s = p.add_subparsers(dest="perintah", required=True)
-    s.add_parser("unduh").add_argument("--tahun", nargs="+", type=int, default=[2022, 2023])
+    s = p.add_subparsers(dest="perintah")
+    s.add_parser("status")
+    s.add_parser("unduh").add_argument("--tahun", nargs="+", type=int, choices=[2022, 2023], default=[2022, 2023])
     s.add_parser("ekstrak")
     s.add_parser("cocokkan").add_argument("--data")
     s.add_parser("catat")
@@ -302,7 +369,7 @@ def main():
     elif a.perintah == "cocokkan":
         cocokkan(a.data)
     else:
-        {"ekstrak": ekstrak, "catat": catat}[a.perintah]()
+        {None: status, "status": status, "ekstrak": ekstrak, "catat": catat}[a.perintah]()
 
 
 if __name__ == "__main__":
