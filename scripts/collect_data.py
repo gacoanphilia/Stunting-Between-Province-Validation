@@ -289,16 +289,18 @@ def baca_ssgi2022(teks):
 
 
 def baca_ski2023(teks):
-    """Stunting dan CI 95% dari Tabel 15.1-15.38 SKI 2023. Wasting dan underweight tidak dibaca di sini."""
+    """Stunting dan CI 95%, wasting, underweight, dan N tertimbang dari Tabel 15.1-15.38 SKI 2023."""
     lines = teks.split("\n")
     awal = [i for i, b in enumerate(lines) if re.search(r"Tabel 15\. ?1 Prevalensi", b)]
-    pola = re.compile(r"^\s*([A-Za-z][A-Za-z .'=-]*?)\s+(\d{1,2},\d)(?:\*\*|\*)?\s+(\d{1,2}(?:,\d)?)\s*-\s*(\d{1,2}(?:,\d)?)\b")
+    persen = r"(\d{1,2}(?:,\d)?)\**\s+(\d{1,2}(?:,\d)?)\s*-\s*(\d{1,3}(?:,\d)?)\**\s+"  # angka, lalu CI. Bintang = RSE > 25%
+    pola = re.compile(r"^\s*([A-Za-z][A-Za-z .'=-]*?)\s+" + persen * 4 + r"([\d.]+)\**\s*$")
     baris = []
     for b in lines[awal[-1]:]:  # kemunculan terakhir = tabelnya, bukan daftar tabel di depan buku
         m = pola.match(b)
-        if m and not m.group(1).isupper() and not m.group(1).lower().startswith("tabel"):
+        if m and not m.group(1).isupper():
             baris.append({"kunci": kunci_buku(m.group(1)), "stunting_pct": angka(m.group(2)), "stunting_ci_lo": angka(m.group(3)),
-                          "stunting_ci_hi": angka(m.group(4))})
+                          "stunting_ci_hi": angka(m.group(4)), WASTING: angka(m.group(5)), UNDERWEIGHT: angka(m.group(8)),
+                          "n_weighted": int(m.group(14).replace(".", ""))})
     return pd.DataFrame(baris).drop_duplicates("kunci")
 
 
@@ -367,7 +369,7 @@ def cocokkan(path=None):
         a = akhir(2022, kunci_buku)
         bandingkan("SSGI", 2022, a[a["y_prediksi"] != 1], pd.read_csv(f), ["stunting_pct", WASTING, UNDERWEIGHT])
     if (f := HASIL / "ski_2023.csv").is_file():
-        bandingkan("SKI", 2023, akhir(2023, kunci_buku), pd.read_csv(f), ["stunting_pct", "stunting_ci_lo", "stunting_ci_hi"])
+        bandingkan("SKI", 2023, akhir(2023, kunci_buku), pd.read_csv(f), ["stunting_pct", "stunting_ci_lo", "stunting_ci_hi", WASTING, UNDERWEIGHT, "n_weighted"])
     if not ringkas:
         periksa.berhenti("Belum ada hasil ekstrak.", "Jalankan dulu: python -m scripts.collect_data ekstrak")
     r = pd.DataFrame(ringkas)

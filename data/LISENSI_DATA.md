@@ -17,6 +17,6 @@ Ketentuan BPS dibaca pada 28 dan 29 Desember 2026 di situs BPS Kabupaten Aceh Ut
 3. Sebutkan perubahan yang dilakukan. Di repositori ini, ejaan nama daerah disamakan dan tabel digabung per kabupaten/kota dan tahun.
 4. Ikuti ketentuan yang paling ketat kalau memakai dataset gabungan, karena isinya berasal dari ketiga sumber di atas.
 
-**Tanggal akses tabel BPS oleh kelompok:** [diisi]
+**Tanggal akses tabel BPS oleh kelompok:** pertama kali pada 5 Desember 2026.
 
 *Catatan ini dibuat untuk membantu pengguna, bukan nasihat hukum.*

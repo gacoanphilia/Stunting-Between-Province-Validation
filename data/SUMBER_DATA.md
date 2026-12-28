@@ -6,16 +6,18 @@ Catatan ini untuk bagian Data di paper. Terakhir diperbarui 29-12-2026.
 
 **Ini bukan web scraping.** X kab/kota diunduh sebagai tabel dari situs BPS. Y dan X provinsi dibaca dari PDF resmi yang diubah menjadi teks. Tulis di paper: "data sekunder yang diunduh dari tabel BPS dan diekstrak dari laporan resmi Kemenkes dan BPS".
 
-| Data | Tahun | Sumber | Cara | Hasil pencocokan dengan sumber (28-12-2026) |
+| Data | Tahun | Sumber | Cara | Hasil pencocokan dengan sumber |
 |---|---|---|---|---|
 | Y stunting, wasting, underweight | 2022 | Buku Saku SSGI 2022, Kemenkes | Teks PDF, grafik per provinsi | 490 dari 490 daerah non-NTT sama |
-| Y stunting dan CI 95% | 2023 | SKI 2023 Dalam Angka, Tabel 15.1-15.38, Kemenkes | Teks PDF | 499 dari 499 sama |
+| Y stunting dan CI 95%, wasting, underweight, N tertimbang | 2023 | SKI 2023 Dalam Angka (Revisi I), Tabel 15.1-15.38, Kemenkes | Teks PDF | 499 dari 499 sama, tiap kolom |
 | 5 X kab/kota | 2022 | Tabel BPS (di bawah) | Unduh CSV | 512 dari 512 sama, tiap variabel |
 | 5 X kab/kota | 2023 | Tabel BPS (di bawah) | Unduh CSV | 499 dari 499 sama, tiap variabel |
 | 5 X kab/kota | 2024 | Tabel BPS (di bawah) | Unduh CSV | 412 dari 412 sama, tiap variabel |
 | 9 X provinsi | 2022 dan 2023 | Laporan IKPS 2022-2023, Lampiran 2.1-2.34, BPS No. 04200.24024 | Teks PDF, kolom Estimasi | 306 dari 306 nilai sama, tiap tahun |
 
-Semua baris kecuali Y 2023 sudah dicocokkan ulang dengan `scripts/collect_data.py` memakai file mentah kelompok, dan tidak ada nilai yang berbeda. Pencocokan Y 2023 memakai skrip lama di arsip.
+Semua baris dicocokkan dengan `scripts/collect_data.py` memakai file sumber: Y 2023 pada 29 Desember 2026, yang lain pada 28 Desember 2026. Tidak ada nilai yang berbeda.
+
+Data pertama kali diakses kelompok pada 5 Desember 2026.
 
 ## Tautan
 
@@ -58,7 +60,7 @@ data/
 | 5 X kab/kota 2022, 2023, 2024 | Ya, dari CSV BPS |
 | 9 X provinsi 2022 dan 2023 | Ya, dari teks Laporan IKPS |
 | Stunting, wasting, underweight 2022, 490 daerah non-NTT | Ya, dari teks Buku Saku SSGI 2022 |
-| Stunting, CI, wasting, underweight, N 2023 | **Belum.** Disalin dari dataset kelompok. Stunting dan CI pernah dicocokkan dengan PDF SKI (499 dari 499 sama), wasting dan underweight belum |
+| Stunting, CI, wasting, underweight, N 2023 | Ya, dari teks SKI 2023. Teksnya tidak diunggah |
 | NTT 2022, ketidakcukupan pangan kab/kota, dan semua Y 2024 | **Belum.** Disalin dari dataset kelompok. Tidak dipakai di analisis utama |
 
 ### Memeriksa ulang ke sumber aslinya (tidak wajib)
@@ -78,16 +80,11 @@ python -m scripts.collect_data catat        catat ukuran dan MD5 file mentah
 
 Data tidak termasuk lisensi MIT. Ketentuan BPS dan Kementerian Kesehatan ada di [`LISENSI_DATA.md`](LISENSI_DATA.md).
 
-## Yang harus dilengkapi kelompok
-
-1. **Tanggal akses** tabel BPS dan nama pengunduhnya: tidak tercatat, padahal diminta ketentuan BPS. Isi di `data/manifest_mentah.csv` (dibuat oleh `catat`).
-2. **Teks SKI 2023**, supaya target 2023 juga dibaca langsung oleh kode.
-3. **Wasting dan underweight 2023** dicocokkan ke SKI.
-
 ## Batasan data
 
 - 22 daerah NTT pada 2022 adalah hasil prediksi, bukan survei, sehingga dikeluarkan dari analisis 2022.
 - Selain NTT, 6 kabupaten tidak didata pada SSGI 2022 karena alasan keamanan ([paparan Kemenkes, 3 Februari 2023](https://journal.ummat.ac.id/journals/9/articles/17596/supp/17596-57363-1-SP.pdf)). Namanya tidak disebut, sedangkan Buku Saku tetap memuat angkanya. Jadi 4 sampai 6 dari 490 daerah pada 2022 mungkin bukan hasil survei langsung.
 - Puncak dan Puncak Jaya tidak masuk 2022 karena label grafiknya ganda.
-- 15 daerah tidak punya Y 2023, dan 13 di antaranya di wilayah Papua.
+- 15 daerah tidak punya Y 2023, dan 13 di antaranya di wilayah Papua. SKI menulisnya N/A karena tingkat responsnya di bawah 70%.
+- SKI menandai estimasi yang kurang presisi (RSE di atas 25%): 3 daerah untuk stunting, 36 untuk wasting, dan 9 untuk underweight. Semuanya tetap dipakai.
 - SSGI (2022) dan SKI (2023) adalah survei berbeda. Naik-turun antartahun tidak ditafsirkan.

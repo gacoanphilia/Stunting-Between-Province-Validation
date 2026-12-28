@@ -12,14 +12,14 @@ Proyek ini menguji apakah penilaian model machine learning untuk prevalensi stun
 
 **Anggota Kelompok**
 
-| No | Nama | NRP |
-|---|---|---|
-| 1 | Sharliz Mayalpen Zafirah | 5052241003 |
-| 2 | Athaya Salsabila Alhen | 5052241004 |
-| 3 | Nabila Chesaria Octavia Putri | 5052241006 |
-| 4 | Amelia Widiastuti | 5052241007 |
-| 5 | Dewa Putra Yuda | 5052241012 |
-| 6 | Marvelio Jonathan Wijaya | 5052241017 |
+| No | Nama |
+|---|---|
+| 1 | Sharliz Mayalpen Zafirah |
+| 2 | Athaya Salsabila Alhen |
+| 3 | Nabila Chesaria Octavia Putri |
+| 4 | Amelia Widiastuti |
+| 5 | Dewa Putra Yuda |
+| 6 | Marvelio Jonathan Wijaya |
 
 ## Tujuan Proyek
 
@@ -70,7 +70,7 @@ Data 2023, 499 kabupaten/kota. RMSE lebih rendah berarti lebih baik.
 - Data 2022 bukan konfirmasi independen, karena daerahnya hampir sama dengan 2023.
 - Provinsinya hanya 33 sampai 34, jadi CI bisa sedikit terlalu sempit.
 - Dengan 5 indikator kabupaten/kota saja, perubahan pada RQ1 belum jelas untuk 2023: 0,24 (-0,03 sampai 0,57).
-- 15 kabupaten/kota tidak punya data 2023, dan 13 di antaranya di wilayah Papua.
+- 15 kabupaten/kota tidak punya data 2023 karena tingkat respons surveinya di bawah 70%, dan 13 di antaranya di wilayah Papua.
 - Hasilnya adalah hubungan antardaerah, bukan sebab-akibat, dan tidak berlaku untuk anak per individu.
 - Daftar daerah dengan stunting lebih rendah dari prediksi hanya eksploratif, bukan temuan.
 
@@ -182,7 +182,7 @@ Stunting-Validasi-Antarprovinsi/
 ## Deklarasi Penggunaan AI
 
 - **Alat AI:** Claude (Anthropic).
-- **Peran pengguna:** seluruh pemakaian AI di proyek ini **diorkestrasi oleh pengguna**, yaitu Dewa. Kami (pengguna) menyusun instruksi kerja, menentukan sumber yang wajib diikuti, dan memerintahkan setiap tahap, termasuk pembuatan log yang mencatat setiap interaksi. Log disimpan oleh kelompok dan tidak dimuat di repositori ini.
+- **Peran pengguna:** seluruh pemakaian AI di proyek ini **diorkestrasi oleh pengguna**, yaitu Dewa, anggota kelompok. Pengguna menyusun instruksi kerja, menentukan sumber yang wajib diikuti, dan memerintahkan setiap tahap, termasuk pembuatan log yang mencatat setiap interaksi. Log disimpan oleh kelompok dan tidak dimuat di repositori ini.
 - **Peran AI:** mengerjakan instruksi dan memberi usulan. Usulan yang menyangkut analisis baru dipakai setelah disetujui pengguna, dan persetujuannya dicatat di log atau di bagian 10 protokol.
 
 | Yang ditentukan atau dikerjakan pengguna | Yang dibantu Claude |
@@ -195,8 +195,8 @@ Stunting-Validasi-Antarprovinsi/
 
 **Verifikasi:**
 
-- **Otomatis:** 128 angka dari `run.py` dicocokkan dengan notebook, dan dataset diperiksa dengan MD5.
-- **Oleh kelompok:** protokol dan perubahannya disetujui sebelum run final. Pemeriksaan kode baris per baris: [diisi: nama dan tanggal].
+- **Otomatis:** 128 angka dari `run.py` dicocokkan dengan notebook, dan dataset diperiksa dengan MD5. Data untuk analisis utama (2022 dan 2023) juga dicocokkan dengan sumber aslinya, dan tidak ada nilai yang berbeda ([rincian](data/SUMBER_DATA.md)).
+- **Oleh kelompok:** protokol dan perubahannya disetujui sebelum run final. Kode diperiksa oleh Dewa, Amelia, dan Sharliz pada 28 Desember 2026.
 - **Belum selesai:** penelitian terdahulu belum dicek di PDF aslinya.
 
 Kelompok bertanggung jawab penuh atas seluruh isi repositori ini.
