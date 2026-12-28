@@ -1,6 +1,6 @@
 # Asal dan cara pengambilan data
 
-Catatan ini untuk bagian Data di paper. Terakhir diperbarui 28-12-2026.
+Catatan ini untuk bagian Data di paper. Terakhir diperbarui 29-12-2026.
 
 ## Cara data diambil
 
@@ -76,9 +76,7 @@ python -m scripts.collect_data catat        catat ukuran dan MD5 file mentah
 
 ## Ketentuan penggunaan
 
-- **BPS:** data boleh disalin dan disebarkan dengan mencantumkan BPS sebagai sumber, judul, tanggal akses, dan tautan ([Syarat dan Ketentuan](https://acehutarakab.bps.go.id/id/term-of-use), dibaca 28-12-2026 di situs BPS Aceh Utara karena halaman pusat tidak bisa dibuka). Laporan IKPS melarang penggandaan untuk tujuan komersial tanpa izin.
-- **Kemenkes:** pernyataan lisensi tidak ditemukan di halaman unduh SSGI 2022. Karena itu repo hanya memuat angkanya dengan sumber, bukan PDF atau teks bukunya.
-- `LICENSE` di repo ini berlaku untuk kode, bukan untuk data.
+Data tidak termasuk lisensi MIT. Ketentuan BPS dan Kementerian Kesehatan ada di [`LISENSI_DATA.md`](LISENSI_DATA.md).
 
 ## Yang harus dilengkapi kelompok
 
