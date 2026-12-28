@@ -1,4 +1,4 @@
-# Git on Windows must not change the line endings of data files, because their MD5 is checked
+# File data tidak boleh diubah akhir barisnya oleh Git di Windows, karena MD5-nya dicek
 data/raw/** -text
-data/tables/** -text
+data/tabel/** -text
 configs/*.txt text eol=lf

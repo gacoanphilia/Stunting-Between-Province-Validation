@@ -1,5 +1,5 @@
-"""Reads and checks the final dataset. Nothing here learns from the data:
-imputation, scaling and tuning live inside the Pipeline (scripts/train.py) and use training data only."""
+"""Membaca dan memeriksa dataset akhir. Tidak ada langkah yang belajar dari data di sini:
+imputasi, scaling, dan tuning ada di dalam Pipeline (scripts/train.py) dan hanya memakai data latih."""
 import hashlib
 import tomllib
 from dataclasses import dataclass
@@ -8,12 +8,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-MD5_ROW_ORDER_2023 = "bc90c4568b4c6504d2ad34c3c9bb1685"
+AKAR = Path(__file__).resolve().parents[1]
+MD5_URUTAN_2023 = "bc90c4568b4c6504d2ad34c3c9bb1685"
 
 
-def read_config():
-    with open(ROOT / "configs" / "config.toml", "rb") as f:
+def baca_config():
+    with open(AKAR / "configs" / "config.toml", "rb") as f:
         return tomllib.load(f)
 
 
@@ -21,78 +21,82 @@ def md5_file(path):
     return hashlib.md5(Path(path).read_bytes()).hexdigest()
 
 
-def find_data(cfg, path=None):
-    """The dataset in data/raw/, unless another path is given with --data."""
-    name = cfg["data"]["file_name"]
-    p = Path(path) if path else ROOT / "data" / "raw" / name
-    if p.is_file():
-        return p
-    raise FileNotFoundError(f"{name} not found in data/raw/. Build it with: python -m scripts.collect_data build")
+def cari_data(cfg, path=None):
+    """Urutan pencarian: --data, data/raw/, lalu /kaggle/input."""
+    nama = cfg["data"]["nama_file"]
+    if path:
+        calon = [Path(path)]
+    else:
+        calon = [AKAR / "data" / "raw" / nama, *sorted(Path("/kaggle/input").glob(f"**/{nama}"))]
+    for p in calon:
+        if p.is_file():
+            return p
+    raise FileNotFoundError(f"{nama} tidak ditemukan. Taruh di data/raw/, pasang sebagai Input di Kaggle, atau pakai --data.")
 
 
 @dataclass
-class YearData:
-    year: int
+class DataTahun:
+    tahun: int
     df: pd.DataFrame
     y: np.ndarray
-    group: np.ndarray
+    grup: np.ndarray
 
 
-def _wrap(year, df, cfg):
+def _bungkus(tahun, df, cfg):
     df = df.reset_index(drop=True)
-    return YearData(year, df, df[cfg["data"]["target"]].to_numpy(float), df[cfg["data"]["group"]].to_numpy(str))
+    return DataTahun(tahun, df, df[cfg["data"]["target"]].to_numpy(float), df[cfg["data"]["grup"]].to_numpy(str))
 
 
-def load_data(cfg, path=None, allow_different=False):
-    """Return {2023: main, 2022: re-test without NTT} and the file info."""
-    p = find_data(cfg, path)
+def muat(cfg, path=None, izinkan_beda=False):
+    """Mengembalikan {2023: utama, 2022: uji ulang tanpa NTT} dan info file."""
+    p = cari_data(cfg, path)
     md5, d = md5_file(p), cfg["data"]
-    if md5 != d["md5"] and not allow_different:
-        raise ValueError(f"MD5 {md5} differs from the protocol ({d['md5']}). This is not the locked dataset.")
-    full = pd.read_csv(p)
+    if md5 != d["md5"] and not izinkan_beda:
+        raise ValueError(f"MD5 {md5} berbeda dari protokol ({d['md5']}). Ini bukan dataset yang dikunci.")
+    semua = pd.read_csv(p)
 
-    # The 2023 row order follows Notebook 02, so the validation folds are identical.
-    row_order = [int(i) for i in (ROOT / "configs" / "row_order_2023.txt").read_text().split()]
-    d23 = full[full["tahun"] == 2023].reset_index(drop=True).iloc[row_order]
-    if hashlib.md5("|".join(d23["district_bps"]).encode()).hexdigest() != MD5_ROW_ORDER_2023:
-        raise ValueError("The 2023 district order changed, so the folds would not match the notebook.")
-    # NTT 2022 is excluded because its Y is a prediction, not a survey result.
-    d22 = full[(full["tahun"] == 2022) & (full["y_prediksi"] != 1)]
+    # Urutan baris 2023 mengikuti Notebook 02, supaya lipatan validasinya sama.
+    urutan = [int(i) for i in (AKAR / "configs" / "urutan_2023.txt").read_text().split()]
+    d23 = semua[semua["tahun"] == 2023].reset_index(drop=True).iloc[urutan]
+    if hashlib.md5("|".join(d23["district_bps"]).encode()).hexdigest() != MD5_URUTAN_2023:
+        raise ValueError("Urutan daerah 2023 berubah, jadi lipatan tidak akan sama dengan notebook.")
+    # NTT 2022 dikeluarkan karena Y-nya hasil prediksi, bukan survei.
+    d22 = semua[(semua["tahun"] == 2022) & (semua["y_prediksi"] != 1)]
 
-    data = {2023: _wrap(2023, d23, cfg), 2022: _wrap(2022, d22, cfg)}
-    check_data(data, cfg)
+    data = {2023: _bungkus(2023, d23, cfg), 2022: _bungkus(2022, d22, cfg)}
+    periksa(data, cfg)
     return data, {"file": p.name, "md5": md5}
 
 
-def check_data(data, cfg):
+def periksa(data, cfg):
     d = cfg["data"]
-    x, leaky = d["x_district"] + d["x_province"], d["leaky"]
-    assert not set(x) & set(leaky), "Leaky variables must never be predictors"
-    for year, (n, prov) in {2023: (499, 34), 2022: (490, 33)}.items():
-        t = data[year]
-        assert len(t.df) == n, f"{year}: expected {n} districts, got {len(t.df)}"
-        assert len(set(t.group)) == prov, f"{year}: expected {prov} provinces, got {len(set(t.group))}"
+    x, bocor = d["x_kabkota"] + d["x_provinsi"], d["bocor"]
+    assert not set(x) & set(bocor), "Variabel bocor tidak boleh menjadi X"
+    for tahun, (n, prov) in {2023: (499, 34), 2022: (490, 33)}.items():
+        t = data[tahun]
+        assert len(t.df) == n, f"{tahun}: harus {n} daerah, terbaca {len(t.df)}"
+        assert len(set(t.grup)) == prov, f"{tahun}: harus {prov} provinsi, terbaca {len(set(t.grup))}"
         assert t.df["district_bps"].is_unique and not np.isnan(t.y).any()
-        assert t.df[leaky].notna().all().all()
-        assert (t.df.groupby(d["group"])[d["x_province"]].nunique() == 1).all().all(), "Province predictors must be constant within a province"
+        assert t.df[bocor].notna().all().all()
+        assert (t.df.groupby(d["grup"])[d["x_provinsi"]].nunique() == 1).all().all(), "X provinsi harus seragam di dalam provinsi"
 
 
-def common_districts(data, cfg):
-    """The 477 districts with Y in both 2022 and 2023, for the sensitivity test."""
-    name = set(data[2022].df["district_bps"]) & set(data[2023].df["district_bps"])
-    assert len(name) == 477, f"Expected 477 districts, got {len(name)}"
-    return {t: _wrap(t, v.df[v.df["district_bps"].isin(name)].sort_values("district_bps"), cfg) for t, v in data.items()}
+def daerah_sama(data, cfg):
+    """477 daerah yang punya Y pada 2022 dan 2023, untuk uji sensitivitas."""
+    nama = set(data[2022].df["district_bps"]) & set(data[2023].df["district_bps"])
+    assert len(nama) == 477, f"Harus 477 daerah, terbaca {len(nama)}"
+    return {t: _bungkus(t, v.df[v.df["district_bps"].isin(nama)].sort_values("district_bps"), cfg) for t, v in data.items()}
 
 
-def x_table(t, features, cfg):
-    """Predictor table for one feature set. 'placebo_i' = district predictors + random numbers per province."""
+def tabel_x(t, fitur, cfg):
+    """Tabel X untuk satu kumpulan fitur. 'plasebo_i' = X kab/kota + angka acak per provinsi."""
     d = cfg["data"]
-    column = {"combined": d["x_district"] + d["x_province"], "district": d["x_district"], "province": d["x_province"],
-             "leaky": d["x_district"] + d["x_province"] + d["leaky"]}
-    if features in column:
-        return t.df[column[features]]
-    i = int(features.removeprefix("placebo_"))
-    codes, name = pd.factorize(t.group, sort=True)
-    k = len(d["x_province"])
-    z = np.random.default_rng(cfg["inference"]["placebo_first_seed"] + i).normal(size=(len(name), k))
-    return pd.concat([t.df[d["x_district"]], pd.DataFrame(z[codes], columns=[f"noise_{j}" for j in range(k)])], axis=1)
+    kolom = {"gabungan": d["x_kabkota"] + d["x_provinsi"], "kabkota": d["x_kabkota"], "provinsi": d["x_provinsi"],
+             "bocor": d["x_kabkota"] + d["x_provinsi"] + d["bocor"]}
+    if fitur in kolom:
+        return t.df[kolom[fitur]]
+    i = int(fitur.removeprefix("plasebo_"))
+    kode, nama = pd.factorize(t.grup, sort=True)
+    k = len(d["x_provinsi"])
+    z = np.random.default_rng(cfg["uji"]["seed_plasebo_awal"] + i).normal(size=(len(nama), k))
+    return pd.concat([t.df[d["x_kabkota"]], pd.DataFrame(z[kode], columns=[f"acak_{j}" for j in range(k)])], axis=1)

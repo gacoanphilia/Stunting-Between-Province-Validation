@@ -1,0 +1,67 @@
+# Daftar semua data dan tautan resminya. Dibaca oleh run.py dan scripts/collect_data.py untuk memberi tahu apa yang kurang.
+# Lokasi file relatif terhadap data/raw/. MD5 adalah sidik jari file yang dipakai kelompok.
+
+[dataset]
+nama = "Dataset akhir, disusun oleh kode dari data/raw/BPS_*/ dan data/tabel/"
+file = "stunting_kabkota_gabungan_2022_2023_2024.csv"
+md5 = "32e51e696a4fc488fc3c0685a380d6c6"
+
+[[bps]]
+kolom = "penduduk_miskin"
+nama = "Persentase penduduk miskin (P0)"
+var = 621
+kata = "penduduk_miskin"
+tautan = "https://www.bps.go.id/id/statistics-table/2/NjIxIzI=/persentase-penduduk-miskin-p0-menurut-kabupaten-kota-persen.html"
+md5 = { 2022 = "cc4b9bca10599ba5f39914f3d814d088", 2023 = "49fffb4ce2a8ffef5e3d02ad99323de8", 2024 = "d8af6fbebf2e0fc8f7a889e37ed69d57" }
+
+[[bps]]
+kolom = "rata_lama_sekolah"
+nama = "Rata-rata lama sekolah"
+var = 415
+kata = "lama_sekolah"
+tautan = "https://www.bps.go.id/id/statistics-table/2/NDE1IzI=/-metode-baru--rata-rata-lama-sekolah.html"
+md5 = { 2022 = "4b2c558dd1a435eb76ec8cd052ebeccb", 2023 = "1434d859ef1105eebae697d90f904db2", 2024 = "5e4c210923dc1fba9e4f645ef2ebe132" }
+
+[[bps]]
+kolom = "pengeluaran_per_kapita"
+nama = "Pengeluaran per kapita disesuaikan"
+var = 416
+kata = "pengeluaran_per_kapita"
+tautan = "https://www.bps.go.id/id/statistics-table/2/NDE2IzI=/-metode-baru--pengeluaran-per-kapita-disesuaikan.html"
+md5 = { 2022 = "30655b5170f671cb1b5852534a92ec48", 2023 = "943c724381451c3c87497cf24247a96e", 2024 = "af084f30963181f049810c786ad91e86" }
+
+[[bps]]
+kolom = "air_minum_layak"
+nama = "Akses sumber air minum layak"
+var = 2830
+kata = "air_minum_layak"
+tautan = "https://www.bps.go.id/id/statistics-table/2/MjgzMCMy/persentase-rumah-tangga-yang-memiliki-akses-terhadap-sumber-air-minum-layak-menurut-kabupaten-kota.html"
+md5 = { 2022 = "5641114bbfd718bf312b5f77e79e47ce", 2023 = "b13be8bc6db98956cb3fb5dc3d7b688e", 2024 = "dd5bf68a4d2346e0c1d57d923814440c" }
+
+[[bps]]
+kolom = "sanitasi_layak"
+nama = "Akses sanitasi layak"
+var = 2748
+kata = "sanitasi_layak"
+tautan = "https://www.bps.go.id/id/statistics-table/2/Mjc0OCMy/6-2-1-persentase-rumah-tangga-yang-memiliki-akses-terhadap-sanitasi-layak-menurut-kabupaten-kota-persen.html"
+md5 = { 2022 = "71732b4b1f06e74c0b60414d5c8add26", 2023 = "83bbfd14df5f84869d5104720c9e0b47", 2024 = "10ec9aece9275c80555fb8bef5e19fc8" }
+
+[[teks]]
+id = "ikps"
+nama = "9 indikator provinsi 2022-2023, Laporan IKPS (BPS)"
+file = "teks_sumber/Laporan_IKPS_2022_2023.txt"
+tautan = "https://www.bps.go.id/id/publication/2024/12/19/b87a8f73426081075be407fe/laporan-indeks-khusus-penanganan-stunting-ikps-2022-2023.html"
+md5 = "e567ceaccbad6049cdacfc9f580c09a6"
+
+[[teks]]
+id = "ssgi_2022"
+nama = "Stunting, wasting, underweight 2022, Buku Saku SSGI 2022 (Kemenkes)"
+file = "teks_sumber/Buku_Saku_SSGI_2022.txt"
+tautan = "https://www.badankebijakan.kemkes.go.id/repositori/id/eprint/4855/"
+md5 = "07bc9c81fa0106fadc880bca420a8d87"
+
+[[teks]]
+id = "ski_2023"
+nama = "Stunting dan CI 2023, SKI 2023 Dalam Angka (Kemenkes)"
+file = "teks_sumber/SKI_2023.txt"
+tautan = "https://www.badankebijakan.kemkes.go.id/ski-2023-dalam-angka/"   # berisi tautan PDF di Google Drive

@@ -1,33 +1,29 @@
-# Python and local environment
+# Python dan lingkungan lokal
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Notebook output (made again by running the notebooks)
-notebooks/outputs/
-notebooks/__results___files/
-notebooks/*_local.ipynb
-notebooks/*_lokal.ipynb
-notebooks/*_kaggle.ipynb
-notebooks/*.csv
-*.zip
-# Output folders of older versions
+# Output notebook (bisa dibuat ulang dengan menjalankannya)
 outputs_v3/
 B_outputs/
 eda_outputs/
+notebooks/__results___files/
+notebooks/*_lokal.ipynb
+*.zip
 ~$*
 
-# BPS tables are uploaded (sharing is allowed with the source stated).
-# The final dataset is built by the code. The texts of the reports are not uploaded.
+# Tabel BPS ikut diunggah (boleh disebarkan dengan mencantumkan sumber). Dataset akhir disusun oleh kode, teks buku tidak diunggah
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/BPS_2022/
 !data/raw/BPS_2023/
 !data/raw/BPS_2024/
+notebooks/*.csv
+notebooks/*_kaggle.ipynb
 data/processed/
 
-# Secrets, copyrighted PDFs, and the discussion log (while the repository is public)
+# Rahasia, PDF berhak cipta, dan log diskusi (selama repo public)
 .env
 kaggle.json
 *.pdf
@@ -36,7 +32,7 @@ kaggle.json
 LOG.md
 06_LOG.md
 
-# Editors and operating systems
+# Editor dan sistem operasi
 .vscode/
 .DS_Store
 Thumbs.db

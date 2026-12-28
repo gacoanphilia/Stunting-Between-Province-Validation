@@ -107,5 +107,4 @@ Alasan pelebaran: pada uji 10 seed, 41% pilihan n_estimators ada di batas bawah 
 | 28-12-2026 11.04 | Versi torch: 2.14.0+cpu menjadi 2.11.0+cpu | 2.11.0+cpu adalah versi di Kaggle | Dewa |
 | 28-12-2026 | Penjelasan 5 seed MLP: seed hanya mengubah inisialisasi dan data validasi MLP. Lipatan dan tuning tetap seed 42 | Belum dijelaskan di bagian 4 | Dewa |
 | 28-12-2026 | Batas 0,001 di bagian 8 ditambah kelonggaran pembulatan angka acuan (setengah digit terakhir) | Sebagian angka acuan hanya punya 3 atau 4 desimal | Dewa |
-| 29-12-2026 | Kode, konfigurasi, notebook, tabel, dan gambar diterjemahkan ke bahasa Inggris. Nama file berganti: `urutan_2023.txt` menjadi `row_order_2023.txt`, `acuan_notebook.csv` menjadi `notebook_reference.csv`, `periksa.py` menjadi `checks.py`, `data/tabel/` menjadi `data/tables/`, `sumber.toml` menjadi `sources.toml`. Output notebook disimpan di `notebooks/outputs/`. Data, X, model, seed, lipatan, tuning, dan aturan uji tidak berubah | Paper berbahasa Inggris. Run ulang di Kaggle hanya untuk memastikan hasilnya sama | |
 | | | | |

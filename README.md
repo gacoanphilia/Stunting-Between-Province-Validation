@@ -1,115 +1,98 @@
-# Between-Province Validation and Data Leakage in District-Level Stunting Prediction in Indonesia
+# Validasi Antarprovinsi dan Kebocoran Data pada Prediksi Stunting Kabupaten/Kota
 
-Final project for the Supervised Machine Learning course. This is a working title. The final title is waiting for approval by our lecturer.
+Final project Supervised Machine Learning. Judul masih menunggu persetujuan dosen.
 
-**Aim:** to test how between-province validation and data leakage change the evaluation of models that predict stunting prevalence in Indonesian districts (kabupaten and kota). The analysis rules are in [`configs/protokol.md`](configs/protokol.md) (in Indonesian). They were locked before the final run of `run.py`, but after the exploratory notebooks had shown the main results. The final run therefore shows that the results are reproducible. It is not independent confirmation.
+**Tujuan:** menguji bagaimana validasi antarprovinsi dan kebocoran data mengubah penilaian model prediksi prevalensi stunting kabupaten/kota di Indonesia. Aturan analisis dikunci di [`configs/protokol.md`](configs/protokol.md).
 
-## Reproduce the results
+## Mengulang hasil
 
-Every step that fails prints a `STOPPED:` message that says what is missing and how to fix it.
+Setiap langkah yang gagal menampilkan pesan `BERHENTI:` berisi apa yang kurang dan cara melengkapinya.
 
-### 1. Clone the repository
+### 1. Clone repo
 ```
 git clone https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi.git
 cd Stunting-Validasi-Antarprovinsi
 ```
 
-### 2. Install the libraries (skip this on Kaggle)
-Use Python 3.13 (3.11 or newer works):
+### 2. Pasang library (lewati kalau di Kaggle)
+Pakai Python 3.13 (minimal 3.11):
 ```
 python -m venv .venv
 .venv\Scripts\activate            (Windows)
-source .venv/bin/activate         (Mac or Linux)
+source .venv/bin/activate         (Mac atau Linux)
 python -m pip install -r requirements.txt
 ```
 
-### 3. Data
-Nothing has to be downloaded by hand. The source data are in the repository, and the code builds the final dataset. `run.py` and the notebooks do this by themselves. To do it separately:
+### 3. Siapkan data
+Tidak ada yang perlu diunduh manual. Data sumbernya ada di repo, dan dataset akhir disusun oleh kode:
 ```
-python -m scripts.collect_data build      build the final dataset
-python -m scripts.collect_data            list all data with their official links
+python -m scripts.collect_data susun      susun dataset akhir
+python -m scripts.collect_data            lihat semua data dan tautan resminya
 ```
-Origin and terms of use: [`data/DATA_SOURCES.md`](data/DATA_SOURCES.md).
+Langkah ini boleh dilewati, karena `run.py` dan notebook menyusunnya sendiri kalau dataset belum ada. Asal data dan ketentuannya: [`data/SUMBER_DATA.md`](data/SUMBER_DATA.md).
 
-### 4a. Run on a computer
+### 4a. Jalankan di komputer sendiri
 ```
-python run.py --fast       check the code first, the numbers must not be used
-python run.py              full run
+python run.py --cepat      cek kode dulu, hasilnya tidak boleh dipakai
+python run.py              run penuh
 ```
 
-### 4b. Or run on Kaggle (the environment used by the group, Python 3.13.18)
-Create a notebook, turn **Internet** on, choose **Accelerator None**, and put this in one cell:
+### 4b. Atau di Kaggle (lingkungan yang dipakai kelompok, Python 3.13.18)
+Buat notebook baru, nyalakan **Internet**, pilih **Accelerator None**, lalu isi satu sel:
 ```
 !git clone https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi.git
 %cd Stunting-Validasi-Antarprovinsi
 !python run.py
-!zip -qr /kaggle/working/results.zip reports data/processed/oof
+!zip -qr /kaggle/working/hasil.zip reports data/processed/oof
 ```
-Choose **Save Version > Save & Run All**, then download `results.zip`. The full run took about 2 hours.
+Jalankan dengan **Save Version > Save & Run All**, lalu unduh `hasil.zip`.
 
-### 5. Check the result
-`reports/results_summary.md` must say that **128 of 128** numbers equal those of the notebooks.
+### 5. Cek hasilnya
+`reports/ringkasan_hasil.md` harus memuat **128 dari 128 angka sama** dengan notebook.
 
-### Notebooks (optional, exploration only)
-Open them from the cloned repository: `python -m notebook notebooks/`. On Kaggle, import a notebook and turn **Internet** on. The first cell then clones this repository.
+### Notebook (opsional, hanya eksplorasi)
+Setiap notebook berdiri sendiri. Kalau dataset belum ada, notebook menyusunnya lewat repo ini (di Kaggle, nyalakan **Internet**). Di komputer: `python -m notebook notebooks/`. Di Kaggle, impor file dibatasi 1 MB, jadi hapus dulu output `01` dan `02` sebelum mengimpor:
+```
+python -m jupyter nbconvert --clear-output --to notebook --output 02_kaggle notebooks/02_modeling.ipynb
+```
 
-All paths are relative to the project folder. The notebooks save their output in `notebooks/outputs/`.
+## Perintah run.py
 
-## run.py
-
-| Command | Use |
+| Perintah | Kegunaan |
 |---|---|
-| `python run.py` | All tables and figures |
-| `python run.py --fast` | Only checks the code, the numbers must not be used |
-| `python run.py --stages main leaky` | Trains only some stages |
-| `python run.py --tables-only` | Builds the tables and figures again from saved predictions |
+| `python run.py` | Semua tabel dan gambar |
+| `python run.py --cepat` | Mengecek kode saja, hasilnya tidak boleh dipakai |
+| `python run.py --tahap utama bocor` | Melatih tahap tertentu |
+| `python run.py --hanya-tabel` | Membuat ulang tabel dan gambar dari hasil latih yang tersimpan |
 
-Finished tasks are saved, so an interrupted run continues in the same folder.
+Tugas yang sudah selesai disimpan, jadi run yang terputus bisa dilanjutkan di folder yang sama.
 
-## Contents
+## Isi repo
 
-| Location | Content |
+| Lokasi | Isi |
 |---|---|
-| `run.py` | One command for all results in the paper |
-| `scripts/collect_data.py` | Builds the final dataset and checks its sources. Separate from the analysis |
-| `scripts/checks.py` | Messages for missing files, libraries or data |
-| `scripts/preprocess.py` | Reads and checks the dataset |
-| `scripts/validation.py` | Validation folds and the province cluster bootstrap |
-| `scripts/train.py` | Models, tuning, and out-of-fold predictions |
-| `scripts/evaluate.py` | Tables, figures, and the decision for each research question |
-| `configs/` | Protocol, settings, 2023 row order, and reference numbers from the notebooks |
-| `data/raw/BPS_*/` | Original CSV files from the BPS website, not edited |
-| `data/tables/` | Numbers from the Ministry of Health and IKPS reports |
-| `data/sources.toml` | List of all data with locations and links |
-| `notebooks/` | Exploration. No numbers in the paper come from here |
-| `reports/` | Tables, figures, and `results_summary.md` |
+| `run.py` | Satu perintah untuk semua hasil paper |
+| `scripts/collect_data.py` | Menyusun dataset akhir, dan memeriksa asal datanya. Terpisah dari analisis |
+| `data/raw/BPS_*/` | CSV asli dari situs BPS, tidak diedit |
+| `data/tabel/` | Angka dari laporan Kemenkes dan IKPS |
+| `data/sumber.toml` | Daftar semua data, lokasi, dan tautannya |
+| `scripts/periksa.py` | Pesan kalau file, library, atau data kurang |
+| `scripts/preprocess.py` | Membaca dan memeriksa dataset |
+| `scripts/validation.py` | Lipatan validasi dan cluster bootstrap provinsi |
+| `scripts/train.py` | Model, tuning, dan prediksi di luar data latih |
+| `scripts/evaluate.py` | Tabel, gambar, dan keputusan tiap RQ |
+| `configs/` | Protokol, pengaturan, urutan baris 2023, dan angka acuan notebook |
+| `notebooks/` | Eksplorasi. Angka paper tidak diambil dari sini |
+| `reports/` | Tabel, gambar, dan `ringkasan_hasil.md` |
 
-The column names in the dataset stay in Indonesian, because the file is locked by its MD5 in the protocol.
+## Hasil yang dibuat
 
-## Results
-
-| File in `reports/tables/` | For |
+| File di `reports/tables/` | Untuk |
 |---|---|
-| `table1_model_results.csv` | RQ3, all models compared with the mean |
-| `table2_rq1_ridge_xgboost_gap.csv` | RQ1 |
-| `table3_rq2_leakage.csv` | RQ2 |
-| `table4_rq4_placebo.csv` | RQ4 |
-| `s1` to `s5` | Sensitivity tests |
-| `check_against_notebook.csv` | The check in section 8 of the protocol |
-| `appendix_*` | Appendix, including the exploratory analysis of districts |
-
-## Use of AI
-
-*Draft. The authors confirm this text and fill in the table before submission.*
-
-During the preparation of this work the authors used Claude (Anthropic) in order to write and check code, translate the code and documentation to English, search for related studies, and draft documentation. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
-
-| Date | Tool | Purpose | Kept or changed | Verified by |
-|---|---|---|---|---|
-| 27 December 2026 | Claude | Exploratory notebooks | to be filled in | to be filled in |
-| 28 December 2026 | Claude | Protocol draft, `scripts/`, `run.py`, data build | to be filled in | to be filled in |
-| 29 December 2026 | Claude | Check of the full run, English version of code and documentation | to be filled in | to be filled in |
-
-## License
-
-The [MIT License](LICENSE) covers the code. The data follow the terms of their sources, see [`data/DATA_SOURCES.md`](data/DATA_SOURCES.md).
+| `tabel1_hasil_model.csv` | RQ3, semua model dibanding rata-rata |
+| `tabel2_rq1_selisih_ridge_xgboost.csv` | RQ1 |
+| `tabel3_rq2_kebocoran.csv` | RQ2 |
+| `tabel4_rq4_plasebo.csv` | RQ4 |
+| `s1` sampai `s5` | Sensitivitas |
+| `cek_terhadap_notebook.csv` | Pemeriksaan bagian 8 protokol |
+| `lampiran_*` | Lampiran, termasuk analisis daerah yang eksploratif |

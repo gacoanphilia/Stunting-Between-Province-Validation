@@ -1,6 +1,7 @@
-# Requirements for run.py and the three notebooks. Python 3.13.
+# requirements.txt untuk ketiga notebook. Python 3.13.
+# Hasil scan import: 01_eda, 02_modeling, 03_robustness.
 
-# Versions recorded in the notebook output on Kaggle (27 December 2026)
+# Versi yang tercatat di output notebook saat dijalankan di Kaggle (27-12-2026)
 numpy==2.1.3
 pandas==2.3.3
 scipy==1.16.3
@@ -9,14 +10,14 @@ xgboost==3.4.1
 matplotlib==3.10.0
 seaborn==0.13.2
 
-# Checked by the group on Kaggle (28 December 2026)
+# Dicek pengguna di Kaggle (28-12-2026)
 torch==2.11.0
 
-# The Kaggle version was not recorded. Chosen because it fits the list above.
+# Versi Kaggle tidak tercatat. Dipilih karena cocok dengan daftar di atas.
 shap==0.54.1
 joblib==1.6.0
 ipython==9.19.1
 
-# For running the notebooks on a computer
+# Untuk menjalankan notebook secara lokal
 notebook==7.7.0
 ipykernel==7.4.0
