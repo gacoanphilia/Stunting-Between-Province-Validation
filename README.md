@@ -183,7 +183,7 @@ Stunting-Validasi-Antarprovinsi/
 ## Deklarasi Penggunaan AI
 
 - **Alat AI:** Claude (Anthropic).
-- **Peran pengguna:** seluruh pemakaian AI di proyek ini **diorkestrasi oleh pengguna**, yaitu Dewa, anggota kelompok. Pengguna menyusun instruksi kerja, menentukan sumber yang wajib diikuti, dan memerintahkan setiap tahap, termasuk pembuatan log yang mencatat setiap interaksi. Ringkasannya ada di [`LOG_AI.md`](LOG_AI.md), dan log lengkapnya disimpan oleh kelompok.
+- **Peran pengguna:** seluruh pemakaian AI di proyek ini **diorkestrasi oleh pengguna**, yaitu Dewa, anggota kelompok. Pengguna menyusun instruksi kerja, menentukan sumber yang wajib diikuti, dan memerintahkan setiap tahap, termasuk pembuatan log yang mencatat setiap interaksi. Untuk format dan isi paper, pengerjaannya dikendalikan oleh Sharliz. Ringkasannya ada di [`LOG_AI.md`](LOG_AI.md), dan log lengkapnya disimpan oleh kelompok.
 - **Peran AI:** mengerjakan instruksi dan memberi usulan. Usulan yang menyangkut analisis baru dipakai setelah disetujui pengguna, dan persetujuannya dicatat di log atau di bagian 10 protokol.
 
 | Yang ditentukan atau dikerjakan pengguna | Yang dibantu Claude |

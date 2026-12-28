@@ -29,6 +29,7 @@ kaggle.json
 *.pdf
 !reports/**/*.pdf
 !paper/**/*.pdf
+paper/pdf_referensi/
 LOG.md
 06_LOG.md
 
