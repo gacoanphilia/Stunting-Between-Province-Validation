@@ -13,9 +13,12 @@ notebooks/*_lokal.ipynb
 *.zip
 ~$*
 
-# Data mentah tidak diunggah sampai ketentuan BPS dan Kemenkes dicek (lihat data/SUMBER_DATA.md)
+# Tabel BPS ikut diunggah (boleh disebarkan dengan mencantumkan sumber). Dataset akhir disusun oleh kode, teks buku tidak diunggah
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/BPS_2022/
+!data/raw/BPS_2023/
+!data/raw/BPS_2024/
 notebooks/*.csv
 notebooks/*_kaggle.ipynb
 data/processed/

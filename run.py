@@ -16,6 +16,14 @@ from importlib.metadata import version
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
+try:
+    from scripts import periksa
+except ImportError:
+    raise SystemExit("\nBERHENTI: folder scripts/ tidak ada atau tidak lengkap.\n\nClone seluruh repo, jangan mengunduh file satu per satu:\n"
+                     "  git clone https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi.git\n  cd Stunting-Validasi-Antarprovinsi\n  python run.py")
+if __name__ == "__main__":
+    periksa.repo_dan_library()
+
 from scripts import evaluate, preprocess, train  # noqa: E402
 
 LIBRARY = ["numpy", "pandas", "scipy", "scikit-learn", "xgboost", "torch", "matplotlib", "joblib"]
@@ -41,7 +49,8 @@ def main():
         cfg["sensitivitas"] |= {"percobaan_tuning": 3, "jumlah_seed": 2, "ulangan_tetangga": 1}
         oof = hasil = preprocess.AKAR / "data" / "processed" / "cepat"
 
-    data, info = preprocess.muat(cfg, a.data, izinkan_beda=a.izinkan_data_lain)
+    lokasi = a.data if a.izinkan_data_lain else periksa.dataset(a.data)
+    data, info = preprocess.muat(cfg, lokasi, izinkan_beda=a.izinkan_data_lain)
     print(f"Data: {info['file']} | MD5 {info['md5']} | 2023: {len(data[2023].y)} daerah | 2022: {len(data[2022].y)} daerah")
     hasil.mkdir(parents=True, exist_ok=True)
     pelatih = train.Pelatih(cfg, data, info, oof)
@@ -51,7 +60,13 @@ def main():
                       "library": {k: version(k) for k in LIBRARY}, "mode_cepat": a.cepat, **info}
         (hasil / "lingkungan.json").write_text(json.dumps(lingkungan, indent=2))
     if not a.tahap:
-        print("\n" + evaluate.jalankan(cfg, pelatih, hasil, info, a.cepat))
+        try:
+            ringkasan = evaluate.jalankan(cfg, pelatih, hasil, info, a.cepat)
+        except LookupError as e:
+            if type(e) is not LookupError:  # KeyError dan IndexError adalah bug, bukan hasil yang kurang
+                raise
+            periksa.berhenti("Hasil latih belum lengkap.", str(e), "Jalankan semua tahap: python run.py")
+        print("\n" + ringkasan)
 
 
 if __name__ == "__main__":

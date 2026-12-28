@@ -12,9 +12,10 @@ Catatan ini untuk bagian Data di paper. Terakhir diperbarui 28-12-2026.
 | Y stunting dan CI 95% | 2023 | SKI 2023 Dalam Angka, Tabel 15.1-15.38, Kemenkes | Teks PDF | 499 dari 499 sama |
 | 5 X kab/kota | 2022 | Tabel BPS (di bawah) | Unduh CSV | 512 dari 512 sama, tiap variabel |
 | 5 X kab/kota | 2023 | Tabel BPS (di bawah) | Unduh CSV | 499 dari 499 sama, tiap variabel |
-| 9 X provinsi | 2022 dan 2023 | Laporan IKPS 2022-2023, Lampiran 2.1-2.34, BPS No. 04200.24024 | Teks PDF, kolom Estimasi | 2022: 306 nilai dicek. 2023: hasil pencocokan **tidak tercatat** |
+| 5 X kab/kota | 2024 | Tabel BPS (di bawah) | Unduh CSV | 412 dari 412 sama, tiap variabel |
+| 9 X provinsi | 2022 dan 2023 | Laporan IKPS 2022-2023, Lampiran 2.1-2.34, BPS No. 04200.24024 | Teks PDF, kolom Estimasi | 306 dari 306 nilai sama, tiap tahun |
 
-Pencocokan di atas memakai skrip lama di arsip, bukan `scripts/collect_data.py`.
+Semua baris kecuali Y 2023 sudah dicocokkan ulang dengan `scripts/collect_data.py` memakai file mentah kelompok, dan tidak ada nilai yang berbeda. Pencocokan Y 2023 memakai skrip lama di arsip.
 
 ## Tautan
 
@@ -31,53 +32,59 @@ Pencocokan di atas memakai skrip lama di arsip, bukan `scripts/collect_data.py`.
 
 ## Cara mendapatkan data
 
-Jalankan ini dulu. Script menampilkan data yang sudah ada, yang kurang, di mana menaruhnya, dan tautannya:
+Dataset akhir `stunting_kabkota_gabungan_2022_2023_2024.csv` **disusun oleh kode** dari file yang ada di repo ini:
 
 ```
-python -m scripts.collect_data
+python -m scripts.collect_data susun
 ```
 
-### Untuk menjalankan analisis: cukup satu file
-`run.py` dan ketiga notebook hanya membutuhkan dataset akhir `stunting_kabkota_gabungan_2022_2023_2024.csv` (MD5 `32e51e696a4fc488fc3c0685a380d6c6`).
-
-- **Tautan unduh:** belum tersedia, sedang disiapkan di Kaggle. Sementara ini, minta lewat [Issues](https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi/issues).
-- **Di komputer:** simpan di `data/raw/`. **Di Kaggle:** pasang lewat Add Input.
-- Jangan buka lalu simpan ulang di Excel, karena isinya bisa berubah dan `run.py` akan menolaknya.
-
-### Untuk memeriksa asal data (tidak wajib)
-Data sumber memeriksa isi dataset akhir. **Script ini tidak menyusun ulang dataset akhir dari nol**, karena skrip penyusun awalnya tidak tersimpan.
+`run.py` dan notebook menjalankannya sendiri kalau dataset belum ada. Hasilnya harus sama persis dengan dataset yang dikunci di protokol (MD5 `32e51e696a4fc488fc3c0685a380d6c6`). Kalau tidak sama, script berhenti.
 
 ```
-data/raw/
-├── stunting_kabkota_gabungan_2022_2023_2024.csv
-├── BPS_2022/      5 CSV dari situs BPS
-├── BPS_2023/      5 CSV dari situs BPS
-└── teks_sumber/   3 file teks dari PDF resmi
+data/
+├── raw/
+│   ├── BPS_2022/, BPS_2023/, BPS_2024/   CSV asli dari situs BPS, 5 file per tahun
+│   ├── teks_sumber/                      teks laporan resmi, tidak diunggah
+│   └── stunting_kabkota_gabungan_2022_2023_2024.csv   hasil susun, tidak diunggah
+└── tabel/
+    ├── ikps.csv      9 X provinsi 2022 dan 2023
+    └── y_2022.csv, y_2023.csv, y_2024.csv   stunting, wasting, underweight. Kolom `asal` menyebut sumbernya
 ```
 
-| Data | Cara mendapatkannya |
+### Seberapa jauh kode bisa membaca langsung dari sumbernya
+
+| Bagian dataset | Dibaca kode dari sumber asli? |
 |---|---|
-| Tabel BPS, lewat browser | Buka tautan di atas, pilih tahun, unduh CSV. Jangan mengganti isinya |
-| Tabel BPS, lewat script | `python -m scripts.collect_data unduh`. Perlu kunci gratis dari https://webapi.bps.go.id/developer/ |
-| `SKI_2023.txt` | Unduh PDF, lalu `pdftotext -layout <pdf> SKI_2023.txt` |
-| `Laporan_IKPS_2022_2023.txt` dan `Buku_Saku_SSGI_2022.txt` | Teks PDF yang dipakai kelompok. Alat konversinya tidak tercatat. `pdftotext` boleh dicoba, tetapi belum diuji untuk dua file ini |
+| 5 X kab/kota 2022, 2023, 2024 | Ya, dari CSV BPS |
+| 9 X provinsi 2022 dan 2023 | Ya, dari teks Laporan IKPS |
+| Stunting, wasting, underweight 2022, 490 daerah non-NTT | Ya, dari teks Buku Saku SSGI 2022 |
+| Stunting, CI, wasting, underweight, N 2023 | **Belum.** Disalin dari dataset kelompok. Stunting dan CI pernah dicocokkan dengan PDF SKI (499 dari 499 sama), wasting dan underweight belum |
+| NTT 2022, ketidakcukupan pangan kab/kota, dan semua Y 2024 | **Belum.** Disalin dari dataset kelompok. Tidak dipakai di analisis utama |
 
-Setelah file ada:
+### Memeriksa ulang ke sumber aslinya (tidak wajib)
 
 ```
+python -m scripts.collect_data              yang ada, yang kurang, dan tautannya
+python -m scripts.collect_data unduh        ambil ulang 5 X dari WebAPI BPS
 python -m scripts.collect_data ekstrak      baca semua sumber yang ada
 python -m scripts.collect_data cocokkan     bandingkan dengan dataset akhir
 python -m scripts.collect_data catat        catat ukuran dan MD5 file mentah
 ```
 
-BPS bisa merevisi tabelnya, jadi unduhan baru mungkin berbeda dari dataset akhir. Yang dipakai di paper tetap dataset akhir.
+- `unduh` perlu kunci gratis dari https://webapi.bps.go.id/developer/. BPS bisa merevisi tabelnya, jadi angkanya mungkin berbeda. Yang dipakai di paper tetap dataset akhir.
+- Teks laporan ditaruh di `data/raw/teks_sumber/`. `SKI_2023.txt` dibuat dengan `pdftotext -layout <pdf> SKI_2023.txt`. Alat konversi untuk `Laporan_IKPS_2022_2023.txt` dan `Buku_Saku_SSGI_2022.txt` tidak tercatat.
+
+## Ketentuan penggunaan
+
+- **BPS:** data boleh disalin dan disebarkan dengan mencantumkan BPS sebagai sumber, judul, tanggal akses, dan tautan ([Syarat dan Ketentuan](https://acehutarakab.bps.go.id/id/term-of-use), dibaca 28-12-2026 di situs BPS Aceh Utara karena halaman pusat tidak bisa dibuka). Laporan IKPS melarang penggandaan untuk tujuan komersial tanpa izin.
+- **Kemenkes:** pernyataan lisensi tidak ditemukan di halaman unduh SSGI 2022. Karena itu repo hanya memuat angkanya dengan sumber, bukan PDF atau teks bukunya.
+- `LICENSE` di repo ini berlaku untuk kode, bukan untuk data.
 
 ## Yang harus dilengkapi kelompok
 
-1. **Tanggal unduh dan nama pengunduh** tiap file: tidak tercatat. Isi di `data/manifest_mentah.csv`.
-2. **Skrip pembuat tabel awal 2023** (`stunting_kabkota_merged_ready.csv`) tidak ada di arsip. Yang ada adalah skrip penggabung dan pemeriksanya.
-3. **Wasting dan underweight 2023** serta **X provinsi 2023** belum punya catatan pencocokan. Untuk X provinsi, pakai perintah `cocokkan`. Wasting dan underweight dicek manual ke SKI karena belum dibaca script ini.
-4. **Ketentuan penggunaan data** BPS dan Kemenkes belum dicek, jadi data belum diunggah ke repo public.
+1. **Tanggal akses** tabel BPS dan nama pengunduhnya: tidak tercatat, padahal diminta ketentuan BPS. Isi di `data/manifest_mentah.csv` (dibuat oleh `catat`).
+2. **Teks SKI 2023**, supaya target 2023 juga dibaca langsung oleh kode.
+3. **Wasting dan underweight 2023** dicocokkan ke SKI.
 
 ## Batasan data
 
