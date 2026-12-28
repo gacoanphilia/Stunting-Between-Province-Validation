@@ -1,9 +1,9 @@
-"""Satu perintah untuk semua tabel dan gambar paper.
+"""One command for every table and figure in the paper.
 
-    python run.py                       semua tahap, lalu tabel dan gambar
-    python run.py --cepat               cek kode saja, hasilnya di data/processed/cepat/
-    python run.py --tahap utama bocor   hanya melatih tahap tertentu
-    python run.py --hanya-tabel         membuat ulang tabel dan gambar dari hasil latih yang tersimpan
+    python run.py                       all stages, then tables and figures
+    python run.py --fast                only checks that the code works, output in data/processed/fast/
+    python run.py --stages main leaky   trains selected stages only
+    python run.py --tables-only         rebuilds tables and figures from saved predictions
 """
 import argparse
 import json
@@ -12,17 +12,17 @@ import platform
 from datetime import datetime, timedelta, timezone
 from importlib.metadata import version
 
-# Satu thread per proses: lipatan sudah dijalankan paralel, dan angkanya lebih mudah diulang.
+# One thread per process: folds already run in parallel, and results are easier to reproduce.
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
 try:
-    from scripts import periksa
+    from scripts import checks
 except ImportError:
-    raise SystemExit("\nBERHENTI: folder scripts/ tidak ada atau tidak lengkap.\n\nClone seluruh repo, jangan mengunduh file satu per satu:\n"
+    raise SystemExit("\nSTOPPED: the scripts/ folder is missing or incomplete.\n\nClone the whole repository instead of downloading single files:\n"
                      "  git clone https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi.git\n  cd Stunting-Validasi-Antarprovinsi\n  python run.py")
 if __name__ == "__main__":
-    periksa.repo_dan_library()
+    checks.repo_and_libraries()
 
 from scripts import evaluate, preprocess, train  # noqa: E402
 
@@ -31,42 +31,42 @@ LIBRARY = ["numpy", "pandas", "scipy", "scikit-learn", "xgboost", "torch", "matp
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--data", help="lokasi CSV gabungan (bawaan: data/raw/ atau /kaggle/input)")
-    p.add_argument("--tahap", nargs="+", choices=train.TAHAP, help="hanya melatih tahap ini, tanpa membuat tabel")
-    p.add_argument("--hanya-tabel", action="store_true")
-    p.add_argument("--cepat", action="store_true")
-    p.add_argument("--izinkan-data-lain", action="store_true", help="hanya bersama --cepat, untuk menguji kode")
+    p.add_argument("--data", help="path to the combined CSV (default: data/raw/)")
+    p.add_argument("--stages", nargs="+", choices=train.STAGES, help="train only these stages, without building tables")
+    p.add_argument("--tables-only", action="store_true")
+    p.add_argument("--fast", action="store_true")
+    p.add_argument("--allow-other-data", action="store_true", help="only together with --fast, for testing the code")
     a = p.parse_args()
-    if a.izinkan_data_lain and not a.cepat:
-        p.error("--izinkan-data-lain hanya boleh dipakai bersama --cepat")
+    if a.allow_other_data and not a.fast:
+        p.error("--allow-other-data can only be used together with --fast")
 
-    cfg = preprocess.baca_config()
-    oof, hasil = preprocess.AKAR / "data" / "processed" / "oof", preprocess.AKAR / "reports"
-    if a.cepat:
-        cfg["model"] |= {"percobaan": 2, "seed_mlp": [42, 43]}
-        cfg["validasi"]["ulangan"] = 1
-        cfg["uji"] |= {"bootstrap": 200, "plasebo": 2}
-        cfg["sensitivitas"] |= {"percobaan_tuning": 3, "jumlah_seed": 2, "ulangan_tetangga": 1}
-        oof = hasil = preprocess.AKAR / "data" / "processed" / "cepat"
+    cfg = preprocess.read_config()
+    oof, results = preprocess.ROOT / "data" / "processed" / "oof", preprocess.ROOT / "reports"
+    if a.fast:
+        cfg["model"] |= {"trials": 2, "mlp_seeds": [42, 43]}
+        cfg["validation"]["repeats"] = 1
+        cfg["inference"] |= {"bootstrap": 200, "placebo": 2}
+        cfg["sensitivity"] |= {"tuning_trials": 3, "n_seeds": 2, "neighbour_repeats": 1}
+        oof = results = preprocess.ROOT / "data" / "processed" / "fast"
 
-    lokasi = a.data if a.izinkan_data_lain else periksa.dataset(a.data)
-    data, info = preprocess.muat(cfg, lokasi, izinkan_beda=a.izinkan_data_lain)
-    print(f"Data: {info['file']} | MD5 {info['md5']} | 2023: {len(data[2023].y)} daerah | 2022: {len(data[2022].y)} daerah")
-    hasil.mkdir(parents=True, exist_ok=True)
-    pelatih = train.Pelatih(cfg, data, info, oof)
-    if not a.hanya_tabel:
-        train.jalankan_tahap(pelatih, a.tahap or train.TAHAP)
-        lingkungan = {"waktu_wib": datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="seconds"), "python": platform.python_version(),
-                      "library": {k: version(k) for k in LIBRARY}, "mode_cepat": a.cepat, **info}
-        (hasil / "lingkungan.json").write_text(json.dumps(lingkungan, indent=2))
-    if not a.tahap:
+    location = a.data if a.allow_other_data else checks.dataset(a.data)
+    data, info = preprocess.load_data(cfg, location, allow_different=a.allow_other_data)
+    print(f"Data: {info['file']} | MD5 {info['md5']} | 2023: {len(data[2023].y)} districts | 2022: {len(data[2022].y)} districts")
+    results.mkdir(parents=True, exist_ok=True)
+    trainer = train.Trainer(cfg, data, info, oof)
+    if not a.tables_only:
+        train.run_stages(trainer, a.stages or train.STAGES)
+        environment = {"time_wib": datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="seconds"), "python": platform.python_version(),
+                      "library": {k: version(k) for k in LIBRARY}, "fast_mode": a.fast, **info}
+        (results / "environment.json").write_text(json.dumps(environment, indent=2))
+    if not a.stages:
         try:
-            ringkasan = evaluate.jalankan(cfg, pelatih, hasil, info, a.cepat)
+            summary = evaluate.run(cfg, trainer, results, info, a.fast)
         except LookupError as e:
-            if type(e) is not LookupError:  # KeyError dan IndexError adalah bug, bukan hasil yang kurang
+            if type(e) is not LookupError:  # KeyError and IndexError are bugs, not missing results
                 raise
-            periksa.berhenti("Hasil latih belum lengkap.", str(e), "Jalankan semua tahap: python run.py")
-        print("\n" + ringkasan)
+            checks.stop("Training results are incomplete.", str(e), "Run all stages: python run.py")
+        print("\n" + summary)
 
 
 if __name__ == "__main__":
