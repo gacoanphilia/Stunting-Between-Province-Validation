@@ -104,5 +104,7 @@ Alasan pelebaran: pada uji 10 seed, 41% pilihan n_estimators ada di batas bawah 
 ## 10. Catatan perubahan
 | Tanggal (WIB) | Yang berubah | Alasan | Disetujui oleh |
 |---|---|---|---|
-| 28-12-2026 11.04 | Versi torch: 2.14.0+cpu menjadi 2.11.0+cpu | 2.11.0+cpu adalah versi di Kaggle | pengguna |
+| 28-12-2026 11.04 | Versi torch: 2.14.0+cpu menjadi 2.11.0+cpu | 2.11.0+cpu adalah versi di Kaggle | Dewa |
+| 28-12-2026 | Penjelasan 5 seed MLP: seed hanya mengubah inisialisasi dan data validasi MLP. Lipatan dan tuning tetap seed 42 | Belum dijelaskan di bagian 4 | Dewa |
+| 28-12-2026 | Batas 0,001 di bagian 8 ditambah kelonggaran pembulatan angka acuan (setengah digit terakhir) | Sebagian angka acuan hanya punya 3 atau 4 desimal | Dewa |
 | | | | |
