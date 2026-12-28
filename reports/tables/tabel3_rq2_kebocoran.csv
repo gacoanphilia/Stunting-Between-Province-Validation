@@ -1,0 +1,9 @@
+﻿tahun,model,skema,R2_tanpa_bocor,R2_dengan_bocor,penurunan_RMSE_estimasi,penurunan_RMSE_ci_lo,penurunan_RMSE_ci_hi
+2023,Ridge,acak,0.342,0.699,2.209,1.54,2.934
+2023,Ridge,antarprovinsi,0.218,0.654,2.496,1.469,3.529
+2023,XGBoost,acak,0.446,0.691,1.59,1.081,2.099
+2023,XGBoost,antarprovinsi,0.178,0.574,2.138,1.297,2.92
+2022,Ridge,acak,0.425,0.755,2.199,1.751,2.713
+2022,Ridge,antarprovinsi,0.341,0.65,1.838,0.822,2.8
+2022,XGBoost,acak,0.498,0.764,1.858,1.474,2.312
+2022,XGBoost,antarprovinsi,0.261,0.67,2.378,1.582,3.231

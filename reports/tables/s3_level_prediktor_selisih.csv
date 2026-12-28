@@ -1,0 +1,19 @@
+﻿fitur,tahun,ukuran,estimasi,ci_lo,ci_hi
+kabkota,2023,"Selisih, validasi acak",0.021,-0.253,0.366
+kabkota,2023,"Selisih, validasi antarprovinsi",-0.221,-0.558,0.054
+kabkota,2023,Perubahan selisih (acak - antarprovinsi),0.242,-0.025,0.569
+kabkota,2022,"Selisih, validasi acak",-0.029,-0.174,0.127
+kabkota,2022,"Selisih, validasi antarprovinsi",-0.456,-0.882,-0.117
+kabkota,2022,Perubahan selisih (acak - antarprovinsi),0.427,0.133,0.807
+provinsi,2023,"Selisih, validasi acak",0.806,0.249,1.557
+provinsi,2023,"Selisih, validasi antarprovinsi",-0.355,-0.992,0.409
+provinsi,2023,Perubahan selisih (acak - antarprovinsi),1.161,0.604,1.719
+provinsi,2022,"Selisih, validasi acak",0.781,0.358,1.35
+provinsi,2022,"Selisih, validasi antarprovinsi",-0.112,-0.576,0.368
+provinsi,2022,Perubahan selisih (acak - antarprovinsi),0.893,0.373,1.512
+gabungan,2023,"Selisih, validasi acak",0.563,0.1,1.192
+gabungan,2023,"Selisih, validasi antarprovinsi",-0.188,-0.764,0.442
+gabungan,2023,Perubahan selisih (acak - antarprovinsi),0.751,0.36,1.145
+gabungan,2022,"Selisih, validasi acak",0.414,0.086,0.86
+gabungan,2022,"Selisih, validasi antarprovinsi",-0.398,-0.821,0.082
+gabungan,2022,Perubahan selisih (acak - antarprovinsi),0.812,0.459,1.136

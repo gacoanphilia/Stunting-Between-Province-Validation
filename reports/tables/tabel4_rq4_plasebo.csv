@@ -1,0 +1,5 @@
+﻿tahun,model,R2_kabkota_saja,R2_plasebo_rata2,R2_plasebo_min,R2_plasebo_maks,R2_X_provinsi_asli,asli_tidak_melebihi_plasebo
+2023,Ridge,0.2704,0.3246,0.261,0.368,0.3535,True
+2023,XGBoost,0.274,0.447,0.4273,0.4602,0.4531,True
+2022,Ridge,0.3561,0.4082,0.3685,0.4404,0.4315,True
+2022,XGBoost,0.3394,0.5069,0.4861,0.5288,0.5153,True

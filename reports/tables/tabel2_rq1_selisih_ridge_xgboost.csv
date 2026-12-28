@@ -1,0 +1,7 @@
+﻿tahun,ukuran,estimasi,ci_lo,ci_hi
+2023,"Selisih, validasi acak",0.563,0.1,1.192
+2023,"Selisih, validasi antarprovinsi",-0.188,-0.764,0.442
+2023,Perubahan selisih (acak - antarprovinsi),0.751,0.36,1.145
+2022,"Selisih, validasi acak",0.414,0.086,0.86
+2022,"Selisih, validasi antarprovinsi",-0.398,-0.821,0.082
+2022,Perubahan selisih (acak - antarprovinsi),0.812,0.459,1.136

@@ -1,0 +1,21 @@
+﻿model,kabkota_terlihat,RMSE,ci_lo,ci_hi,jumlah_provinsi
+Mixed-effects,0,7.457,6.329,8.632,18
+Mixed-effects,1,6.97,6.004,7.99,18
+Mixed-effects,2,6.713,5.816,7.649,18
+Mixed-effects,4,6.45,5.637,7.305,18
+Mixed-effects,8,6.199,5.429,6.977,18
+Province mean,0,8.72,7.292,10.305,18
+Province mean,1,7.648,6.658,8.664,18
+Province mean,2,7.229,6.36,8.146,18
+Province mean,4,6.98,6.18,7.796,18
+Province mean,8,6.676,5.93,7.423,18
+Ridge,0,7.36,6.152,8.547,18
+Ridge,1,7.307,6.116,8.474,18
+Ridge,2,7.256,6.086,8.401,18
+Ridge,4,7.18,6.045,8.295,18
+Ridge,8,7.046,5.968,8.102,18
+XGBoost,0,7.608,6.516,8.683,18
+XGBoost,1,7.352,6.32,8.374,18
+XGBoost,2,7.115,6.173,8.091,18
+XGBoost,4,6.867,5.989,7.753,18
+XGBoost,8,6.576,5.794,7.378,18
