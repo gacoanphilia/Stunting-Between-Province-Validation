@@ -8,9 +8,10 @@ __pycache__/
 outputs_v3/
 B_outputs/
 eda_outputs/
-catboost_info/
-notebooks/*.zip
+notebooks/__results___files/
 notebooks/*_lokal.ipynb
+*.zip
+~$*
 
 # Data mentah tidak diunggah sampai ketentuan BPS dan Kemenkes dicek (lihat data/SUMBER_DATA.md)
 data/raw/*
