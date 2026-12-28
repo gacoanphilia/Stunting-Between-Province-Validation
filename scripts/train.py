@@ -1,6 +1,6 @@
-"""Model, tuning, dan prediksi di luar data latih (out-of-fold).
+"""Models, tuning and out-of-fold predictions.
 
-Setiap tugas disimpan ke data/processed/oof/. Kalau sesi terputus, jalankan lagi: tugas yang sudah selesai dilewati."""
+Each task is saved in data/processed/oof/. If a session is interrupted, run again: finished tasks are skipped."""
 import hashlib
 import json
 import os
@@ -25,8 +25,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
 from xgboost import XGBRegressor
 
-from .preprocess import daerah_sama, tabel_x
-from .validation import SKEMA, lipatan_dalam, lipatan_luar
+from .preprocess import common_districts, x_table
+from .validation import SCHEMES, inner_folds, outer_folds
 
 os.environ.setdefault("PYTHONWARNINGS", "ignore")
 MODEL = ["Mean", "Province mean", "Linear", "Mixed-effects", "Ridge", "Lasso", "SVR", "Random Forest", "XGBoost", "MLP"]
@@ -34,26 +34,26 @@ MODEL = ["Mean", "Province mean", "Linear", "Mixed-effects", "Ridge", "Lasso", "
 
 # ---------------------------------------------------------------- model
 class RandomIntercept(BaseEstimator, RegressorMixin):
-    """y = b0 + Xb + u_provinsi + e. Rasio varians dipilih dengan REML.
-    Provinsi yang tidak ada di data latih mendapat u = 0."""
-    pakai_grup = True
+    """y = b0 + Xb + u_province + e. The variance ratio is chosen by REML.
+    Provinces that are not in the training data get u = 0."""
+    uses_groups = True
 
     def __init__(self, use_x=True):
         self.use_x = use_x
 
-    def _desain(self, X):
-        satu = np.ones((len(X), 1))
-        return np.hstack([satu, np.asarray(X, float)]) if self.use_x else satu
+    def _design(self, X):
+        ones_col = np.ones((len(X), 1))
+        return np.hstack([ones_col, np.asarray(X, float)]) if self.use_x else ones_col
 
     def fit(self, X, y, g):
-        A, y = self._desain(X), np.asarray(y, float)
-        nama, gi = np.unique(np.asarray(g), return_inverse=True)
+        A, y = self._design(X), np.asarray(y, float)
+        name, gi = np.unique(np.asarray(g), return_inverse=True)
         n, p, ng = len(y), A.shape[1], np.bincount(gi)
         SA = np.stack([np.bincount(gi, A[:, j]) for j in range(p)], 1)
         Sy = np.bincount(gi, y)
         AA, Ay, yy = A.T @ A, A.T @ y, y @ y
 
-        def selesaikan(lam):
+        def solve_beta(lam):
             c = lam / (1 + lam * ng)
             P, q = AA - SA.T @ (c[:, None] * SA), Ay - SA.T @ (c * Sy)
             b = np.linalg.solve(P, q)
@@ -61,20 +61,20 @@ class RandomIntercept(BaseEstimator, RegressorMixin):
 
         def nll(t):
             lam = np.exp(t)
-            _, P, rss = selesaikan(lam)
+            _, P, rss = solve_beta(lam)
             return (n - p) * np.log(rss) + np.log1p(lam * ng).sum() + np.linalg.slogdet(P)[1]
 
         lam = np.exp(minimize_scalar(nll, bounds=(-10, 6), method="bounded").x)
-        self.beta_ = selesaikan(lam)[0]
-        self.u_ = dict(zip(nama, lam * (Sy - SA @ self.beta_) / (1 + lam * ng)))
+        self.beta_ = solve_beta(lam)[0]
+        self.u_ = dict(zip(name, lam * (Sy - SA @ self.beta_) / (1 + lam * ng)))
         return self
 
     def predict(self, X, g):
-        return self._desain(X) @ self.beta_ + np.array([self.u_.get(k, 0.0) for k in np.asarray(g)])
+        return self._design(X) @ self.beta_ + np.array([self.u_.get(k, 0.0) for k in np.asarray(g)])
 
 
 class MLP(BaseEstimator, RegressorMixin):
-    """MLP kecil di CPU dengan early stopping. Data validasinya diambil dari data latih."""
+    """Small MLP on CPU with early stopping. Its validation data come from the training data."""
 
     def __init__(self, hidden=(32, 16), lr=1e-3, weight_decay=1e-4, epochs=400, batch_size=64, patience=30,
                  val_frac=0.15, random_state=42):
@@ -93,13 +93,13 @@ class MLP(BaseEstimator, RegressorMixin):
         idx = torch.randperm(len(X))
         nv = max(1, int(len(X) * self.val_frac))
         vi, ti = idx[:nv], idx[nv:]
-        lapis, d = [], X.shape[1]
+        layers, d = [], X.shape[1]
         for h in self.hidden:
-            lapis += [nn.Linear(d, h), nn.ReLU()]
+            layers += [nn.Linear(d, h), nn.ReLU()]
             d = h
-        self.model_ = nn.Sequential(*lapis, nn.Linear(d, 1))
+        self.model_ = nn.Sequential(*layers, nn.Linear(d, 1))
         opt = optim.Adam(self.model_.parameters(), lr=self.lr, weight_decay=self.weight_decay)
-        terbaik, simpan, tunggu = np.inf, None, 0
+        best, saved, waited = np.inf, None, 0
         for _ in range(self.epochs):
             for b in ti[torch.randperm(len(ti))].split(self.batch_size):
                 loss = ((self.model_(X[b]) - y[b]) ** 2).mean()
@@ -108,14 +108,14 @@ class MLP(BaseEstimator, RegressorMixin):
                 opt.step()
             with torch.no_grad():
                 v = ((self.model_(X[vi]) - y[vi]) ** 2).mean().item()
-            if v < terbaik - 1e-5:
-                terbaik, tunggu = v, 0
-                simpan = {k: t.clone() for k, t in self.model_.state_dict().items()}
+            if v < best - 1e-5:
+                best, waited = v, 0
+                saved = {k: t.clone() for k, t in self.model_.state_dict().items()}
             else:
-                tunggu += 1
-                if tunggu >= self.patience:
+                waited += 1
+                if waited >= self.patience:
                     break
-        self.model_.load_state_dict(simpan)
+        self.model_.load_state_dict(saved)
         return self
 
     def predict(self, X):
@@ -125,9 +125,9 @@ class MLP(BaseEstimator, RegressorMixin):
         return p * self.sy_ + self.my_
 
 
-def buat_model(nama, seed, ruang="utama"):
-    """Model dan ruang pencarian, sesuai bagian 4 protokol. ruang='lebar' hanya untuk sensitivitas tuning."""
-    pohon = [25, 50, 100, 200, 400, 600] if ruang == "lebar" else [100, 200, 400, 600]
+def make_model(name, seed, space="main"):
+    """Model and search space, protocol section 4. space='wide' is only for the tuning sensitivity test."""
+    tree = [25, 50, 100, 200, 400, 600] if space == "wide" else [100, 200, 400, 600]
     return {
         "Mean": lambda: (DummyRegressor(), {}),
         "Province mean": lambda: (RandomIntercept(use_x=False), {}),
@@ -141,175 +141,175 @@ def buat_model(nama, seed, ruang="utama"):
                                   {"model__max_depth": [None, 3, 6, 10], "model__min_samples_leaf": [1, 3, 5, 10, 20],
                                    "model__max_features": [0.33, 0.66, 1.0]}),
         "XGBoost": lambda: (XGBRegressor(subsample=0.8, colsample_bytree=0.8, random_state=seed, n_jobs=1, verbosity=0),
-                            {"model__n_estimators": pohon, "model__max_depth": [1, 2, 3, 4],
+                            {"model__n_estimators": tree, "model__max_depth": [1, 2, 3, 4],
                              "model__learning_rate": loguniform(0.01, 0.2), "model__reg_lambda": loguniform(0.1, 30)}),
         "MLP": lambda: (MLP(random_state=seed), {"model__hidden": [(16,), (32, 16), (64, 32)],
                                                  "model__weight_decay": loguniform(1e-5, 1e-1), "model__lr": loguniform(3e-4, 1e-2)}),
-    }[nama]()
+    }[name]()
 
 
-def pipa(est):
+def make_pipe(est):
     return Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler()), ("model", est)])
 
 
-def latih(nama, X, y, g, skema, seed=42, seed_model=None, percobaan=8, ruang="utama", params=None):
-    """Melatih satu model dari data latih saja. Mengembalikan fungsi prediksi dan parameter terpilih."""
-    est, cari = buat_model(nama, seed if seed_model is None else seed_model, ruang)
-    if getattr(est, "pakai_grup", False):
-        pra = Pipeline(pipa(None).steps[:2]).fit(X)
-        m = clone(est).fit(pra.transform(X), y, g)
-        return (lambda Xn, gn: m.predict(pra.transform(Xn), gn)), {}
-    p = pipa(est)
+def fit_model(name, X, y, g, scheme, seed=42, seed_model=None, trials=8, space="main", params=None):
+    """Fit one model on training data only. Returns a prediction function and the chosen parameters."""
+    est, search_space = make_model(name, seed if seed_model is None else seed_model, space)
+    if getattr(est, "uses_groups", False):
+        prep = Pipeline(make_pipe(None).steps[:2]).fit(X)
+        m = clone(est).fit(prep.transform(X), y, g)
+        return (lambda Xn, gn: m.predict(prep.transform(Xn), gn)), {}
+    p = make_pipe(est)
     if params is not None:
         p.set_params(**params).fit(X, y)
         return (lambda Xn, gn: p.predict(Xn)), params
-    if not cari:
+    if not search_space:
         p.fit(X, y)
         return (lambda Xn, gn: p.predict(Xn)), {}
-    s = RandomizedSearchCV(p, cari, n_iter=percobaan, cv=lipatan_dalam(skema, seed), random_state=seed,
+    s = RandomizedSearchCV(p, search_space, n_iter=trials, cv=inner_folds(scheme, seed), random_state=seed,
                            scoring="neg_root_mean_squared_error", n_jobs=1)
-    s.fit(X, y, groups=g if skema == "antarprovinsi" else None)
+    s.fit(X, y, groups=g if scheme == "lopo" else None)
     return (lambda Xn, gn: s.best_estimator_.predict(Xn)), s.best_params_
 
 
-# ---------------------------------------------------------------- tugas
+# ---------------------------------------------------------------- tasks
 @dataclass(frozen=True)
-class Tugas:
-    tahun: int
+class Task:
+    year: int
     model: str
-    skema: str
-    fitur: str = "gabungan"
-    daerah: str = "semua"       # atau "sama477"
-    seed: int = 42              # lipatan, tuning, dan model
-    seed_model: int | None = None  # hanya MLP: inisialisasi dan data validasi
-    ulangan: int = 3
-    percobaan: int = 8
-    ruang: str = "utama"
+    scheme: str
+    features: str = "combined"
+    districts: str = "all"       # or "common477"
+    seed: int = 42              # folds, tuning and model
+    seed_model: int | None = None  # MLP only: initialisation and validation data
+    repeats: int = 3
+    trials: int = 8
+    space: str = "main"
 
     @property
-    def nama(self):
+    def name(self):
         a = asdict(self)
         return "__".join(str(v).replace(" ", "-") for v in a.values() if v is not None)
 
 
-def daftar_tugas(cfg):
-    """Semua tugas yang dibutuhkan paper, dikelompokkan per tahap."""
-    v, m, s = cfg["validasi"], cfg["model"], cfg["sensitivitas"]
-    umum = dict(seed=cfg["seed"], ulangan=v["ulangan"], percobaan=m["percobaan"])
-    pas, sk, th = m["pasangan"], list(SKEMA), [2023, 2022]
+def list_tasks(cfg):
+    """Every task the paper needs, grouped by stage."""
+    v, m, s = cfg["validation"], cfg["model"], cfg["sensitivity"]
+    common = dict(seed=cfg["seed"], repeats=v["repeats"], trials=m["trials"])
+    pair, sk, yr = m["pair"], list(SCHEMES), [2023, 2022]
     t = {}
-    t["utama"] = [Tugas(2023, n, k, **umum) for n in MODEL if n != "MLP" for k in sk]
-    t["utama"] += [Tugas(2022, n, k, **umum) for n in ["Mean", "Province mean", *pas] for k in sk]
-    t["bocor"] = [Tugas(y, n, k, "bocor", **umum) for y in th for n in pas for k in sk]
-    t["level"] = [Tugas(y, n, k, f, **umum) for y in th for f in ["kabkota", "provinsi"] for n in pas for k in sk]
-    t["plasebo"] = [Tugas(y, n, "acak", f"plasebo_{i}", **{**umum, "ulangan": 1})
-                    for y in th for n in pas for i in range(cfg["uji"]["plasebo"])]
-    t["sama477"] = [Tugas(y, n, k, daerah="sama477", **umum) for y in th for n in pas for k in sk]
-    t["seed"] = [Tugas(2023, n, k, **{**umum, "seed": i, "ulangan": 1}) for i in range(s["jumlah_seed"]) for n in pas for k in sk]
-    t["tuning"] = [Tugas(y, n, k, ruang="lebar", **{**umum, "percobaan": s["percobaan_tuning"]}) for y in th for n in pas for k in sk]
-    t["mlp"] = [Tugas(2023, "MLP", k, seed_model=i, **umum) for i in m["seed_mlp"] for k in sk]
+    t["main"] = [Task(2023, n, k, **common) for n in MODEL if n != "MLP" for k in sk]
+    t["main"] += [Task(2022, n, k, **common) for n in ["Mean", "Province mean", *pair] for k in sk]
+    t["leaky"] = [Task(y, n, k, "leaky", **common) for y in yr for n in pair for k in sk]
+    t["level"] = [Task(y, n, k, f, **common) for y in yr for f in ["district", "province"] for n in pair for k in sk]
+    t["placebo"] = [Task(y, n, "random", f"placebo_{i}", **{**common, "repeats": 1})
+                    for y in yr for n in pair for i in range(cfg["inference"]["placebo"])]
+    t["common477"] = [Task(y, n, k, districts="common477", **common) for y in yr for n in pair for k in sk]
+    t["seed"] = [Task(2023, n, k, **{**common, "seed": i, "repeats": 1}) for i in range(s["n_seeds"]) for n in pair for k in sk]
+    t["tuning"] = [Task(y, n, k, space="wide", **{**common, "trials": s["tuning_trials"]}) for y in yr for n in pair for k in sk]
+    t["mlp"] = [Task(2023, "MLP", k, seed_model=i, **common) for i in m["mlp_seeds"] for k in sk]
     return t
 
 
-class Pelatih:
-    """Menjalankan tugas dan menyimpan prediksinya."""
+class Trainer:
+    """Runs tasks and stores their predictions."""
 
     def __init__(self, cfg, data, info, folder):
         self.cfg, self.md5, self.folder = cfg, info["md5"], folder
-        self.data = {"semua": data, "sama477": daerah_sama(data, cfg)}
+        self.data = {"all": data, "common477": common_districts(data, cfg)}
         folder.mkdir(parents=True, exist_ok=True)
 
-    def tahun(self, tugas):
-        return self.data[tugas.daerah][tugas.tahun]
+    def year(self, task):
+        return self.data[task.districts][task.year]
 
-    def _sidik(self, isi):
-        """Simpanan lama hanya dipakai kalau data, pengaturan, dan kode modelnya sama."""
-        kode = "".join(Path(__file__).with_name(f).read_text(encoding="utf-8") for f in ("train.py", "validation.py", "preprocess.py"))
-        return hashlib.md5(json.dumps([isi, self.md5, self.cfg, kode], sort_keys=True).encode()).hexdigest()
+    def _fingerprint(self, content):
+        """Saved results are reused only if data, settings and model code are unchanged."""
+        codes = "".join(Path(__file__).with_name(f).read_text(encoding="utf-8") for f in ("train.py", "validation.py", "preprocess.py"))
+        return hashlib.md5(json.dumps([content, self.md5, self.cfg, codes], sort_keys=True).encode()).hexdigest()
 
-    def ambil(self, tugas):
-        p, sidik = self.folder / f"{tugas.nama}.npz", self._sidik(asdict(tugas))
+    def fetch(self, task):
+        p, fingerprint = self.folder / f"{task.name}.npz", self._fingerprint(asdict(task))
         if p.exists():
             z = np.load(p)
-            if str(z["sidik"]) == sidik:
+            if str(z["fingerprint"]) == fingerprint:
                 return z["oof"], json.loads(str(z["params"]))
-        raise LookupError(f"Hasil '{tugas.nama}' belum ada. Jalankan tahap latih dulu.")
+        raise LookupError(f"The result '{task.name}' is missing. Run the training stage first.")
 
-    def jalankan(self, tugas):
+    def run(self, task):
         try:
-            return self.ambil(tugas)
+            return self.fetch(task)
         except LookupError:
             pass
-        t, lip = self.tahun(tugas), self.cfg["validasi"]["lipatan"]
-        X = tabel_x(t, tugas.fitur, self.cfg)
-        reps = lipatan_luar(tugas.skema, len(t.y), t.grup, tugas.seed, lip, tugas.ulangan)
-        hasil = Parallel(n_jobs=-1)(delayed(_satu_lipatan)(tugas, X, t.y, t.grup, tr, te) for r in reps for tr, te in r)
+        t, n_folds = self.year(task), self.cfg["validation"]["folds"]
+        X = x_table(t, task.features, self.cfg)
+        reps = outer_folds(task.scheme, len(t.y), t.group, task.seed, n_folds, task.repeats)
+        results = Parallel(n_jobs=-1)(delayed(_one_fold)(task, X, t.y, t.group, tr, te) for r in reps for tr, te in r)
         oof, params, k = np.full((len(reps), len(t.y)), np.nan), [], 0
         for i, r in enumerate(reps):
             for _, te in r:
-                oof[i, te], p = hasil[k]
+                oof[i, te], p = results[k]
                 params.append(p)
                 k += 1
-        assert not np.isnan(oof).any(), "Ada daerah yang tidak pernah menjadi data uji"
-        np.savez_compressed(self.folder / f"{tugas.nama}.npz", oof=oof, params=json.dumps(params, default=_ke_json),
-                            sidik=self._sidik(asdict(tugas)))
+        assert not np.isnan(oof).any(), "Some districts were never in the test data"
+        np.savez_compressed(self.folder / f"{task.name}.npz", oof=oof, params=json.dumps(params, default=_to_json),
+                            fingerprint=self._fingerprint(asdict(task)))
         return oof, params
 
-    def tetangga(self):
-        """Kurva keterlihatan provinsi (sensitivitas). Hyperparameter diambil dari tuning antarprovinsi,
-        jadi provinsi uji tidak ikut memengaruhi tuning."""
-        p, s = self.folder / "tetangga.csv", self.cfg["sensitivitas"]
-        tanda = self.folder / "tetangga.sidik"
-        sidik = self._sidik("tetangga")
-        if p.exists() and tanda.exists() and tanda.read_text() == sidik:
+    def neighbours(self):
+        """Province visibility curve (sensitivity). Hyperparameters come from the leave-one-province-out tuning,
+        so the test province does not influence them."""
+        p, s = self.folder / "neighbours.csv", self.cfg["sensitivity"]
+        stamp = self.folder / "neighbours.fingerprint"
+        fingerprint = self._fingerprint("neighbours")
+        if p.exists() and stamp.exists() and stamp.read_text() == fingerprint:
             return pd.read_csv(p)
-        t = self.data["semua"][2023]
-        X = tabel_x(t, "gabungan", self.cfg)
-        kode, nama = pd.factorize(t.grup, sort=True)
-        layak = [i for i in range(len(nama)) if (kode == i).sum() >= s["min_kabkota"]]
-        umum = dict(seed=self.cfg["seed"], ulangan=self.cfg["validasi"]["ulangan"], percobaan=self.cfg["model"]["percobaan"])
-        par = {n: self.jalankan(Tugas(2023, n, "antarprovinsi", **umum))[1] for n in self.cfg["model"]["pasangan"]}
-        hasil = Parallel(n_jobs=-1)(delayed(_satu_tetangga)(n, gi, r, X, t.y, t.grup, kode, s["tetangga"], par.get(n, {gi: None})[gi])
-                                    for n in ["Province mean", "Ridge", "XGBoost", "Mixed-effects"] for gi in layak
-                                    for r in range(s["ulangan_tetangga"]))
-        d = pd.DataFrame([b for h in hasil for b in h], columns=["model", "provinsi", "ulangan", "k", "mse"])
-        d["provinsi"] = nama[d["provinsi"]]
+        t = self.data["all"][2023]
+        X = x_table(t, "combined", self.cfg)
+        codes, name = pd.factorize(t.group, sort=True)
+        eligible = [i for i in range(len(name)) if (codes == i).sum() >= s["min_districts"]]
+        common = dict(seed=self.cfg["seed"], repeats=self.cfg["validation"]["repeats"], trials=self.cfg["model"]["trials"])
+        par = {n: self.run(Task(2023, n, "lopo", **common))[1] for n in self.cfg["model"]["pair"]}
+        results = Parallel(n_jobs=-1)(delayed(_one_neighbour_curve)(n, gi, r, X, t.y, t.group, codes, s["neighbours"], par.get(n, {gi: None})[gi])
+                                    for n in ["Province mean", "Ridge", "XGBoost", "Mixed-effects"] for gi in eligible
+                                    for r in range(s["neighbour_repeats"]))
+        d = pd.DataFrame([b for h in results for b in h], columns=["model", "province", "repeats", "k", "mse"])
+        d["province"] = name[d["province"]]
         d.to_csv(p, index=False)
-        tanda.write_text(sidik)
+        stamp.write_text(fingerprint)
         return d
 
 
-def _ke_json(o):
+def _to_json(o):
     return o.item() if hasattr(o, "item") else list(o)
 
 
-def _satu_lipatan(tugas, X, y, g, tr, te):
+def _one_fold(task, X, y, g, tr, te):
     warnings.filterwarnings("ignore")
-    f, params = latih(tugas.model, X.iloc[tr], y[tr], g[tr], tugas.skema, tugas.seed, tugas.seed_model, tugas.percobaan, tugas.ruang)
+    f, params = fit_model(task.model, X.iloc[tr], y[tr], g[tr], task.scheme, task.seed, task.seed_model, task.trials, task.space)
     return f(X.iloc[te], g[te]), params
 
 
-def _satu_tetangga(nama, gi, r, X, y, g, kode, ks, params):
+def _one_neighbour_curve(name, gi, r, X, y, g, codes, ks, params):
     warnings.filterwarnings("ignore")
-    idx = np.random.default_rng(10_000 * r + gi).permutation(np.where(kode == gi)[0])
-    kolam, te, lain, keluar = idx[:8], idx[8:], np.where(kode != gi)[0], []
+    idx = np.random.default_rng(10_000 * r + gi).permutation(np.where(codes == gi)[0])
+    pool, te, others, out = idx[:8], idx[8:], np.where(codes != gi)[0], []
     for k in ks:
-        tr = np.concatenate([lain, kolam[:k]])
-        f, _ = latih(nama, X.iloc[tr], y[tr], g[tr], "antarprovinsi", params=params)
-        keluar.append((nama, gi, r, k, float(((f(X.iloc[te], g[te]) - y[te]) ** 2).mean())))
-    return keluar
+        tr = np.concatenate([others, pool[:k]])
+        f, _ = fit_model(name, X.iloc[tr], y[tr], g[tr], "lopo", params=params)
+        out.append((name, gi, r, k, float(((f(X.iloc[te], g[te]) - y[te]) ** 2).mean())))
+    return out
 
 
-def jalankan_tahap(pelatih, tahap):
-    t0, semua = time.time(), daftar_tugas(pelatih.cfg)
-    for nama in tahap:
-        if nama == "tetangga":
-            pelatih.tetangga()
-            print(f"[{(time.time() - t0) / 60:6.1f} menit] tetangga selesai", flush=True)
+def run_stages(trainer, stages):
+    t0, full = time.time(), list_tasks(trainer.cfg)
+    for name in stages:
+        if name == "neighbours":
+            trainer.neighbours()
+            print(f"[{(time.time() - t0) / 60:6.1f} min] neighbours done", flush=True)
             continue
-        for i, tugas in enumerate(semua[nama], 1):
-            pelatih.jalankan(tugas)
-            print(f"[{(time.time() - t0) / 60:6.1f} menit] {nama} {i}/{len(semua[nama])}: {tugas.nama}", flush=True)
+        for i, task in enumerate(full[name], 1):
+            trainer.run(task)
+            print(f"[{(time.time() - t0) / 60:6.1f} min] {name} {i}/{len(full[name])}: {task.name}", flush=True)
 
 
-TAHAP = ["utama", "bocor", "plasebo", "level", "sama477", "seed", "tetangga", "tuning", "mlp"]
+STAGES = ["main", "leaky", "placebo", "level", "common477", "seed", "neighbours", "tuning", "mlp"]

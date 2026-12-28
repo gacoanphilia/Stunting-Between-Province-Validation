@@ -1,27 +1,27 @@
-"""Pembagian data dan uji ketidakpastian."""
+"""Data splits and uncertainty."""
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold, KFold, LeaveOneGroupOut, RepeatedKFold
 
-SKEMA = {"acak": "Validasi acak", "antarprovinsi": "Validasi antarprovinsi"}
+SCHEMES = {"random": "Random CV", "lopo": "Leave-one-province-out CV"}
 
 
-def lipatan_luar(skema, n, grup, seed, lipatan, ulangan):
-    """Daftar ulangan. Tiap ulangan berisi pasangan (latih, uji) yang mencakup semua daerah sekali."""
-    kosong = np.zeros(n)
-    if skema == "antarprovinsi":
-        return [list(LeaveOneGroupOut().split(kosong, groups=grup))]
-    s = list(RepeatedKFold(n_splits=lipatan, n_repeats=ulangan, random_state=seed).split(kosong))
-    return [s[i:i + lipatan] for i in range(0, len(s), lipatan)]
+def outer_folds(scheme, n, group, seed, folds, repeats):
+    """List of repeats. Each repeat holds (train, test) pairs that cover every district once."""
+    empty = np.zeros(n)
+    if scheme == "lopo":
+        return [list(LeaveOneGroupOut().split(empty, groups=group))]
+    s = list(RepeatedKFold(n_splits=folds, n_repeats=repeats, random_state=seed).split(empty))
+    return [s[i:i + folds] for i in range(0, len(s), folds)]
 
 
-def lipatan_dalam(skema, seed):
-    """Lipatan untuk tuning, dibuat dari data latih saja."""
-    return GroupKFold(5) if skema == "antarprovinsi" else KFold(5, shuffle=True, random_state=seed)
+def inner_folds(scheme, seed):
+    """Tuning folds, made from training data only."""
+    return GroupKFold(5) if scheme == "lopo" else KFold(5, shuffle=True, random_state=seed)
 
 
-def galat_kuadrat(oof, y):
-    """Galat kuadrat per daerah, dirata-ratakan antarulangan."""
+def squared_error(oof, y):
+    """Squared error per district, averaged over repeats."""
     return ((np.atleast_2d(oof) - y) ** 2).mean(0)
 
 
@@ -29,36 +29,36 @@ def akar(e):
     return float(np.sqrt(e.mean()))
 
 
-def ringkas(titik, tarikan):
-    lo, hi = np.percentile(tarikan, [2.5, 97.5])
-    return {"estimasi": float(titik), "ci_lo": float(lo), "ci_hi": float(hi)}
+def summarise(point, draws):
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    return {"estimate": float(point), "ci_lo": float(lo), "ci_hi": float(hi)}
 
 
-class BootstrapProvinsi:
-    """Cluster bootstrap: yang diambil ulang adalah provinsi, bukan kab/kota. Model tidak dilatih ulang."""
+class ProvinceBootstrap:
+    """Cluster bootstrap: provinces are resampled, not districts. Models are not refitted."""
 
-    def __init__(self, grup, n_boot, seed):
-        self.kode, nama = pd.factorize(grup)
-        self.jumlah, g = np.bincount(self.kode), len(nama)
+    def __init__(self, group, n_boot, seed):
+        self.codes, name = pd.factorize(group)
+        self.counts, g = np.bincount(self.codes), len(name)
         self.b = np.random.default_rng(seed).multinomial(g, np.ones(g) / g, size=n_boot)
 
     def rmse(self, e):
-        return np.sqrt((self.b @ np.bincount(self.kode, e)) / (self.b @ self.jumlah))
+        return np.sqrt((self.b @ np.bincount(self.codes, e)) / (self.b @ self.counts))
 
     def ci_rmse(self, e):
-        return ringkas(akar(e), self.rmse(e))
+        return summarise(akar(e), self.rmse(e))
 
-    def selisih(self, a, b):
-        """RMSE(a) - RMSE(b). Positif berarti b lebih baik."""
-        return ringkas(akar(a) - akar(b), self.rmse(a) - self.rmse(b))
+    def difference(self, a, b):
+        """RMSE(a) - RMSE(b). Positive means b is better."""
+        return summarise(akar(a) - akar(b), self.rmse(a) - self.rmse(b))
 
-    def perubahan(self, a1, b1, a2, b2):
-        """Selisih pada skema 1 dikurangi selisih pada skema 2."""
-        return ringkas((akar(a1) - akar(b1)) - (akar(a2) - akar(b2)),
+    def gap_change(self, a1, b1, a2, b2):
+        """Gap under scheme 1 minus gap under scheme 2."""
+        return summarise((akar(a1) - akar(b1)) - (akar(a2) - akar(b2)),
                        (self.rmse(a1) - self.rmse(b1)) - (self.rmse(a2) - self.rmse(b2)))
 
-    def rmse_per_provinsi(self, e):
-        return np.sqrt(np.bincount(self.kode, e) / self.jumlah)
+    def rmse_by_province(self, e):
+        return np.sqrt(np.bincount(self.codes, e) / self.counts)
 
 
 def holm(p):
