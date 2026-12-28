@@ -12,8 +12,11 @@ catboost_info/
 notebooks/*.zip
 notebooks/*_lokal.ipynb
 
-# Data: satu-satunya salinan resmi ada di data/raw/
+# Data mentah tidak diunggah sampai ketentuan BPS dan Kemenkes dicek (lihat data/SUMBER_DATA.md)
+data/raw/*
+!data/raw/.gitkeep
 notebooks/*.csv
+notebooks/*_kaggle.ipynb
 data/processed/
 
 # Rahasia, PDF berhak cipta, dan log diskusi (selama repo public)
