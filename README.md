@@ -2,8 +2,6 @@
 
 Proyek ini menguji apakah penilaian model machine learning untuk prevalensi stunting berubah ketika model diuji di provinsi yang belum pernah dilihatnya, dan ketika ada variabel bocor di dalam data. Hasilnya ditujukan untuk peneliti dan pembuat kebijakan yang memakai prediksi stunting tingkat kabupaten/kota.
 
-> Judul masih menunggu persetujuan dosen.
-
 **FINAL PROJECT SUPERVISED MACHINE LEARNING**  
 **Program Studi**: S-1 Sains Data  
 **Semester**: Gasal 2026/2027
@@ -193,7 +191,7 @@ Stunting-Validasi-Antarprovinsi/
 | Persetujuan protokol, uji plasebo sebagai RQ4, cluster bootstrap, 5 seed MLP, dan uji tuning 30 percobaan | Menyusun draf protokol dan menjelaskan pilihan serta kelemahannya |
 | Keputusan bahwa data harus disusun sepenuhnya oleh kode dan repositori harus bisa dijalankan siapa pun | Menulis sebagian besar kode di `scripts/` dan `run.py`, serta membantu pembuatan ketiga notebook |
 | Penyediaan data mentah, serta run notebook dan `run.py` di Kaggle | Mencocokkan data dengan sumber dan memeriksa hasil run |
-| Pemilihan judul untuk diajukan ke dosen | Mengusulkan judul, mencari penelitian terdahulu, serta menulis draf README dan draf teks paper |
+| Pemilihan judul dan pengajuannya ke dosen (disetujui 29 Desember 2026) | Mengusulkan judul, mencari penelitian terdahulu, serta menulis draf README dan draf teks paper |
 
 **Verifikasi:**
 

@@ -6,7 +6,7 @@ Deklarasi penggunaan AI ada di [README](README.md#deklarasi-penggunaan-ai).
 
 | Tanggal | Tujuan | Yang dipakai atau diubah kelompok | Verifikasi |
 |---|---|---|---|
-| 28-12-2026 | Mencari penelitian terdahulu dan mengusulkan judul | Rujukan utama dibatasi pada stunting di Indonesia. Judul usulan dibawa ke dosen | Sudah diverifikasi anggota kelompok, 29-12-2026: sembilan studi, pada bagian yang dikutip |
+| 28-12-2026 | Mencari penelitian terdahulu dan mengusulkan judul | Rujukan utama dibatasi pada stunting di Indonesia. Judul usulan dibawa ke dosen dan disetujui, 29-12-2026 | Sudah diverifikasi anggota kelompok, 29-12-2026: sembilan studi, pada bagian yang dikutip |
 | 28-12-2026 | Menyusun draf protokol analisis | Disetujui dengan 4 keputusan: uji plasebo, cluster bootstrap, 5 seed MLP, dan uji tuning 30 percobaan | Sudah diverifikasi anggota kelompok, 28-12-2026 |
 | 28-12-2026 | Membantu pembuatan tiga notebook dan mengoreksi cara membaca hasilnya | Notebook dijalankan ulang oleh kelompok di Kaggle | Sudah diverifikasi anggota kelompok, 29-12-2026 |
 | 28-12-2026 | Menulis sebagian besar kode di `scripts/` dan `run.py` | Dipakai. Data disusun oleh kode, tanpa unduhan dari Kaggle | Sudah diverifikasi anggota kelompok, 28-12-2026 |
