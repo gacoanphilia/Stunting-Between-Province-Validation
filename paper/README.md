@@ -18,7 +18,7 @@ This folder contains the manuscript in two languages and the pipeline figure. Th
 | [`gambar/pipeline_en.png`](gambar/pipeline_en.png) | [`gambar/pipeline.png`](gambar/pipeline.png) | Analysis pipeline (Fig. 1), drawn from the protocol and the code |
 
 - **Indonesian version:** checked and approved by team members on December 29, 2026. It no longer changes.
-- **English version:** translated from the Indonesian version and read by team members on December 30, 2026. Language editing is still in progress. If the two versions differ, the English version prevails.
+- **English version:** translated from the Indonesian version and read by team members on December 30, 2026. The abstract, the contributions, the discussion (Section IV-E), and the conclusion were then rewritten from the team's own text, with corrections and language polishing by Claude. If the two versions differ, the English version prevails.
 - **Citations:** the Indonesian files use keys such as `[Jaya 2026]`. The English files use the numbers of the reference list.
 
 ## Where the Numbers Come From

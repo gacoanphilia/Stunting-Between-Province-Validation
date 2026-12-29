@@ -226,6 +226,7 @@ Terms needed to read the file names and result tables:
 | Providing the raw data, and running the notebooks and `run.py` on Kaggle | Checking the data against their sources and checking the run results |
 | Choosing the title and submitting it to the lecturer (approved on December 29, 2026) | Suggesting titles, searching for previous studies, drafting the READMEs and the paper text, and translating the paper into English |
 | Short answers for the discussion, conclusion, and research gap, and checking all seven chapters | Correcting those answers and turning them into draft sentences |
+| Their own English text for the abstract, contributions, discussion, and conclusion | Correcting that text and polishing the language |
 
 **Verification:**
 
@@ -233,7 +234,7 @@ Terms needed to read the file names and result tables:
 - **By the team:** the protocol and its changes were approved before the final run. The code was verified by team members on December 28, 2026.
 - **Previous studies:** team members read the ten comparison studies in the original papers, for the parts that are cited.
 - **Method references:** team members read six main and nine supporting references, for the parts that are cited.
-- **Manuscript:** team members checked all seven files of the Indonesian version on December 29, 2026, and read the English translation on December 30, 2026.
+- **Manuscript:** team members checked all seven files of the Indonesian version on December 29, 2026, and read the English translation on December 30, 2026. They then rewrote the abstract, contributions, discussion, and conclusion.
 
 The team takes full responsibility for the entire content of this repository.
 

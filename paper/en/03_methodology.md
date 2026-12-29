@@ -1,6 +1,6 @@
 # III. Methodology
 
-> **Status:** English translation of [03_metodologi.md](../03_metodologi.md), read and checked by team members on December 30, 2026. Language editing is still in progress. Citation numbers refer to [06_references.md](06_references.md).
+> **Status:** English version of [03_metodologi.md](../03_metodologi.md). The translation was read by team members on December 30, 2026. Citation numbers refer to [06_references.md](06_references.md).
 
 This is a predictive study. It assesses the error for districts that were not used in training, not causal relationships. Fig. 1 summarizes the analysis pipeline.
 

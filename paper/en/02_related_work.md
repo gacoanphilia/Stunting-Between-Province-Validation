@@ -1,6 +1,6 @@
 # II. Related Work
 
-> **Status:** English translation of [02_tinjauan_pustaka.md](../02_tinjauan_pustaka.md), read and checked by team members on December 30, 2026. Language editing is still in progress. Citation numbers refer to [06_references.md](06_references.md).
+> **Status:** English version of [02_tinjauan_pustaka.md](../02_tinjauan_pustaka.md). The translation was read by team members on December 30, 2026. Citation numbers refer to [06_references.md](06_references.md).
 
 ### A. Stunting Prediction in Indonesia
 

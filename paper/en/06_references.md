@@ -1,10 +1,10 @@
 # AI Use Statement and References
 
-> **Status:** English translation of [06_daftar_pustaka.md](../06_daftar_pustaka.md), read and checked by team members on December 30, 2026. Language editing is still in progress. Citation numbers in the other files refer to this list.
+> **Status:** English version of [06_daftar_pustaka.md](../06_daftar_pustaka.md). The translation was read by team members on December 30, 2026. Citation numbers in the other files refer to this list.
 
 ## AI Use Statement
 
-During the preparation of this work, the authors used Claude (Anthropic) to search for previous studies, draft the protocol, write most of the code, check the results, draw the analysis pipeline, draft the text, and translate it from Indonesian into English. The authors decided the direction of the research, approved the protocol before the final pipeline was run, ran the analysis, and selected the content to be used. A summary of AI use is available in the research repository (`LOG_AI.md`). After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of this paper.
+During the preparation of this work, the authors used Claude (Anthropic) to search for previous studies, draft the protocol, write most of the code, check the results, draw the analysis pipeline, draft the text, translate it from Indonesian into English, and polish the language. The authors decided the direction of the research, approved the protocol before the final pipeline was run, ran the analysis, and selected the content to be used. A summary of AI use is available in the research repository (`LOG_AI.md`). After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of this paper.
 
 ## References
 

@@ -1,6 +1,6 @@
 # I. Introduction
 
-> **Status:** English translation of [01_pendahuluan.md](../01_pendahuluan.md), read and checked by team members on December 30, 2026. Language editing is still in progress. Citation numbers refer to [06_references.md](06_references.md).
+> **Status:** English version of [01_pendahuluan.md](../01_pendahuluan.md). The translation was read by team members on December 30, 2026. The list of contributions was rewritten from the team's own text, with corrections and language polishing by Claude. Citation numbers refer to [06_references.md](06_references.md).
 
 Stunting prevalence in Indonesia varies widely between districts. In the 2023 Indonesian Health Survey (SKI), the median district prevalence was 22.6%, while the highest value was 50.2% [1]. District-level figures are needed to identify areas that are falling behind, but they are not always available. In 2023, 15 districts had no estimate, and in 2022 the entire province of East Nusa Tenggara (NTT) was not surveyed [2]. In such cases, predictions from published indicators can provide supplementary information, as long as their performance is assessed in an appropriate way.
 
@@ -37,8 +37,8 @@ This study aims to examine how between-province validation and data leakage chan
 
 The contributions of this study are as follows.
 
-1. We test the change in the difference between Ridge and XGBoost from random to between-province validation, with a confidence interval, and repeat the test on data from another survey (Table VII).
-2. We use a placebo test to examine whether the content of the province-level indicators adds information beyond province identity (Table VIII).
-3. We measure how much wasting and underweight increase the scores under both validation schemes (Table IX).
+1. *Change in the difference.* We test, with a confidence interval, whether the performance difference between Ridge and XGBoost shifts from random to between-province validation, and repeat that check on a second survey (Table VII).
+2. *Placebo test.* We use a placebo test to examine whether the actual province-level indicators add information beyond province identity alone (Table VIII).
+3. *Leaky variables.* We measure how much adding wasting and underweight raises the scores under both validation schemes (Table IX).
 
 The results are intended for researchers who build similar models and for users of their predictions. Researchers can choose a validation scheme that matches how their model will be used. Users can check whether a model's score was obtained in new provinces before applying it to districts without a survey. Section II discusses previous work in more detail, Section III describes the data and methods, Section IV presents and discusses the results, and Section V concludes.
