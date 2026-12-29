@@ -215,11 +215,11 @@ class Penilai:
         fig, ax = plt.subplots(figsize=(7.2, 4))
         yy = np.arange(len(d))
         ax.hlines(yy, d.min(axis=1), d.max(axis=1), color="#cfcfcf", lw=2)
-        ax.scatter(d.acak, yy, s=50, color=BIRU, label="Validasi acak", zorder=3)
-        ax.scatter(d.antarprovinsi, yy, s=50, color=ORANYE, marker="D", label="Validasi antarprovinsi", zorder=3)
+        ax.scatter(d.acak, yy, s=50, color=BIRU, label="Random validation", zorder=3)
+        ax.scatter(d.antarprovinsi, yy, s=50, color=ORANYE, marker="D", label="Between-province validation", zorder=3)
         ax.set_yticks(yy, d.index)
         ax.grid(axis="y", visible=False)
-        ax.set_xlabel("RMSE, 2023 (poin persentase, lebih kecil lebih baik)")
+        ax.set_xlabel("RMSE, 2023 (percentage points, lower is better)")
         ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=2)
         self.simpan_gambar(fig, "gambar1_rmse_model")
 
@@ -235,14 +235,14 @@ class Penilai:
             ax.axvline(0, color=TINTA, lw=1)
             ax.set_title(str(th), loc="left", fontsize=10)
             ax.grid(axis="y", visible=False)
-            ax.set_yticks(yy, ["Perubahan selisih", "Selisih, antarprovinsi", "Selisih, acak"])
+            ax.set_yticks(yy, ["Change in difference", "Difference, between-province", "Difference, random"])
             ax.set_ylim(-.5, 2.6)
-        fig.supxlabel("RMSE Ridge dikurangi RMSE XGBoost (CI 95%). Positif: XGBoost lebih baik", fontsize=9, color=TINTA2, y=-.08)
+        fig.supxlabel("RMSE of Ridge minus RMSE of XGBoost (95% CI). Positive difference: XGBoost is better", fontsize=9, color=TINTA2, y=-.08)
         self.simpan_gambar(fig, "gambar2_rq1_selisih")
 
     def gambar_rq4(self, d):
         fig, axes = plt.subplots(1, 2, figsize=(9, 2.8), sharex=True, sharey=True)
-        rng, label = np.random.default_rng(0), ["X kab/kota saja", "+ angka acak per provinsi", "+ X provinsi asli"]
+        rng, label = np.random.default_rng(0), ["District predictors only", "+ random numbers per province", "+ actual province predictors"]
         for ax, th in zip(axes, (2023, 2022)):
             for m, geser in ((self.linear, .15), (self.pohon, -.15)):
                 r = d[(d.tahun == th) & (d.model == m)].iloc[0]
@@ -253,7 +253,7 @@ class Penilai:
             ax.set_title(str(th), loc="left", fontsize=10)
             ax.grid(axis="y", visible=False)
             ax.set_yticks([2, 1, 0], label)
-            ax.set_xlabel("R2, validasi acak")
+            ax.set_xlabel("R2, random validation")
         axes[1].legend(loc="upper left", bbox_to_anchor=(1, 1))
         self.simpan_gambar(fig, "gambar3_rq4_plasebo")
 
@@ -265,8 +265,8 @@ class Penilai:
             ax.plot(range(len(q)), q.RMSE, color=c, marker=mk, lw=2, ms=6, mec="white", label=m)
         ax.set_xticks(range(len(q)), q.kabkota_terlihat)
         ax.grid(axis="x", visible=False)
-        ax.set_xlabel("Jumlah kab/kota dari provinsi uji yang ikut dilatih")
-        ax.set_ylabel("RMSE (poin persentase)")
+        ax.set_xlabel("Number of districts from the test province used in training")
+        ax.set_ylabel("RMSE (percentage points)")
         ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(.5, 1))
         self.simpan_gambar(fig, "gambar4_keterlihatan_provinsi")
 

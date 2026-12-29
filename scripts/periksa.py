@@ -8,7 +8,7 @@ from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
 MENTAH = AKAR / "data" / "raw"
-REPO = "https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi"
+REPO = "https://github.com/gacoanphilia/Stunting-Between-Province-Validation"
 FILE_REPO = ["requirements.txt", "configs/config.toml", "configs/urutan_2023.txt", "configs/acuan_notebook.csv", "configs/protokol.md",
              "data/sumber.toml", "data/tabel/ikps.csv", "data/tabel/y_2022.csv", "data/tabel/y_2023.csv", "data/tabel/y_2024.csv", "scripts/preprocess.py", "scripts/validation.py", "scripts/train.py", "scripts/evaluate.py", "scripts/collect_data.py"]
 LIBRARY = {"numpy": "numpy", "pandas": "pandas", "scipy": "scipy", "sklearn": "scikit-learn", "xgboost": "xgboost", "torch": "torch",
@@ -27,7 +27,7 @@ def repo_dan_library(library=tuple(LIBRARY)):
     kurang = [f for f in FILE_REPO if not (AKAR / f).is_file()]
     if kurang:
         berhenti("File repo tidak lengkap.", "Yang kurang:", *[f"  - {f}" for f in kurang], "", "Clone ulang seluruh repo, jangan mengunduh file satu per satu:",
-                 f"  git clone {REPO}.git", "  cd Stunting-Validasi-Antarprovinsi")
+                 f"  git clone {REPO}.git", "  cd Stunting-Between-Province-Validation")
     kurang = [LIBRARY[m] for m in library if importlib.util.find_spec(m) is None]
     if kurang:
         berhenti("Library Python belum lengkap.", f"Yang kurang: {', '.join(kurang)}", "", "Jalankan dari folder repo:", "  python -m pip install -r requirements.txt",

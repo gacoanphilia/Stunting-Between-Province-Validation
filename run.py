@@ -20,7 +20,7 @@ try:
     from scripts import periksa
 except ImportError:
     raise SystemExit("\nBERHENTI: folder scripts/ tidak ada atau tidak lengkap.\n\nClone seluruh repo, jangan mengunduh file satu per satu:\n"
-                     "  git clone https://github.com/gacoanphilia/Stunting-Validasi-Antarprovinsi.git\n  cd Stunting-Validasi-Antarprovinsi\n  python run.py")
+                     "  git clone https://github.com/gacoanphilia/Stunting-Between-Province-Validation.git\n  cd Stunting-Between-Province-Validation\n  python run.py")
 if __name__ == "__main__":
     periksa.repo_dan_library()
 
