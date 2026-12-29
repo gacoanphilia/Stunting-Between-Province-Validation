@@ -1,22 +1,22 @@
-# Ketentuan Penggunaan Data
+# Terms of Use for the Data
 
-**Data di folder ini tidak termasuk lisensi MIT.** File [`LICENSE`](../LICENSE) hanya berlaku untuk kode dan notebook. Data tetap mengikuti ketentuan lembaga yang menerbitkannya, dan kelompok kami tidak mengklaim hak atas data tersebut.
+**The data in this folder are not covered by the MIT license.** The [`LICENSE`](../LICENSE) file applies only to the code and notebooks. The data remain subject to the terms of the institutions that published them, and our team claims no rights over them.
 
-| Data | Penerbit | Lokasi | Ketentuan |
+| Data | Publisher | Location | Terms |
 |---|---|---|---|
-| 5 indikator kabupaten/kota | BPS | `raw/BPS_*/` | Boleh disalin, diolah, dan disebarkan, termasuk untuk tujuan komersial, dengan mencantumkan sumber. Jangan memberi kesan bahwa BPS mendukung karya Anda ([Ketentuan Penggunaan BPS](https://acehutarakab.bps.go.id/id/term-of-use)) |
-| 9 indikator provinsi (IKPS) | BPS | `tabel/ikps.csv` | Laporannya melarang penggandaan untuk tujuan komersial tanpa izin BPS |
-| Stunting, wasting, underweight | Kementerian Kesehatan | `tabel/y_*.csv` | Pernyataan lisensi tidak kami temukan. Repositori hanya memuat angka beserta sumbernya, bukan PDF atau teks bukunya. Untuk pemakaian di luar pendidikan dan penelitian, hubungi Kementerian Kesehatan |
+| 5 district-level indicators | Statistics Indonesia (BPS) | `raw/BPS_*/` | May be copied, processed, and distributed, including for commercial purposes, provided that the source is cited. Do not give the impression that BPS endorses your work ([BPS Terms of Use](https://acehutarakab.bps.go.id/id/term-of-use), in Indonesian) |
+| 9 province-level indicators (IKPS) | Statistics Indonesia (BPS) | `tabel/ikps.csv` | The report prohibits reproduction for commercial purposes without permission from BPS |
+| Stunting, wasting, underweight | Ministry of Health | `tabel/y_*.csv` | We did not find a license statement. This repository contains only the numbers and their sources, not the PDF or the text of the reports. For uses other than education and research, contact the Ministry of Health |
 
-Ketentuan BPS dibaca pada 28 dan 29 Desember 2026 di situs BPS Kabupaten Aceh Utara, karena halaman BPS pusat tidak bisa kami buka. Ketentuan dapat berubah.
+We read the BPS terms on December 28 and 29, 2026, on the website of BPS Aceh Utara Regency, because we could not open the page of the central BPS website. The terms may change.
 
-## Kalau Anda Memakai Data Ini
+## If You Use These Data
 
-1. Kutip **penerbit aslinya**, bukan hanya repositori ini.
-2. Untuk tabel BPS, cantumkan judul tabel, tanggal akses, dan tautannya. Tautan ada di [`SUMBER_DATA.md`](SUMBER_DATA.md#tautan).
-3. Sebutkan perubahan yang dilakukan. Di repositori ini, ejaan nama daerah disamakan dan tabel digabung per kabupaten/kota dan tahun.
-4. Ikuti ketentuan yang paling ketat kalau memakai dataset gabungan, karena isinya berasal dari ketiga sumber di atas.
+1. Cite the **original publisher**, not only this repository.
+2. For the BPS tables, give the table title, the access date, and the link. The links are in [`SUMBER_DATA.md`](SUMBER_DATA.md#links).
+3. State the changes that were made. In this repository, the spelling of district names was standardized and the tables were merged by district and year.
+4. Follow the strictest terms if you use the combined dataset, because it draws on all three sources above.
 
-**Tanggal akses tabel BPS oleh kelompok:** pertama kali pada 5 Desember 2026.
+**Date on which the team accessed the BPS tables:** first accessed on December 5, 2026.
 
-*Catatan ini dibuat untuk membantu pengguna, bukan nasihat hukum.*
+*This note is meant to help users and is not legal advice.*

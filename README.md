@@ -19,7 +19,7 @@ This project tests whether the evaluation of machine learning models for stuntin
 | 5 | Dewa Putra Yuda |
 | 6 | Marvelio Jonathan Wijaya |
 
-> **Language.** The final paper, this README, the READMEs in `configs/` and `paper/`, and the figure labels are in English. Everything else is in Indonesian. See [Why Some Parts Are in Indonesian](#why-some-parts-are-in-indonesian).
+> **Language.** The final paper, this README, the documentation in `configs/`, `data/`, and `paper/`, and the figure labels are in English. Everything else is in Indonesian. See [Why Some Parts Are in Indonesian](#why-some-parts-are-in-indonesian).
 >
 > Original title: *Validasi Antarprovinsi dan Kebocoran Data dalam Evaluasi Model Machine Learning untuk Prediksi Prevalensi Stunting Kabupaten/Kota di Indonesia*
 
@@ -93,7 +93,7 @@ reports/  (tables and figures)
 
 `run.py` runs all of these steps. The rules are fixed in `configs/`. Imputation, scaling, and tuning always use the training data only.
 
-Details for each part: [`configs/`](configs/README.md) · [`paper/`](paper/README.md) (English) · [`data/`](data/README.md) · [`notebooks/`](notebooks/README.md) · [`reports/`](reports/README.md) · [`scripts/`](scripts/README.md) (Indonesian).
+Details for each part: [`configs/`](configs/README.md) · [`data/`](data/README.md) · [`paper/`](paper/README.md) (English) · [`notebooks/`](notebooks/README.md) · [`reports/`](reports/README.md) · [`scripts/`](scripts/README.md) (Indonesian).
 
 ## Data Sources
 
@@ -101,7 +101,7 @@ Details for each part: [`configs/`](configs/README.md) · [`paper/`](paper/READM
 |---|---|---|
 | Stunting prevalence 2023 | [SKI 2023 Dalam Angka](https://www.badankebijakan.kemkes.go.id/ski-2023-dalam-angka/), Ministry of Health | Target, main analysis |
 | Stunting prevalence 2022 | [Buku Saku SSGI 2022](https://www.badankebijakan.kemkes.go.id/repositori/id/eprint/4855/), Ministry of Health | Target, repeated analysis |
-| 5 district-level indicators | Statistics Indonesia (BPS) tables ([link to each table](data/SUMBER_DATA.md#tautan)) | Predictors |
+| 5 district-level indicators | Statistics Indonesia (BPS) tables ([link to each table](data/SUMBER_DATA.md#links)) | Predictors |
 | 9 province-level indicators | [IKPS Report 2022-2023](https://www.bps.go.id/id/publication/2024/12/19/b87a8f73426081075be407fe/laporan-indeks-khusus-penanganan-stunting-ikps-2022-2023.html), BPS | Predictors |
 
 **Final dataset:** 1,423 rows and 30 columns (2022, 2023, and 2024). The file is not uploaded, because the code builds it from the data in this repository. The 2024 data are used only for exploration.
@@ -187,7 +187,7 @@ The project was carried out in Indonesian, and the final paper is written in Eng
 | Protocol (`configs/protokol.md`) | It was fixed and dated before the final run. A translation would no longer be the same document. An English summary is in [`configs/README.md`](configs/README.md) |
 | Code comments, program messages, column names, and result files | They are kept as they were in the official run, so the results can be compared directly |
 | Notebooks | They keep the original text and the saved outputs of the exploration |
-| READMEs in `data/`, `notebooks/`, `reports/`, and `scripts/`, and `LOG_AI.md` | They are the team's working documents |
+| READMEs in `notebooks/`, `reports/`, and `scripts/`, and `LOG_AI.md` | They are the team's working documents |
 | Manuscript files in `paper/` | They are the checked Indonesian version on which the English paper is based |
 
 Terms needed to read the result files:
