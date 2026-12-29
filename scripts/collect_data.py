@@ -1,19 +1,19 @@
-"""Menyusun dataset akhir dari data sumber, dan memeriksa asal datanya.
+"""Build the final dataset from the source data, and check where the data come from.
 
-Mulai dari sini. Tanpa perintah pun, script menampilkan data yang sudah ada, yang kurang, dan tautannya:
+Start here. Without a command, the script shows which data exist, which are missing, and their links:
 
     python -m scripts.collect_data
 
-Menyusun dataset akhir (juga dipanggil otomatis oleh run.py kalau datasetnya belum ada):
+Build the final dataset (run.py also does this automatically if the dataset does not exist):
     python -m scripts.collect_data susun
 
-Memeriksa ulang ke sumber aslinya, tidak wajib:
-    python -m scripts.collect_data unduh       ambil ulang 5 X kab/kota dari WebAPI BPS (perlu kunci gratis, lihat pesannya)
-    python -m scripts.collect_data ekstrak     baca CSV BPS dan teks IKPS, SSGI, SKI di data/raw/
-    python -m scripts.collect_data cocokkan    bandingkan hasil ekstrak dengan dataset akhir
-    python -m scripts.collect_data catat       catat ukuran dan MD5 semua file mentah
+Recheck the data against the original sources (optional):
+    python -m scripts.collect_data unduh       download the 5 district-level predictors again from the BPS WebAPI (needs a free key)
+    python -m scripts.collect_data ekstrak     read the BPS CSV files and the IKPS, SSGI, and SKI texts in data/raw/
+    python -m scripts.collect_data cocokkan    compare the extracted values with the final dataset
+    python -m scripts.collect_data catat       record the size and MD5 of all raw files
 
-Daftar data dan tautannya ada di data/sumber.toml, penjelasannya di data/SUMBER_DATA.md.
+The data and their links are listed in data/sumber.toml and explained in data/SUMBER_DATA.md.
 """
 import argparse
 import csv
@@ -27,7 +27,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # supaya "python scripts/collect_data.py" juga bisa
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # so that "python scripts/collect_data.py" also works
 from scripts import periksa  # noqa: E402
 
 periksa.repo_dan_library(("numpy", "pandas"))
@@ -59,15 +59,15 @@ def angka(s):
     return float(s.replace(",", "."))
 
 
-# ---------------------------------------------------------------- nama daerah
+# ---------------------------------------------------------------- district names
 def kunci_bps(nama):
-    """Menyamakan ejaan BPS dengan dataset akhir."""
+    """Match the BPS spelling to the final dataset."""
     ejaan = {"Kep. Seribu": "Kepulauan Seribu", "Kotabaru": "Kota Baru", "Kota Makasar": "Kota Makassar"}
     nama = nama.strip()
     return ejaan.get(nama, nama).split(" / ")[0].lower()
 
 
-ALIAS_BUKU = {  # ejaan atau nama lama di buku Kemenkes -> ejaan dataset akhir, huruf saja
+ALIAS_BUKU = {  # old names or spellings in the Ministry of Health reports -> spelling in the final dataset, letters only
     "toba": "tobasamosir", "pasangkayu": "mamujuutara", "kepulauantanimbar": "malukutenggarabarat", "kepulauankei": "malukutenggara",
     "kotapadangsidampuan": "kotapadangsidimpuan", "kotamobagu": "kotakotamobagu", "bolangmongondow": "bolaangmongondow",
     "bolangmongondowutara": "bolaangmongondowutara", "bolaangmangondowutara": "bolaangmongondowutara", "sangihetalaud": "kepulauansangihe",
@@ -85,7 +85,7 @@ def kunci_buku(nama):
 
 # ---------------------------------------------------------------- status
 def status():
-    """Apa yang sudah ada, apa yang kurang, di mana menaruhnya, dan tautannya."""
+    """What exists, what is missing, where to put it, and its link."""
     p, d = periksa.cari_dataset(), periksa.baca_sumber()["dataset"]
     print("\n1. DATASET AKHIR (dipakai run.py dan notebook, disusun oleh kode)\n")
     if p and md5_file(p) == d["md5"]:
@@ -115,9 +115,9 @@ def status():
         print("   Berikutnya: python -m scripts.collect_data ekstrak")
 
 
-# ---------------------------------------------------------------- susun
+# ---------------------------------------------------------------- susun (build)
 def susun():
-    """Dataset akhir = Y per tahun + 5 X kab/kota (CSV asli BPS) + 9 X provinsi (IKPS). Hasilnya harus sama persis dengan yang dikunci."""
+    """Final dataset = target per year + 5 district-level predictors (original BPS CSV) + 9 province-level predictors (IKPS). It must be identical to the fixed version."""
     d = periksa.baca_sumber()["dataset"]
     ikps = pd.read_csv(TABEL / "ikps.csv").assign(kunci=lambda t: t["provinsi"].map(huruf)).drop(columns="provinsi")
     semua = []
@@ -138,7 +138,7 @@ def susun():
     tujuan = MENTAH / d["file"]
     tujuan.parent.mkdir(parents=True, exist_ok=True)
     sementara = tujuan.with_suffix(".sementara")
-    g.to_csv(sementara, index=False, encoding="utf-8", lineterminator="\n")  # \n supaya MD5 sama di Windows
+    g.to_csv(sementara, index=False, encoding="utf-8", lineterminator="\n")  # \n keeps the MD5 the same on Windows
     if md5_file(sementara) != d["md5"]:
         md5 = md5_file(sementara)
         sementara.unlink()
@@ -149,9 +149,9 @@ def susun():
     return tujuan
 
 
-# ---------------------------------------------------------------- unduh (WebAPI BPS)
+# ---------------------------------------------------------------- unduh (download, BPS WebAPI)
 def unduh(tahun_dipilih):
-    """Kunci dibaca dari variabel lingkungan BPS_API_KEY dan tidak pernah ditampilkan."""
+    """The key is read from the environment variable BPS_API_KEY and is never displayed."""
     kunci = os.environ.get("BPS_API_KEY", "").strip()
     if not kunci:
         periksa.berhenti("Kunci WebAPI BPS belum diisi.", f"1. Daftar gratis di {KUNCI_API}", "2. Isi kuncinya di terminal yang sama:",
@@ -192,7 +192,7 @@ def panggil_api(var, tahun, kunci, tautan):
 
 
 def urai_api(isi, var, tahun):
-    """Kunci datacontent = kode wilayah + variabel + turunan variabel + tahun + turunan tahun."""
+    """Key of datacontent = region code + variable + derived variable + year + derived year."""
     if isi.get("status") != "OK" or not isi.get("datacontent"):
         raise RuntimeError(f"BPS tidak mengembalikan data untuk variabel {var} tahun {tahun}: {isi.get('message', isi.get('data-availability'))}")
     th = [t["val"] for t in isi["tahun"] if str(t["label"]) == str(tahun)]
@@ -205,9 +205,9 @@ def urai_api(isi, var, tahun):
     return pd.DataFrame([{"nama": w["label"], "nilai": ambil(f"{w['val']}{var}{tv[0]['val']}{th[0]}{tt[0]['val']}")} for w in isi["vervar"]])
 
 
-# ---------------------------------------------------------------- ekstrak
+# ---------------------------------------------------------------- ekstrak (extract)
 def baca_bps(tahun, api=True):
-    """Lima X kab/kota. Baris nama provinsi (huruf besar semua) dibuang. Unduhan WebAPI, kalau ada, dibaca lebih dulu."""
+    """Five district-level predictors. Rows with province names (all capitals) are dropped. WebAPI downloads, if any, are read first."""
     semua = []
     for kolom, b in KOLOM_BPS.items():
         ekspor, unduhan = periksa.file_bps(b["kata"], tahun), MENTAH / f"BPS_API_{tahun}" / f"{kolom}.csv"
@@ -225,12 +225,12 @@ def baca_bps(tahun, api=True):
         g = d.groupby("kunci")["nilai"]
         if (g.count() > 1).any():
             raise ValueError(f"{tahun} {kolom}: ada daerah dengan dua nilai: {g.count()[lambda s: s > 1].index.tolist()}")
-        semua.append(g.first().rename(kolom))  # daerah Papua bisa muncul dua kali, satu berisi dan satu '-'
+        semua.append(g.first().rename(kolom))  # districts in Papua can appear twice, once with a value and once with '-'
     return pd.concat(semua, axis=1).rename_axis("kunci").reset_index()
 
 
 def baca_ikps(teks):
-    """Kolom Estimasi di Lampiran 2.1-2.34 Laporan IKPS 2022-2023."""
+    """"Estimasi" column in Appendices 2.1-2.34 of the IKPS Report 2022-2023."""
     nama_lain = ["Air minum layak", "Sanitasi layak", "Mengalami kerawanan pangan"]
     komponen = {huruf(k): v for k, v in IKPS.items()} | {huruf(k): None for k in nama_lain}
     awal = teks.index("Lampiran 1.1\nCapaian IKPS Nasional")
@@ -246,7 +246,7 @@ def baca_ikps(teks):
                     continue
                 m = re.match(r"^(.*?)\s*(\d+,\d)(?:\s+(\d+,\d))?$", b)
                 if not m:
-                    sisa = f"{sisa} {b}".strip()  # nama indikator yang terpotong ke baris berikutnya
+                    sisa = f"{sisa} {b}".strip()  # indicator names that continue on the next line
                     continue
                 k, sisa = huruf(f"{sisa} {m.group(1)}"), ""
                 if komponen.get(k):
@@ -256,7 +256,7 @@ def baca_ikps(teks):
 
 
 def baca_ssgi2022(teks):
-    """Grafik kab/kota per provinsi di Buku Saku SSGI 2022. Angka dan nama terpisah, dan urutannya sama."""
+    """District charts by province in Buku Saku SSGI 2022. The numbers and names are separate but in the same order."""
     kolom = {"STUNTING": "stunting_pct", "WASTING": WASTING, "UNDERWEIGHT": UNDERWEIGHT}
     baris, janggal = [], []
     for hal in re.split(r"\n\s*\n(?=\d{1,3}\n)", teks.replace("\r", "")):
@@ -264,38 +264,38 @@ def baca_ssgi2022(teks):
             h = re.search(r"PREVALENSI BALITA " + jenis + r" \(.*?PROVINSI (.*?),\s*SSGI 2022", hal, re.S)
             if not h or "KABUPATEN/KOTA" not in hal[:h.end()]:
                 continue
-            isi = re.split(r"\n\s*-\s*\n", hal[h.end():])  # baris '-' adalah angka 0 di sumbu grafik underweight
+            isi = re.split(r"\n\s*-\s*\n", hal[h.end():])  # a '-' line is the 0 on the axis of the underweight chart
             isi = isi[0] if len(isi) == 1 else isi[0] + "\n0.0\n" + isi[1]
             i = re.search(r"[A-Za-z]", isi).start()
             v = [float(x) for x in re.findall(r"\d+\.\d", re.sub(r"(\d\.\d)(?=\d+\.\d)", r"\1 ", isi[:i]))]
             nilai = [v[0]]
-            for x in v[1:]:  # batang diurutkan turun; sesudahnya adalah angka sumbu
+            for x in v[1:]:  # the bars are in descending order; the numbers after them belong to the axis
                 if x > nilai[-1] or x == 0.0:
                     break
                 nilai.append(x)
             nama = [x.strip() for x in re.sub(r"(?<=[a-z])(?=(Kab\.|Kota ))", "\n", isi[i:]).split("\n") if x.strip()]
-            nama = nama[:next((j for j, n in enumerate(nama) if n.startswith("Angka ")), None)]  # judul bab berikutnya
+            nama = nama[:next((j for j, n in enumerate(nama) if n.startswith("Angka ")), None)]  # title of the next chapter
             if len(nilai) != len(nama):
                 janggal.append((jenis, h.group(1).strip(), len(nilai), len(nama)))
             baris += [{"kunci": kunci_buku(n), "ukuran": k, "nilai": x} for x, n in zip(nilai, nama)
-                      if n.startswith(("Kab", "Kota"))]  # tanpa awalan = batang rata-rata provinsi
+                      if n.startswith(("Kab", "Kota"))]  # no prefix = bar of the province average
     if janggal:
         print("  PERIKSA MANUAL, jumlah angka dan nama berbeda (jenis, provinsi, angka, nama):", janggal)
     d = pd.DataFrame(baris)
-    ganda = d.duplicated(["kunci", "ukuran"], keep=False)  # termasuk dua batang berlabel 'Puncak Jaya'
+    ganda = d.duplicated(["kunci", "ukuran"], keep=False)  # includes the two bars labeled 'Puncak Jaya'
     if ganda.any():
         print("  Dibuang karena namanya ganda:", sorted(d[ganda]["kunci"].unique()))
     return d[~ganda].pivot(index="kunci", columns="ukuran", values="nilai").reset_index()
 
 
 def baca_ski2023(teks):
-    """Stunting dan CI 95%, wasting, underweight, dan N tertimbang dari Tabel 15.1-15.38 SKI 2023."""
+    """Stunting with 95% CI, wasting, underweight, and weighted N from Tables 15.1-15.38 of SKI 2023."""
     lines = teks.split("\n")
     awal = [i for i, b in enumerate(lines) if re.search(r"Tabel 15\. ?1 Prevalensi", b)]
-    persen = r"(\d{1,2}(?:,\d)?)\**\s+(\d{1,2}(?:,\d)?)\s*-\s*(\d{1,3}(?:,\d)?)\**\s+"  # angka, lalu CI. Bintang = RSE > 25%
+    persen = r"(\d{1,2}(?:,\d)?)\**\s+(\d{1,2}(?:,\d)?)\s*-\s*(\d{1,3}(?:,\d)?)\**\s+"  # number, then CI. Asterisks = RSE > 25%
     pola = re.compile(r"^\s*([A-Za-z][A-Za-z .'=-]*?)\s+" + persen * 4 + r"([\d.]+)\**\s*$")
     baris = []
-    for b in lines[awal[-1]:]:  # kemunculan terakhir = tabelnya, bukan daftar tabel di depan buku
+    for b in lines[awal[-1]:]:  # the last occurrence is the table itself, not the list of tables at the front of the report
         m = pola.match(b)
         if m and not m.group(1).isupper():
             baris.append({"kunci": kunci_buku(m.group(1)), "stunting_pct": angka(m.group(2)), "stunting_ci_lo": angka(m.group(3)),
@@ -305,7 +305,7 @@ def baca_ski2023(teks):
 
 
 def ekstrak():
-    """Setiap sumber dibaca terpisah: satu yang gagal tidak menghentikan yang lain."""
+    """Each source is read separately: a failure in one does not stop the others."""
     teks = {t["id"]: t for t in periksa.baca_sumber()["teks"]}
     baca_teks = {"ikps": baca_ikps, "ssgi_2022": baca_ssgi2022, "ski_2023": baca_ski2023}
     minimal = {"ikps": 68, "ssgi_2022": 490, "ski_2023": 499}
@@ -337,9 +337,9 @@ def ekstrak():
     print(f"\n{ok} sumber terbaca, {gagal} gagal. Hasilnya di data/processed/sumber/. Berikutnya: python -m scripts.collect_data cocokkan")
 
 
-# ---------------------------------------------------------------- cocokkan
+# ---------------------------------------------------------------- cocokkan (compare)
 def cocokkan(path=None):
-    """Berapa nilai di dataset akhir yang sama dengan sumbernya. NTT 2022 dilewati karena tidak ada di Buku Saku."""
+    """How many values in the final dataset match their source. NTT 2022 is skipped because it is not in Buku Saku."""
     p = periksa.dataset(path)
     semua, ringkas, beda = pd.read_csv(p), [], []
 
@@ -379,9 +379,9 @@ def cocokkan(path=None):
     print(f"\n{len(beda)} nilai berbeda, rinciannya di data/processed/sumber/cek_sumber_beda.csv")
 
 
-# ---------------------------------------------------------------- catat
+# ---------------------------------------------------------------- catat (record)
 def catat():
-    """data/manifest_mentah.csv. Kolom tanggal_unduh dan pengunduh diisi manual dan tidak ditimpa."""
+    """data/manifest_mentah.csv. The columns tanggal_unduh and pengunduh are filled in by hand and are not overwritten."""
     tujuan = AKAR / "data" / "manifest_mentah.csv"
     lama = {}
     if tujuan.is_file():

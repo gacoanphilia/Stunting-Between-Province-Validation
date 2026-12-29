@@ -1,5 +1,5 @@
-"""Pemeriksaan sebelum run.py dan collect_data.py: file repo, library, dan data. Kalau ada yang kurang,
-pesannya menyebut apa yang kurang, di mana menaruhnya, dan tautannya. Hanya memakai library bawaan Python."""
+"""Checks before run.py and collect_data.py: repository files, libraries, and data. If something is missing,
+the message says what is missing, where to put it, and where to find it. Uses only the Python standard library."""
 import hashlib
 import importlib.util
 import re
@@ -16,7 +16,7 @@ LIBRARY = {"numpy": "numpy", "pandas": "pandas", "scipy": "scipy", "sklearn": "s
 
 
 def berhenti(judul, *baris):
-    """Keluar dengan pesan yang bisa dibaca, tanpa traceback."""
+    """Exit with a readable message, without a traceback."""
     raise SystemExit("\n".join(["", f"BERHENTI: {judul}", "", *baris, ""]))
 
 
@@ -51,7 +51,7 @@ def cari_dataset():
 
 
 def dataset(path=None):
-    """Memastikan dataset akhir ada dan isinya sama dengan yang dikunci di protokol. Kalau belum ada, disusun oleh kode."""
+    """Make sure the final dataset exists and matches the version fixed in the protocol. If it does not exist, build it."""
     d = baca_sumber()["dataset"]
     p = Path(path) if path else cari_dataset()
     if path and not p.is_file():
@@ -68,13 +68,13 @@ def dataset(path=None):
 
 
 def file_bps(kata, tahun):
-    """CSV ekspor situs BPS yang namanya memuat kata kunci."""
+    """CSV files exported from the BPS website whose names contain the keyword."""
     folder = MENTAH / f"BPS_{tahun}"
     return sorted(p for p in folder.glob("*.csv") if kata in re.sub(r"[^a-z]+", "_", p.name.lower())) if folder.is_dir() else []
 
 
 def daftar_mentah():
-    """Status tiap file sumber: (nama, lokasi yang diharapkan, file yang ada atau None, md5 kelompok, tautan)."""
+    """Status of each source file: (name, expected location, existing file or None, the team's MD5, link)."""
     s, hasil = baca_sumber(), []
     for tahun in (2022, 2023, 2024):
         for b in s["bps"]:

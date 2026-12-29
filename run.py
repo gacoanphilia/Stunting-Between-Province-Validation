@@ -1,9 +1,11 @@
-"""Satu perintah untuk semua tabel dan gambar paper.
+"""One command for all tables and figures of the paper.
 
-    python run.py                       semua tahap, lalu tabel dan gambar
-    python run.py --cepat               cek kode saja, hasilnya di data/processed/cepat/
-    python run.py --tahap utama bocor   hanya melatih tahap tertentu
-    python run.py --hanya-tabel         membuat ulang tabel dan gambar dari hasil latih yang tersimpan
+    python run.py                       all stages, then the tables and figures
+    python run.py --cepat               quick check of the code only, saved in data/processed/cepat/
+    python run.py --tahap utama bocor   train selected stages only
+    python run.py --hanya-tabel         create the tables and figures again from the saved predictions
+
+Program messages are in Indonesian. They are explained in scripts/README.md.
 """
 import argparse
 import json
@@ -12,7 +14,7 @@ import platform
 from datetime import datetime, timedelta, timezone
 from importlib.metadata import version
 
-# Satu thread per proses: lipatan sudah dijalankan paralel, dan angkanya lebih mudah diulang.
+# One thread per process: the folds already run in parallel, and the numbers are easier to reproduce.
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
@@ -31,11 +33,11 @@ LIBRARY = ["numpy", "pandas", "scipy", "scikit-learn", "xgboost", "torch", "matp
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--data", help="lokasi CSV gabungan (bawaan: data/raw/ atau /kaggle/input)")
-    p.add_argument("--tahap", nargs="+", choices=train.TAHAP, help="hanya melatih tahap ini, tanpa membuat tabel")
+    p.add_argument("--data", help="location of the combined CSV (default: data/raw/ or /kaggle/input)")
+    p.add_argument("--tahap", nargs="+", choices=train.TAHAP, help="train only these stages, without creating tables")
     p.add_argument("--hanya-tabel", action="store_true")
     p.add_argument("--cepat", action="store_true")
-    p.add_argument("--izinkan-data-lain", action="store_true", help="hanya bersama --cepat, untuk menguji kode")
+    p.add_argument("--izinkan-data-lain", action="store_true", help="only together with --cepat, to test the code")
     a = p.parse_args()
     if a.izinkan_data_lain and not a.cepat:
         p.error("--izinkan-data-lain hanya boleh dipakai bersama --cepat")
@@ -63,7 +65,7 @@ def main():
         try:
             ringkasan = evaluate.jalankan(cfg, pelatih, hasil, info, a.cepat)
         except LookupError as e:
-            if type(e) is not LookupError:  # KeyError dan IndexError adalah bug, bukan hasil yang kurang
+            if type(e) is not LookupError:  # KeyError and IndexError are bugs, not missing results
                 raise
             periksa.berhenti("Hasil latih belum lengkap.", str(e), "Jalankan semua tahap: python run.py")
         print("\n" + ringkasan)

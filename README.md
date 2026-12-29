@@ -19,7 +19,7 @@ This project tests whether the evaluation of machine learning models for stuntin
 | 5 | Dewa Putra Yuda |
 | 6 | Marvelio Jonathan Wijaya |
 
-> **Language.** The final paper, this README, the folder documentation, and the figure labels are in English. Everything else is in Indonesian. See [Why Some Parts Are in Indonesian](#why-some-parts-are-in-indonesian).
+> **Language.** The final paper, this README, the folder documentation, the AI use log, the figure labels, and most code comments are in English. Everything else is in Indonesian. See [Why Some Parts Are in Indonesian](#why-some-parts-are-in-indonesian).
 >
 > Original title: *Validasi Antarprovinsi dan Kebocoran Data dalam Evaluasi Model Machine Learning untuk Prediksi Prevalensi Stunting Kabupaten/Kota di Indonesia*
 
@@ -163,7 +163,7 @@ Run it with **Save Version > Save & Run All**, then download `hasil.zip`. Kaggle
 ```
 Stunting-Between-Province-Validation/
 ├── README.md             # this file
-├── LOG_AI.md             # summary of AI use (Indonesian)
+├── LOG_AI.md             # summary of AI use
 ├── LICENSE               # MIT license for the code
 ├── requirements.txt      # libraries and versions
 ├── run.py                # one command for all tables and figures
@@ -185,9 +185,9 @@ The project was carried out in Indonesian, and the final paper is written in Eng
 | Part in Indonesian | Reason |
 |---|---|
 | Protocol (`configs/protokol.md`) | It was fixed and dated before the final run. A translation would no longer be the same document. An English summary is in [`configs/README.md`](configs/README.md) |
-| Code comments, program messages, file names, column names, and result tables | They are kept as they were in the official run. The saved predictions are tied to the exact text of the model code, so even a translated comment would force a full retraining. The file names are used by the code and referenced in the protocol and the manuscript files |
+| Model code (`train.py`, `validation.py`, `preprocess.py`), including its comments | The saved predictions are tied to the exact text of these three files, so even a translated comment would force a full retraining. The comments in the other scripts are in English |
+| Program messages, names in the code, file names, column names, and result tables | They are kept as they were in the official run. The file names are used by the code and referenced in the protocol and the manuscript files |
 | Notebooks | They keep the original text and the saved outputs of the exploration. An English section guide is in [`notebooks/README.md`](notebooks/README.md) |
-| `LOG_AI.md` | It is the team's working document. The AI use declaration below is in English |
 | Manuscript files in `paper/` | They are the checked Indonesian version on which the English paper is based |
 
 Terms needed to read the file names and result tables:

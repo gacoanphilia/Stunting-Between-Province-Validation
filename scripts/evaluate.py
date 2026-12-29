@@ -1,4 +1,4 @@
-"""Membuat semua tabel, gambar, dan keputusan RQ dari prediksi yang disimpan scripts/train.py."""
+"""Create all tables, figures, and RQ decisions from the predictions saved by scripts/train.py."""
 import json
 import math
 from collections import Counter
@@ -32,7 +32,7 @@ class Penilai:
         self.linear, self.pohon = cfg["model"]["pasangan"]
         self.catatan, self._boot = [], {}
 
-    # ---- alat bantu
+    # ---- helpers
     def tugas(self, tahun, model, skema, **k):
         return Tugas(tahun, model, skema, **{**self.umum, **k})
 
@@ -64,7 +64,7 @@ class Penilai:
         plt.close(fig)
 
     def uji_pasangan(self, tahun, **k):
-        """Selisih RMSE linear - pohon di tiap skema, dan perubahannya. Positif = pohon lebih baik."""
+        """RMSE difference, linear minus tree-based, in each scheme, and its change. Positive = the tree-based model is better."""
         t = {(m, s): self.tugas(tahun, m, s, **k) for m in (self.linear, self.pohon) for s in SKEMA}
         e, b = {i: self.galat(j) for i, j in t.items()}, self.boot(t[self.linear, "acak"])
         a, l = ((e[self.linear, s], e[self.pohon, s]) for s in ("acak", "antarprovinsi"))
@@ -72,9 +72,9 @@ class Penilai:
                 {"tahun": tahun, "ukuran": "Selisih, validasi antarprovinsi", **b.selisih(*l)},
                 {"tahun": tahun, "ukuran": "Perubahan selisih (acak - antarprovinsi)", **b.perubahan(*a, *l)}]
 
-    # ---- tabel utama
+    # ---- main tables
     def hasil_model(self):
-        """RQ3: semua model dibanding tebakan rata-rata."""
+        """RQ3: all models compared with guessing the mean."""
         seed_mlp, baris, uji = self.cfg["model"]["seed_mlp"], [], []
         for tahun, daftar in {2023: MODEL, 2022: ["Mean", "Province mean", self.linear, self.pohon]}.items():
             for s in SKEMA:
@@ -88,7 +88,7 @@ class Penilai:
                          "RMSE_sd_seed": sk["RMSE"].std() if len(ts) > 1 else np.nan}
                     if m != "Mean":
                         r |= {f"perbaikan_{k}": v for k, v in b.selisih(e0, e).items()}
-                        # Province mean antarprovinsi hampir sama dengan Mean, jadi tidak ikut uji sekunder (sama dengan notebook).
+                        # Between provinces, Province mean is almost the same as Mean, so it is left out of the secondary test (as in the notebook).
                         if not (m == "Province mean" and s == "antarprovinsi"):
                             r["p_wilcoxon"] = wilcoxon(b.rmse_per_provinsi(e0) - b.rmse_per_provinsi(e)).pvalue
                             bagian.append(r)
@@ -128,7 +128,7 @@ class Penilai:
         return d
 
     def rq4(self):
-        """Semua angka memakai ulangan split pertama, supaya X asli dan plasebo dinilai pada lipatan yang sama."""
+        """All numbers use the first repeat of the split, so that the actual indicators and the placebos are evaluated on the same folds."""
         baris, titik = [], []
         for tahun in (2023, 2022):
             for m in (self.linear, self.pohon):
@@ -145,7 +145,7 @@ class Penilai:
                                  + ("Didukung: X provinsi asli tidak melebihi plasebo." if r.asli_tidak_melebihi_plasebo else "Tidak didukung: X provinsi asli memberi tambahan di atas plasebo.")))
         return d
 
-    # ---- sensitivitas
+    # ---- sensitivity analyses
     def sensitivitas(self):
         lebar = dict(percobaan=self.cfg["sensitivitas"]["percobaan_tuning"], ruang="lebar")
         t = self.simpan(pd.DataFrame(self.uji_pasangan(2023, **lebar) + self.uji_pasangan(2022, **lebar)), "s1_tuning_30_percobaan")
@@ -177,7 +177,7 @@ class Penilai:
         self.kurva = self.simpan(pd.DataFrame(b), "s5_keterlihatan_provinsi")
 
     def eksploratif(self):
-        """Daerah di bawah prediksi. Eksploratif: daftar ini bukan temuan, dan sekitar 10% daerah selalu tertandai."""
+        """Districts below their prediction. Exploratory: this list is not a finding, and about 10% of the districts are always flagged."""
         t, alpha = self.pelatih.data["semua"][2023], self.cfg["eksploratif"]["alpha"]
         X, y, n = tabel_x(t, "kabkota", self.cfg), t.y, len(t.y)
         p = np.empty(n)
@@ -191,7 +191,7 @@ class Penilai:
         return self.simpan(d, "lampiran_eksploratif_daerah")
 
     def hiperparameter(self):
-        """Kombinasi yang paling sering dipilih tuning di lipatan luar, dan rentang nilai terpilihnya. Dibaca dari hasil latih yang tersimpan."""
+        """Combination selected most often by tuning in the outer folds, and the range of selected values. Read from the saved training results."""
         seed_mlp, baris = self.cfg["model"]["seed_mlp"], []
         for tahun, daftar in {2023: [m for m in MODEL if buat_model(m, 0)[1]], 2022: [self.linear, self.pohon]}.items():
             for m in daftar:
@@ -209,7 +209,7 @@ class Penilai:
                                       "nilai_min": f"{min(semua):.4g}" if angka else "", "nilai_maks": f"{max(semua):.4g}" if angka else ""})
         return self.simpan(pd.DataFrame(baris), "lampiran_hiperparameter_terpilih")
 
-    # ---- gambar
+    # ---- figures
     def gambar_model(self, d):
         d = d[d.tahun == 2023].pivot(index="model", columns="skema", values="RMSE").loc[MODEL[::-1]]
         fig, ax = plt.subplots(figsize=(7.2, 4))
@@ -270,16 +270,16 @@ class Penilai:
         ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(.5, 1))
         self.simpan_gambar(fig, "gambar4_keterlihatan_provinsi")
 
-    # ---- pemeriksaan terhadap notebook
+    # ---- check against the notebooks
     def cek_acuan(self):
-        """Bagian 8 protokol: RMSE dan R2 harus sama dengan notebook, selisih maksimal 0,001."""
+        """Section 8 of the protocol: RMSE and R2 must match the notebooks, with a maximum difference of 0.001."""
         a, baris = pd.read_csv(AKAR / "configs" / "acuan_notebook.csv"), []
         for r in a.itertuples():
             t = self.tugas(r.tahun, r.model, r.skema, fitur=r.fitur, ulangan=int(r.ulangan))
             baris.append({**r._asdict(), "nilai_script": self.skor(t)[r.metrik]})
         d = pd.DataFrame(baris).drop(columns="Index")
         d["selisih"] = (d.nilai_script - d.nilai_notebook).abs()
-        # Sebagian acuan disimpan notebook dengan 3 atau 4 desimal, jadi ada kelonggaran pembulatan.
+        # Some reference values were saved by the notebooks with 3 or 4 decimals, so rounding is allowed for.
         d["sama"] = d.selisih <= 0.001 + 0.5 * 10.0 ** -d.desimal
         self.simpan(d, "cek_terhadap_notebook", 5)
         return int(d.sama.sum()), len(d)

@@ -1,29 +1,29 @@
-# Log Penggunaan AI
+# AI Use Log
 
-Ringkasan pemakaian AI di proyek ini. Alat yang dipakai: Claude (Anthropic). Semua instruksi disusun dan pengerjaannya dikendalikan oleh anggota kelompok. Log lengkap per interaksi disimpan oleh kelompok.
+Summary of AI use in this project. Tool used: Claude (Anthropic). The group members wrote all instructions and controlled the work. The group keeps the full log of each interaction.
 
-Deklarasi penggunaan AI ada di [README](README.md#ai-use-declaration).
+The AI use declaration is in the [README](README.md#ai-use-declaration). Dates are written as DD-MM-YYYY.
 
-| Tanggal | Tujuan | Yang dipakai atau diubah kelompok | Verifikasi |
+| Date | Purpose | What the group used or changed | Verification |
 |---|---|---|---|
-| 28-12-2026 | Mencari penelitian terdahulu dan mengusulkan judul | Rujukan utama dibatasi pada stunting di Indonesia. Judul usulan dibawa ke dosen dan disetujui, 29-12-2026 | Sudah diverifikasi anggota kelompok, 29-12-2026: sembilan studi, pada bagian yang dikutip |
-| 28-12-2026 | Menyusun draf protokol analisis | Disetujui dengan 4 keputusan: uji plasebo, cluster bootstrap, 5 seed MLP, dan uji tuning 30 percobaan | Sudah diverifikasi anggota kelompok, 28-12-2026 |
-| 28-12-2026 | Membantu pembuatan tiga notebook dan mengoreksi cara membaca hasilnya | Notebook dijalankan ulang oleh kelompok di Kaggle | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 28-12-2026 | Menulis sebagian besar kode di `scripts/` dan `run.py` | Dipakai. Data disusun oleh kode, tanpa unduhan dari Kaggle | Sudah diverifikasi anggota kelompok, 28-12-2026 |
-| 28-12-2026 | Menulis draf Bab III dan sketsa gambar pipeline | Belum final. Akan disunting kelompok | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 28-12-2026 | Menyusun draf deskripsi dataset untuk Kaggle | Tidak dipakai di repositori ini. Data disusun oleh kode | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Memeriksa hasil run penuh | 128 dari 128 angka sama dengan notebook | Pengecekan otomatis di `run.py` |
-| 29-12-2026 | Menerjemahkan repositori ke bahasa Inggris | Ditolak. Repositori dikembalikan ke bahasa Indonesia | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Menulis draf README dan ketentuan data | Nama, pembuat notebook, dan pemeriksa kode diisi kelompok | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Mencocokkan data 2023 dengan PDF SKI 2023 dan menambah pembacanya di `collect_data.py` | 499 dari 499 daerah sama untuk semua kolom yang dipakai | Pengecekan otomatis di `collect_data.py`. Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Membuat gambar pipeline yang bisa diedit | Versi akhir dipilih kelompok. Isinya dari protokol dan kode, tanpa angka hasil | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Menyusun daftar baca, draf Tabel 1, dan draf daftar pustaka | Sembilan studi dipakai, satu studi dikeluarkan karena tidak bisa dibuka | Sudah diverifikasi anggota kelompok, 29-12-2026: sembilan studi, pada bagian yang dikutip |
-| 29-12-2026 | Mengecek rujukan metode di sumbernya dan menyesuaikan klaim di draf | Klaim yang berbeda dari sumbernya diperbaiki. Dua rujukan diganti dan empat dikeluarkan | Sudah diverifikasi anggota kelompok, 29-12-2026: enam rujukan utama dan sembilan rujukan pendukung, pada bagian yang dikutip |
-| 29-12-2026 | Menyusun kerangka dan draf lengkap tujuh bab paper, serta dokumen Word | Struktur dan tiga kontribusi disetujui kelompok. Naskah Inggrisnya nanti disunting kelompok | Sudah diverifikasi anggota kelompok, 29-12-2026: ketujuh bab versi bahasa Indonesia |
-| 29-12-2026 | Menyaring hasil pencarian kelompok di Scopus (72 dokumen), Garuda, dan Google Scholar, lalu menyesuaikan gap di draf | Pencarian dijalankan kelompok. Dua rujukan ditambahkan dan klaim kebaruan dipersempit | Sudah diverifikasi anggota kelompok, 29-12-2026: dua rujukan tambahan, pada bagian yang dikutip. Saringan judul belum diperiksa |
-| 29-12-2026 | Memeriksa repositori dan draf terhadap slide dosen, lalu menambah tabel hiperparameter terpilih di `scripts/evaluate.py` | Tabel disetujui kelompok. Model tidak dilatih ulang | Pengecekan otomatis: 13 tabel lama tidak berubah. Kode tambahan sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Memeriksa ejaan ketujuh bab dengan EYD V dan KBBI, serta menyeragamkan desimal | Dipakai di draf | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Memeriksa jawaban kelompok untuk pembahasan (Bab IV-E), kesimpulan (Bab V), dan gap (Bab I), lalu menyusunnya menjadi kalimat di draf | Kelompok memberi jawaban singkat. Claude mengoreksi isinya dan menyusun kalimatnya | Sudah diverifikasi anggota kelompok, 29-12-2026 |
-| 29-12-2026 | Menulis semua README, dua dokumen data lainnya, dan keterangan di `.gitignore`, `.gitattributes`, serta `requirements.txt` dalam bahasa Inggris, menerjemahkan label gambar di `scripts/evaluate.py`, dan mengganti tautan ke nama repositori yang baru | Cakupannya disetujui kelompok. Kode, protokol, dan notebook tetap berbahasa Indonesia | Pengecekan otomatis: semua tabel tidak berubah. Belum diperiksa anggota kelompok |
+| 28-12-2026 | Searching for previous studies and proposing a title | The main references were limited to stunting in Indonesia. The proposed title was submitted to the lecturer and approved, 29-12-2026 | Verified by group members, 29-12-2026: nine studies, for the cited parts |
+| 28-12-2026 | Drafting the analysis protocol | Approved with 4 decisions: placebo test, cluster bootstrap, 5 MLP seeds, and a tuning check with 30 trials | Verified by group members, 28-12-2026 |
+| 28-12-2026 | Helping to create the three notebooks and correcting how the results were read | The group ran the notebooks again on Kaggle | Verified by group members, 29-12-2026 |
+| 28-12-2026 | Writing most of the code in `scripts/` and `run.py` | Used. The dataset is built by the code, without a download from Kaggle | Verified by group members, 28-12-2026 |
+| 28-12-2026 | Drafting Section III and a sketch of the pipeline figure | Not final at that time. To be edited by the group | Verified by group members, 29-12-2026 |
+| 28-12-2026 | Drafting a dataset description for Kaggle | Not used in this repository. The dataset is built by the code | Verified by group members, 29-12-2026 |
+| 29-12-2026 | Checking the results of the full run | 128 of 128 values match the notebooks | Automatic check in `run.py` |
+| 29-12-2026 | Translating the repository into English | Rejected at that time. The repository was returned to Indonesian | Verified by group members, 29-12-2026 |
+| 29-12-2026 | Drafting the README and the data terms | The group filled in the names, the notebook authors, and the code reviewers | Verified by group members, 29-12-2026 |
+| 29-12-2026 | Comparing the 2023 data with the SKI 2023 PDF and adding a reader for it in `collect_data.py` | 499 of 499 districts match in all columns used | Automatic check in `collect_data.py`. Verified by group members, 29-12-2026 |
+| 29-12-2026 | Creating an editable pipeline figure | The group chose the final version. Its content comes from the protocol and the code, without result values | Verified by group members, 29-12-2026 |
+| 29-12-2026 | Preparing a reading list, a draft of Table I, and a draft of the reference list | Nine studies were used, and one was removed because it could not be opened | Verified by group members, 29-12-2026: nine studies, for the cited parts |
+| 29-12-2026 | Checking the method references in their sources and adjusting the claims in the draft | Claims that differed from their sources were corrected. Two references were replaced and four were removed | Verified by group members, 29-12-2026: six main references and nine supporting references, for the cited parts |
+| 29-12-2026 | Preparing the outline and full draft of the seven manuscript files, and a Word document | The group approved the structure and the three contributions. The group will edit the English manuscript | Verified by group members, 29-12-2026: all seven files, Indonesian version |
+| 29-12-2026 | Screening the group's search results from Scopus (72 documents), Garuda, and Google Scholar, and adjusting the research gap in the draft | The group ran the searches. Two references were added and the novelty claim was narrowed | Verified by group members, 29-12-2026: the two added references, for the cited parts. The title screening has not been checked |
+| 29-12-2026 | Checking the repository and the draft against the lecture slides, and adding a table of selected hyperparameters in `scripts/evaluate.py` | The group approved the table. The models were not retrained | Automatic check: the 13 earlier tables did not change. Added code verified by group members, 29-12-2026 |
+| 29-12-2026 | Checking the spelling of the seven Indonesian files against EYD V and KBBI, and making the decimal format consistent | Used in the draft | Verified by group members, 29-12-2026 |
+| 29-12-2026 | Checking the group's answers for the discussion (Section IV-E), the conclusion (Section V), and the research gap (Section I), and turning them into sentences in the draft | The group gave short answers. Claude corrected their content and wrote the sentences | Verified by group members, 29-12-2026 |
+| 29-12-2026 to 30-12-2026 | Writing all README files, two other data documents, and the notes in `.gitignore`, `.gitattributes`, and `requirements.txt` in English; translating the figure labels, this log, and the code comments in `run.py`, `periksa.py`, `collect_data.py`, and `evaluate.py`; and updating the links to the new repository name | The group approved the scope. The model code, program messages, protocol, and notebooks stay in Indonesian | Automatic check: the code logic and all tables did not change. Not yet checked by group members |
 
-"Belum" berarti bagian itu belum diperiksa anggota kelompok.
+"Not yet checked" means that group members have not checked that part.

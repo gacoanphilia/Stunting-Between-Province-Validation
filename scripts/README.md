@@ -17,9 +17,13 @@ This folder contains the code that produces all numbers in the paper. Everything
 | 6 | `evaluate.py` | Tables, figures, and the decision for each research question |
 | - | `__init__.py` | Empty file that makes this folder a Python package |
 
-## Why the Code Is in Indonesian
+## Why Part of the Code Is in Indonesian
 
-The comments, names, and messages in the code stay in Indonesian. The saved predictions are tied to the exact text of `train.py`, `validation.py`, and `preprocess.py`, so changing even one comment in these files makes `run.py` retrain all models. The code is therefore kept as it was in the official run. Only the figure labels in `evaluate.py` were translated, which does not affect the predictions or the tables.
+The comments in `run.py`, `periksa.py`, `collect_data.py`, and `evaluate.py`, and the figure labels, are in English. They were translated after the official run, which does not affect the predictions or the tables.
+
+The comments in `train.py`, `validation.py`, and `preprocess.py` stay in Indonesian. The saved predictions are tied to the exact text of these three files, so changing even one comment makes `run.py` retrain all models.
+
+Names in the code and program messages also stay in Indonesian. The messages are explained under [Troubleshooting](#troubleshooting).
 
 ## Technical Decisions
 
