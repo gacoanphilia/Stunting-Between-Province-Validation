@@ -16,10 +16,11 @@ notebooks/*_lokal.ipynb
 ~$*
 
 # Data. In data/raw/, only the BPS tables are uploaded, because BPS allows redistribution if the source is cited.
-# The final dataset is built by the code, and the text of the official reports is not uploaded.
+# The final dataset is also uploaded. It can be rebuilt by the code. The text of the official reports is not uploaded.
 # data/processed/ holds the saved predictions of run.py.
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/stunting_kabkota_gabungan_2022_2023_2024.csv
 !data/raw/BPS_2022/
 !data/raw/BPS_2023/
 !data/raw/BPS_2024/

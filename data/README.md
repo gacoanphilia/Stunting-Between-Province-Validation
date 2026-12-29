@@ -1,6 +1,6 @@
 # data: Source Data and Dataset
 
-This folder contains the source data. The code builds the final dataset from them, so there is nothing to download.
+This folder contains the source data and the final dataset that the code builds from them, so there is nothing to download.
 
 > Run all commands from the main folder of the repository.
 > An overview of the project and the model results is in the [main README](../README.md).
@@ -12,6 +12,7 @@ This folder contains the source data. The code builds the final dataset from the
 | [`SUMBER_DATA.md`](SUMBER_DATA.md) | Data sources: origin, links, checks against the sources, and limitations |
 | [`LISENSI_DATA.md`](LISENSI_DATA.md) | Terms of use for the data |
 | [`sumber.toml`](sumber.toml) | List of data, links, and MD5 values read by the code (Indonesian) |
+| [`raw/stunting_kabkota_gabungan_2022_2023_2024.csv`](raw/stunting_kabkota_gabungan_2022_2023_2024.csv) | Final dataset used by the analysis (1,423 rows and 30 columns) |
 | `raw/BPS_2022/`, `raw/BPS_2023/`, `raw/BPS_2024/` | Five BPS tables per year, original CSV files that have not been edited (Indonesian) |
 | `tabel/ikps.csv` | 9 province-level indicators, 2022 and 2023 |
 | `tabel/y_2022.csv`, `tabel/y_2023.csv`, `tabel/y_2024.csv` | Stunting, wasting, and underweight. The `asal` column names the source |
@@ -22,7 +23,6 @@ The following exist only on a computer that has run the code, not on GitHub:
 
 | Location | Content |
 |---|---|
-| `raw/stunting_kabkota_gabungan_2022_2023_2024.csv` | Final dataset, built automatically |
 | `raw/teks_sumber/` | Text of the official reports, used only to recheck the data against the sources |
 | `processed/` | Predictions saved by `run.py` |
 
@@ -32,7 +32,7 @@ The following exist only on a computer that has run the code, not on GitHub:
 python -m scripts.collect_data susun
 ```
 
-`run.py` and the notebooks do this automatically if the dataset does not exist yet. The result must be identical to the dataset fixed in the protocol. If it differs, the program stops.
+The final dataset is already in this repository, so this step is optional. `run.py` and the notebooks do it automatically if the file is missing. The result must be identical to the dataset fixed in the protocol. If it differs, the program stops.
 
 ## Columns of the Final Dataset
 

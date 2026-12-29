@@ -19,3 +19,7 @@ The way a predictive model is evaluated can differ from how it is used in practi
 ## Keywords
 
 stunting, machine learning, between-province validation, data leakage, XGBoost, cluster bootstrap
+
+## Code and data
+
+https://github.com/gacoanphilia/Stunting-Between-Province-Validation

@@ -47,7 +47,7 @@ data/
 ├── raw/
 │   ├── BPS_2022/, BPS_2023/, BPS_2024/   original CSV files from the BPS website, 5 files per year
 │   ├── teks_sumber/                      text of the official reports, not uploaded
-│   └── stunting_kabkota_gabungan_2022_2023_2024.csv   built by the code, not uploaded
+│   └── stunting_kabkota_gabungan_2022_2023_2024.csv   built by the code
 └── tabel/
     ├── ikps.csv      9 province-level predictors, 2022 and 2023
     └── y_2022.csv, y_2023.csv, y_2024.csv   stunting, wasting, underweight. The `asal` column names the source

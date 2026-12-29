@@ -104,7 +104,7 @@ Details for each part: [`configs/`](configs/README.md) · [`data/`](data/README.
 | 5 district-level indicators | Statistics Indonesia (BPS) tables ([link to each table](data/SUMBER_DATA.md#links)) | Predictors |
 | 9 province-level indicators | [IKPS Report 2022-2023](https://www.bps.go.id/id/publication/2024/12/19/b87a8f73426081075be407fe/laporan-indeks-khusus-penanganan-stunting-ikps-2022-2023.html), BPS | Predictors |
 
-**Final dataset:** 1,423 rows and 30 columns (2022, 2023, and 2024). The file is not uploaded, because the code builds it from the data in this repository. The 2024 data are used only for exploration.
+**Final dataset:** 1,423 rows and 30 columns (2022, 2023, and 2024). The file is [`data/raw/stunting_kabkota_gabungan_2022_2023_2024.csv`](data/raw/stunting_kabkota_gabungan_2022_2023_2024.csv). The code can rebuild it from the source data in this repository. The 2024 data are used only for exploration.
 
 ## Notebooks
 
@@ -134,7 +134,7 @@ source .venv/bin/activate         # Mac or Linux
 python -m pip install -r requirements.txt
 ```
 
-3. **Data:** nothing to download. The dataset is built automatically on the first run.
+3. **Data:** nothing to download. The final dataset is in `data/raw/`, and it is rebuilt automatically if the file is missing.
 
 4. **Run:**
 ```bash
@@ -170,7 +170,7 @@ Stunting-Between-Province-Validation/
 ├── configs/              # protocol and settings
 ├── data/
 │   ├── LISENSI_DATA.md   # terms of use for the data
-│   ├── raw/              # original BPS CSV files, not edited
+│   ├── raw/              # final dataset and original BPS CSV files, not edited
 │   └── tabel/            # numbers from the Ministry of Health and IKPS reports
 ├── notebooks/            # exploration
 ├── paper/                # manuscript (English in en/) and pipeline figure
