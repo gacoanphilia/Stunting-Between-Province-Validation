@@ -1,61 +1,71 @@
-# scripts: Pipeline Final
+# scripts: Final Pipeline
 
-Folder ini berisi kode yang menghasilkan semua angka paper. Semuanya dijalankan lewat `run.py`.
+This folder contains the code that produces all numbers in the paper. Everything is run through `run.py`.
 
-> Semua perintah dijalankan dari folder utama repositori.
-> Gambaran proyek dan hasil model ada di [README utama](../README.md).
+> Run all commands from the main folder of the repository.
+> An overview of the project and the model results is in the [main README](../README.md).
 
-## Isi Folder
+## Files
 
-| Urutan | Berkas | Fungsi |
+| Order | File | Purpose |
 |---|---|---|
-| 1 | `periksa.py` | Memeriksa file, library, dan data sebelum mulai |
-| 2 | `collect_data.py` | Menyusun dataset akhir dan memeriksa asalnya. Terpisah dari analisis |
-| 3 | `preprocess.py` | Membaca dan memeriksa dataset. Tidak ada yang dipelajari dari data di sini |
-| 4 | `validation.py` | Lipatan acak dan antarprovinsi, serta cluster bootstrap per provinsi |
-| 5 | `train.py` | Model, tuning, dan prediksi di luar data latih |
-| 6 | `evaluate.py` | Tabel, gambar, dan keputusan tiap RQ |
-| - | `__init__.py` | File kosong supaya folder ini dikenali sebagai paket Python |
+| 1 | `periksa.py` | Checks the files, libraries, and data before anything starts |
+| 2 | `collect_data.py` | Builds the final dataset and checks its origin. Separate from the analysis |
+| 3 | `preprocess.py` | Reads and checks the dataset. Nothing is learned from the data here |
+| 4 | `validation.py` | Random and between-province folds, and the cluster bootstrap by province |
+| 5 | `train.py` | Models, tuning, and out-of-fold predictions |
+| 6 | `evaluate.py` | Tables, figures, and the decision for each research question |
+| - | `__init__.py` | Empty file that makes this folder a Python package |
 
-## Keputusan Teknis
+## Why the Code Is in Indonesian
 
-- **Semua yang belajar dari data ada di dalam data latih.** Imputasi, scaling, dan tuning diulang di setiap lipatan.
-- **Prediksi disimpan.** Run yang terputus dilanjutkan dari tugas terakhir. Simpanan hanya dipakai kalau data, pengaturan, dan kode modelnya sama.
-- **Analisis hanya membaca dataset akhir,** jadi pengambilan data bisa diperiksa terpisah.
+The comments, names, and messages in the code stay in Indonesian. The saved predictions are tied to the exact text of `train.py`, `validation.py`, and `preprocess.py`, so changing even one comment in these files makes `run.py` retrain all models. The code is therefore kept as it was in the official run. Only the figure labels in `evaluate.py` were translated, which does not affect the predictions or the tables.
 
-## Perintah
+## Technical Decisions
 
-| Perintah | Kegunaan |
+- **Everything that learns from data uses the training data only.** Imputation, scaling, and tuning are repeated in every fold.
+- **Predictions are saved.** An interrupted run continues from the last task. Saved predictions are used only if the data, the settings, and the model code are the same.
+- **The analysis reads only the final dataset,** so the data collection can be checked separately.
+
+## Commands
+
+| Command | Use |
 |---|---|
-| `python run.py` | Semua tahap, lalu tabel dan gambar |
-| `python run.py --cepat` | Mengecek kode saja, hasilnya di `data/processed/cepat/` |
-| `python run.py --tahap utama bocor` | Melatih tahap tertentu tanpa membuat tabel |
-| `python run.py --hanya-tabel` | Membuat ulang tabel dan gambar dari prediksi yang tersimpan |
-| `python -m scripts.collect_data` | Menampilkan data yang ada, yang kurang, dan tautannya |
-| `python -m scripts.collect_data susun` | Menyusun dataset akhir |
+| `python run.py` | All stages, then the tables and figures |
+| `python run.py --cepat` | Quick check of the code only, saved in `data/processed/cepat/` |
+| `python run.py --tahap utama bocor` | Train selected stages without creating tables |
+| `python run.py --hanya-tabel` | Create the tables and figures again from the saved predictions |
+| `python -m scripts.collect_data` | Show which data exist, which are missing, and their links |
+| `python -m scripts.collect_data susun` | Build the final dataset |
 
-| Tahap | Untuk |
+| Stage (`--tahap`) | Used for |
 |---|---|
-| `utama` | RQ1 dan RQ3 |
-| `bocor` | RQ2 |
-| `plasebo` | RQ4 |
-| `level`, `sama477`, `seed`, `tetangga`, `tuning` | Uji sensitivitas |
-| `mlp` | MLP dengan 5 seed |
+| `utama` | Main analysis, RQ1 and RQ3 |
+| `bocor` | Leaky variables, RQ2 |
+| `plasebo` | Placebo test, RQ4 |
+| `level` | Sensitivity: district-level predictors only, province-level predictors only, and combined |
+| `sama477` | Sensitivity: the 477 districts available in both years |
+| `seed` | Sensitivity: ten seeds |
+| `tetangga` | Sensitivity: districts from the test province used in training |
+| `tuning` | Sensitivity: 30 tuning trials |
+| `mlp` | MLP with 5 seeds |
 
-Perintah untuk memeriksa data ke sumber aslinya (`unduh`, `ekstrak`, `cocokkan`, `catat`) dijelaskan di [`data/SUMBER_DATA.md`](../data/SUMBER_DATA.md).
+The commands for checking the data against the original sources (`unduh`, `ekstrak`, `cocokkan`, `catat`) are explained in [`data/SUMBER_DATA.md`](../data/SUMBER_DATA.md).
 
 ## Troubleshooting
 
-| Pesan | Solusi |
+The program messages are in Indonesian and start with `BERHENTI:` (stopped).
+
+| Message or problem | Meaning and fix |
 |---|---|
-| `Python ... terlalu lama` | Pasang Python 3.13 atau 3.12 |
-| `pip` gagal memasang `numpy` atau `xgboost` | Versi Python tidak cocok. Pakai 3.13 atau 3.12, bukan 3.11 atau 3.14 |
-| PowerShell menolak menjalankan `activate` | Lewati aktivasi dan panggil langsung `.venv\Scripts\python` sebagai pengganti `python` |
-| `File repo tidak lengkap` | Clone seluruh repositori, jangan mengunduh file satu per satu |
-| `Library Python belum lengkap` | `python -m pip install -r requirements.txt` |
-| `Isi dataset berbeda dari yang dikunci di protokol` | `python -m scripts.collect_data susun` |
-| `Hasil latih belum lengkap` | Jalankan `python run.py` tanpa `--hanya-tabel` |
+| `Python ... terlalu lama` | The Python version is too old. Install Python 3.13 or 3.12 |
+| `pip` cannot install `numpy` or `xgboost` | The Python version does not match. Use 3.13 or 3.12, not 3.11 or 3.14 |
+| PowerShell refuses to run `activate` | Skip the activation and call `.venv\Scripts\python` instead of `python` |
+| `File repo tidak lengkap` | Some repository files are missing. Clone the whole repository, do not download files one by one |
+| `Library Python belum lengkap` | Some libraries are missing. Run `python -m pip install -r requirements.txt` |
+| `Isi dataset berbeda dari yang dikunci di protokol` | The dataset differs from the fixed version. Run `python -m scripts.collect_data susun` |
+| `Hasil latih belum lengkap` | Saved predictions are missing. Run `python run.py` without `--hanya-tabel` |
 
 ---
 
-*Kembali ke [README utama](../README.md).*
+*Back to the [main README](../README.md).*

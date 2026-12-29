@@ -19,7 +19,7 @@ This project tests whether the evaluation of machine learning models for stuntin
 | 5 | Dewa Putra Yuda |
 | 6 | Marvelio Jonathan Wijaya |
 
-> **Language.** The final paper, this README, the documentation in `configs/`, `data/`, `notebooks/`, and `paper/`, and the figure labels are in English. Everything else is in Indonesian. See [Why Some Parts Are in Indonesian](#why-some-parts-are-in-indonesian).
+> **Language.** The final paper, this README, the documentation in `configs/`, `data/`, `notebooks/`, `paper/`, and `scripts/`, and the figure labels are in English. Everything else is in Indonesian. See [Why Some Parts Are in Indonesian](#why-some-parts-are-in-indonesian).
 >
 > Original title: *Validasi Antarprovinsi dan Kebocoran Data dalam Evaluasi Model Machine Learning untuk Prediksi Prevalensi Stunting Kabupaten/Kota di Indonesia*
 
@@ -93,7 +93,7 @@ reports/  (tables and figures)
 
 `run.py` runs all of these steps. The rules are fixed in `configs/`. Imputation, scaling, and tuning always use the training data only.
 
-Details for each part: [`configs/`](configs/README.md) · [`data/`](data/README.md) · [`notebooks/`](notebooks/README.md) · [`paper/`](paper/README.md) (English) · [`reports/`](reports/README.md) · [`scripts/`](scripts/README.md) (Indonesian).
+Details for each part: [`configs/`](configs/README.md) · [`data/`](data/README.md) · [`notebooks/`](notebooks/README.md) · [`paper/`](paper/README.md) · [`scripts/`](scripts/README.md) (English) · [`reports/`](reports/README.md) (Indonesian).
 
 ## Data Sources
 
@@ -185,9 +185,9 @@ The project was carried out in Indonesian, and the final paper is written in Eng
 | Part in Indonesian | Reason |
 |---|---|
 | Protocol (`configs/protokol.md`) | It was fixed and dated before the final run. A translation would no longer be the same document. An English summary is in [`configs/README.md`](configs/README.md) |
-| Code comments, program messages, column names, and result files | They are kept as they were in the official run, so the results can be compared directly |
+| Code comments, program messages, column names, and result files | They are kept as they were in the official run. The saved predictions are tied to the exact text of the model code, so even a translated comment would force a full retraining |
 | Notebooks | They keep the original text and the saved outputs of the exploration. An English section guide is in [`notebooks/README.md`](notebooks/README.md) |
-| READMEs in `reports/` and `scripts/`, and `LOG_AI.md` | They are the team's working documents |
+| `reports/README.md` and `LOG_AI.md` | They are the team's working documents |
 | Manuscript files in `paper/` | They are the checked Indonesian version on which the English paper is based |
 
 Terms needed to read the result files:
