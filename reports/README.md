@@ -29,6 +29,7 @@ Semua tabel dan gambar paper ada di sini. Isinya dibuat oleh `run.py`, jadi **ja
 | `s3_level_prediktor_selisih.csv`, `s3_level_prediktor_skor.csv` | X kab/kota saja, X provinsi saja, dan gabungan |
 | `s4_daerah_sama_477.csv` | RQ1 pada 477 daerah yang ada di kedua tahun |
 | `s5_keterlihatan_provinsi.csv` | Galat ketika 0 sampai 8 kab/kota dari provinsi uji ikut dilatih |
+| `lampiran_hiperparameter_terpilih.csv` | Kombinasi hiperparameter yang paling sering dipilih tuning, berapa kali dipilih, dan rentang nilai terpilihnya |
 | `lampiran_plasebo_semua_ulangan.csv` | R² dari setiap ulangan plasebo |
 | `lampiran_eksploratif_daerah.csv` | Stunting dan prediksi per daerah. **Eksploratif, bukan daftar temuan** |
 | `cek_terhadap_notebook.csv` | Perbandingan 128 angka dengan notebook |

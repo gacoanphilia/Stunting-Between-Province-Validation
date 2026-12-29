@@ -1,5 +1,7 @@
 """Membuat semua tabel, gambar, dan keputusan RQ dari prediksi yang disimpan scripts/train.py."""
+import json
 import math
+from collections import Counter
 
 import matplotlib
 matplotlib.use("Agg")
@@ -10,7 +12,7 @@ from scipy.stats import wilcoxon
 from sklearn.metrics import mean_absolute_error, r2_score
 
 from .preprocess import AKAR, tabel_x
-from .train import MODEL, Tugas, daftar_tugas, latih
+from .train import MODEL, Tugas, buat_model, daftar_tugas, latih
 from .validation import SKEMA, BootstrapProvinsi, akar, galat_kuadrat, holm
 
 BIRU, ORANYE, ABU, TINTA, TINTA2 = "#2a78d6", "#eb6834", "#8a8a8a", "#191919", "#666666"
@@ -188,6 +190,25 @@ class Penilai:
             status=np.select([y < p - q, y > p + q], ["lebih rendah", "lebih tinggi"], "sesuai prediksi"))
         return self.simpan(d, "lampiran_eksploratif_daerah")
 
+    def hiperparameter(self):
+        """Kombinasi yang paling sering dipilih tuning di lipatan luar, dan rentang nilai terpilihnya. Dibaca dari hasil latih yang tersimpan."""
+        seed_mlp, baris = self.cfg["model"]["seed_mlp"], []
+        for tahun, daftar in {2023: [m for m in MODEL if buat_model(m, 0)[1]], 2022: [self.linear, self.pohon]}.items():
+            for m in daftar:
+                for s in SKEMA:
+                    ts = [self.tugas(tahun, m, s, seed_model=i) for i in seed_mlp] if m == "MLP" else [self.tugas(tahun, m, s)]
+                    pilihan = [p for t in ts for p in self.pelatih.ambil(t)[1]]
+                    hitung = Counter(json.dumps(p, sort_keys=True) for p in pilihan)
+                    kombinasi, kali = hitung.most_common(1)[0]
+                    for h, v in json.loads(kombinasi).items():
+                        semua = [p[h] for p in pilihan]
+                        angka = all(isinstance(x, (int, float)) for x in semua)
+                        baris.append({"tahun": tahun, "model": m, "skema": s, "hiperparameter": h.removeprefix("model__"),
+                                      "nilai_kombinasi_tersering": "tanpa batas" if v is None else f"{v:.4g}" if isinstance(v, float) else str(v),
+                                      "kali_dipilih": kali, "jumlah_tuning": len(pilihan), "kombinasi_berbeda": len(hitung),
+                                      "nilai_min": f"{min(semua):.4g}" if angka else "", "nilai_maks": f"{max(semua):.4g}" if angka else ""})
+        return self.simpan(pd.DataFrame(baris), "lampiran_hiperparameter_terpilih")
+
     # ---- gambar
     def gambar_model(self, d):
         d = d[d.tahun == 2023].pivot(index="model", columns="skema", values="RMSE").loc[MODEL[::-1]]
@@ -271,6 +292,7 @@ def jalankan(cfg, pelatih, folder, info, cepat=False):
     d4 = n.rq4()
     n.sensitivitas()
     n.eksploratif()
+    n.hiperparameter()
     n.gambar_model(d1)
     n.gambar_rq1(d2)
     n.gambar_rq4(d4)

@@ -108,4 +108,5 @@ Alasan pelebaran: pada uji 10 seed, 41% pilihan n_estimators ada di batas bawah 
 | 28-12-2026 | Penjelasan 5 seed MLP: seed hanya mengubah inisialisasi dan data validasi MLP. Lipatan dan tuning tetap seed 42 | Belum dijelaskan di bagian 4 | Anggota kelompok |
 | 28-12-2026 | Batas 0,001 di bagian 8 ditambah kelonggaran pembulatan angka acuan (setengah digit terakhir) | Sebagian angka acuan hanya punya 3 atau 4 desimal | Anggota kelompok |
 | 29-12-2026 15.44 | Nama penyetuju di file ini diganti menjadi "anggota kelompok". Aturan analisis tidak berubah | Dokumen dibuat anonim | Anggota kelompok |
+| 29-12-2026 17.14 | `scripts/evaluate.py` menambah `lampiran_hiperparameter_terpilih.csv`. Isinya dibaca dari hasil latih run resmi. Model tidak dilatih ulang, dan aturan analisis serta tabel lain tidak berubah | Nilai terpilih perlu dilaporkan (slide 29-30) | Anggota kelompok |
 | | | | |

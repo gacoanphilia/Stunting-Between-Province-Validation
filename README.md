@@ -41,7 +41,7 @@ RMSE dalam poin persen. Angka dalam kurung adalah interval kepercayaan (CI) 95%.
 1. **Keunggulan XGBoost menyusut di provinsi baru.** Pada 2023, RMSE XGBoost lebih rendah 0,56 (0,10 sampai 1,19) daripada Ridge di validasi acak. Di validasi antarprovinsi selisihnya tidak jelas lagi: -0,19 (-0,76 sampai 0,44). Perubahannya 0,75 (0,36 sampai 1,14) pada 2023 dan 0,81 (0,46 sampai 1,14) pada 2022.
 2. **Variabel bocor membuat model tampak jauh lebih baik.** Setelah wasting dan underweight dimasukkan, R² Ridge antarprovinsi naik dari 0,22 menjadi 0,65 pada 2023, dan dari 0,34 menjadi 0,65 pada 2022.
 3. **Kemampuan prediksi antarprovinsi terbatas.** Pada 2023, 7 dari 8 model jelas lebih baik daripada tebakan rata-rata, tetapi R²-nya hanya 0,19 sampai 0,25. XGBoost belum jelas lebih baik.
-4. **Pada validasi acak, indikator provinsi tidak lebih berguna daripada angka acak.** R² XGBoost dengan indikator asli 0,453, sedangkan dengan angka acak per provinsi mencapai 0,460 (tertinggi dari 20 ulangan). Pada 2022 polanya sama: 0,515 dan 0,529.
+4. **Pada validasi acak, isi indikator provinsi belum dapat dibedakan dengan jelas dari identitas provinsi.** R² XGBoost dengan indikator asli 0,453, sedangkan dengan angka acak per provinsi mencapai 0,460 (tertinggi dari 20 ulangan). Pada 2022 polanya sama: 0,515 dan 0,529. Indikator asli masih mengungguli 15 dan 16 dari 20 ulangan, jadi hasil ini tidak membuktikan bahwa keduanya sama.
 
 ### Hasil Model
 
@@ -170,6 +170,7 @@ Stunting-Validasi-Antarprovinsi/
 │   ├── raw/              # CSV asli BPS, tidak diedit
 │   └── tabel/            # angka dari laporan Kemenkes dan IKPS
 ├── notebooks/            # eksplorasi
+├── paper/                # gambar pipeline dan naskah paper
 ├── reports/              # tabel dan gambar hasil run.py
 └── scripts/              # pipeline final
 ```
@@ -198,7 +199,7 @@ Stunting-Validasi-Antarprovinsi/
 
 - **Otomatis:** 128 angka dari `run.py` dicocokkan dengan notebook, dan dataset diperiksa dengan MD5. Data untuk analisis utama (2022 dan 2023) juga dicocokkan dengan sumber aslinya, dan tidak ada nilai yang berbeda ([rincian](data/SUMBER_DATA.md)).
 - **Oleh kelompok:** protokol dan perubahannya disetujui sebelum run final. Kode sudah diverifikasi anggota kelompok pada 28 Desember 2026.
-- **Penelitian terdahulu:** sembilan studi pembanding dibaca anggota kelompok di PDF aslinya, pada bagian yang dikutip.
+- **Penelitian terdahulu:** sepuluh studi pembanding dibaca anggota kelompok di naskah aslinya, pada bagian yang dikutip.
 - **Rujukan metode:** enam rujukan utama dan sembilan rujukan pendukung dibaca anggota kelompok pada bagian yang dikutip.
 
 Kelompok bertanggung jawab penuh atas seluruh isi repositori ini.

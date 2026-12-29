@@ -20,5 +20,7 @@ Deklarasi penggunaan AI ada di [README](README.md#deklarasi-penggunaan-ai).
 | 29-12-2026 | Menyusun daftar baca, draf Tabel 1, dan draf daftar pustaka | Sembilan studi dipakai, satu studi dikeluarkan karena tidak bisa dibuka | Sudah diverifikasi anggota kelompok, 29-12-2026: sembilan studi, pada bagian yang dikutip |
 | 29-12-2026 | Mengecek rujukan metode di sumbernya dan menyesuaikan klaim di draf | Klaim yang berbeda dari sumbernya diperbaiki. Dua rujukan diganti dan empat dikeluarkan | Sudah diverifikasi anggota kelompok, 29-12-2026: enam rujukan utama dan sembilan rujukan pendukung, pada bagian yang dikutip |
 | 29-12-2026 | Menyusun kerangka dan draf lengkap tujuh bab paper, serta dokumen Word | Struktur dan tiga kontribusi disetujui kelompok. Isinya belum final dan akan disunting kelompok | Belum |
+| 29-12-2026 | Menyaring hasil pencarian kelompok di Scopus (72 dokumen), Garuda, dan Google Scholar, lalu menyesuaikan gap di draf | Pencarian dijalankan kelompok. Dua rujukan ditambahkan dan klaim kebaruan dipersempit | Sudah diverifikasi anggota kelompok, 29-12-2026: dua rujukan tambahan, pada bagian yang dikutip. Saringan judul belum diperiksa |
+| 29-12-2026 | Memeriksa repositori dan draf terhadap slide dosen, lalu menambah tabel hiperparameter terpilih di `scripts/evaluate.py` | Tabel disetujui kelompok. Model tidak dilatih ulang | Pengecekan otomatis: 13 tabel lama tidak berubah. Kode tambahan belum diperiksa anggota kelompok |
 
 "Belum" berarti bagian itu belum diperiksa anggota kelompok.
