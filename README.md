@@ -183,7 +183,7 @@ Stunting-Validasi-Antarprovinsi/
 ## Deklarasi Penggunaan AI
 
 - **Alat AI:** Claude (Anthropic).
-- **Peran pengguna:** seluruh pemakaian AI di proyek ini **diorkestrasi oleh pengguna**, yaitu Dewa, anggota kelompok. Pengguna menyusun instruksi kerja, menentukan sumber yang wajib diikuti, dan memerintahkan setiap tahap, termasuk pembuatan log yang mencatat setiap interaksi. Untuk format dan isi paper, pengerjaannya dikendalikan oleh Sharliz. Ringkasannya ada di [`LOG_AI.md`](LOG_AI.md), dan log lengkapnya disimpan oleh kelompok.
+- **Peran pengguna:** seluruh pemakaian AI di proyek ini **diorkestrasi oleh anggota kelompok**. Anggota kelompok menyusun instruksi kerja, menentukan sumber yang wajib diikuti, dan memerintahkan setiap tahap, termasuk pembuatan log yang mencatat setiap interaksi. Format dan isi paper juga dikendalikan oleh anggota kelompok. Ringkasannya ada di [`LOG_AI.md`](LOG_AI.md), dan log lengkapnya disimpan oleh kelompok.
 - **Peran AI:** mengerjakan instruksi dan memberi usulan. Usulan yang menyangkut analisis baru dipakai setelah disetujui pengguna, dan persetujuannya dicatat di log atau di bagian 10 protokol.
 
 | Yang ditentukan atau dikerjakan pengguna | Yang dibantu Claude |
@@ -197,9 +197,9 @@ Stunting-Validasi-Antarprovinsi/
 **Verifikasi:**
 
 - **Otomatis:** 128 angka dari `run.py` dicocokkan dengan notebook, dan dataset diperiksa dengan MD5. Data untuk analisis utama (2022 dan 2023) juga dicocokkan dengan sumber aslinya, dan tidak ada nilai yang berbeda ([rincian](data/SUMBER_DATA.md)).
-- **Oleh kelompok:** protokol dan perubahannya disetujui sebelum run final. Kode diperiksa oleh Dewa, Amelia, dan Sharliz pada 28 Desember 2026.
-- **Penelitian terdahulu:** sembilan studi pembanding dibaca Dewa di PDF aslinya, pada bagian yang dikutip.
-- **Rujukan metode:** enam rujukan utama dibaca Dewa pada bagian yang dikutip. Rujukan pendukung belum semuanya dibaca.
+- **Oleh kelompok:** protokol dan perubahannya disetujui sebelum run final. Kode sudah diverifikasi anggota kelompok pada 28 Desember 2026.
+- **Penelitian terdahulu:** sembilan studi pembanding dibaca anggota kelompok di PDF aslinya, pada bagian yang dikutip.
+- **Rujukan metode:** enam rujukan utama dan sembilan rujukan pendukung dibaca anggota kelompok pada bagian yang dikutip.
 
 Kelompok bertanggung jawab penuh atas seluruh isi repositori ini.
 

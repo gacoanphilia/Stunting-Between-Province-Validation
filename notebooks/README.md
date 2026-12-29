@@ -8,9 +8,9 @@ Folder ini berisi tiga notebook eksplorasi. **Angka paper tidak diambil dari sin
 
 | Notebook | Isi | Dibuat oleh | Lama run di Kaggle |
 |---|---|---|---|
-| [`01_eda.ipynb`](01_eda.ipynb) | Cek integritas, sebaran stunting, perbedaan antarprovinsi, dan perbandingan 2022 sampai 2024 | Sharliz, dibantu Claude | Tidak dicatat |
-| [`02_modeling.ipynb`](02_modeling.ipynb) | Sepuluh model, validasi acak dan antarprovinsi, uji kebocoran, dan uji ulang 2022 | Amelia, dibantu oleh Claude | Sekitar 63 menit |
-| [`03_robustness.ipynb`](03_robustness.ipynb) | Uji plasebo, kurva keterlihatan provinsi, label acak, kestabilan seed, dan analisis galat | Dewa, dibantu Claude | Sekitar 54 menit |
+| [`01_eda.ipynb`](01_eda.ipynb) | Cek integritas, sebaran stunting, perbedaan antarprovinsi, dan perbandingan 2022 sampai 2024 | Anggota kelompok, dibantu Claude | Tidak dicatat |
+| [`02_modeling.ipynb`](02_modeling.ipynb) | Sepuluh model, validasi acak dan antarprovinsi, uji kebocoran, dan uji ulang 2022 | Anggota kelompok, dibantu Claude | Sekitar 63 menit |
+| [`03_robustness.ipynb`](03_robustness.ipynb) | Uji plasebo, kurva keterlihatan provinsi, label acak, kestabilan seed, dan analisis galat | Anggota kelompok, dibantu Claude | Sekitar 54 menit |
 
 Ketiganya berdiri sendiri dan bisa dijalankan dalam urutan apa pun.
 
