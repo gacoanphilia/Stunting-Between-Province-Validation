@@ -28,7 +28,7 @@ The table numbers in the paper differ from the file names in [`reports/tables/`]
 | Table I | The cited studies |
 | Table II | Final dataset, built by `scripts/collect_data.py` |
 | Table III | BPS tables and the IKPS report, linked in [`data/SUMBER_DATA.md`](../data/SUMBER_DATA.md) |
-| Table IV | [`configs/config.toml`](../configs/config.toml) (ranges) and `lampiran_hiperparameter_terpilih.csv` (selected values) |
+| Table IV | [`configs/protokol.md`](../configs/protokol.md), section 4 (ranges) and `lampiran_hiperparameter_terpilih.csv` (selected values) |
 | Table V | [`configs/protokol.md`](../configs/protokol.md) |
 | Table VI (RQ3) | `tabel1_hasil_model.csv` |
 | Table VII (RQ1) | `tabel2_rq1_selisih_ridge_xgboost.csv`, `s1_tuning_30_percobaan.csv`, `s4_daerah_sama_477.csv`, `s3_level_prediktor_selisih.csv` |
