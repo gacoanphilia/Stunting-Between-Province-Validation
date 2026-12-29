@@ -199,7 +199,7 @@ Stunting-Validasi-Antarprovinsi/
 - **Otomatis:** 128 angka dari `run.py` dicocokkan dengan notebook, dan dataset diperiksa dengan MD5. Data untuk analisis utama (2022 dan 2023) juga dicocokkan dengan sumber aslinya, dan tidak ada nilai yang berbeda ([rincian](data/SUMBER_DATA.md)).
 - **Oleh kelompok:** protokol dan perubahannya disetujui sebelum run final. Kode diperiksa oleh Dewa, Amelia, dan Sharliz pada 28 Desember 2026.
 - **Penelitian terdahulu:** sembilan studi pembanding dibaca Dewa di PDF aslinya, pada bagian yang dikutip.
-- **Belum selesai:** rujukan metode belum dicek di PDF aslinya.
+- **Rujukan metode:** enam rujukan utama dibaca Dewa pada bagian yang dikutip. Rujukan pendukung belum semuanya dibaca.
 
 Kelompok bertanggung jawab penuh atas seluruh isi repositori ini.
 
