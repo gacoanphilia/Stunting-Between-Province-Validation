@@ -26,7 +26,7 @@ Random and between-province validation have already been compared for other dist
 | Montilla et al. [15] | 2,946 US counties, tooth loss | Ridge, gradient boosting | Random, spatial blocks, between states | R², spatial blocks: Ridge 0.34, boosting 0.53 | Different topic; the result points the other way |
 | **This study** | SKI 2023, 499 districts; SSGI 2022, 490 districts | 8 models and 2 mean baselines; main pair Ridge and XGBoost | Random (5 folds, 3 repeats) and between-province (34 and 33 provinces) | The advantage of XGBoost shrinks by 0.75 RMSE points in 2023 and 0.81 in 2022 | Tests the change in the difference with a CI, together with naive baselines, a placebo test, and a leaky-variable test. Between-province R² is low |
 
-"Not reported" means that the information is absent from the article. "Not found" means that it is absent from the parts we read. Performance values cannot be compared directly across studies because the data, targets, and protocols differ.
+"Not reported" means that the information is absent from the article. Performance values cannot be compared directly across studies because the data, targets, and protocols differ. AUROC: area under the receiver operating characteristic curve; BPS: Statistics Indonesia; CART: classification and regression trees; CI: confidence interval; IDW: inverse distance weighting; KNN: k-nearest neighbors; LASSO: least absolute shrinkage and selection operator; RF: random forest; RMSE: root mean squared error; SSGI: Indonesian Nutritional Status Survey; SVM: support vector machine.
 
 This study aims to examine how between-province validation and data leakage change the assessment of models that predict stunting prevalence in Indonesian districts. The research questions are as follows.
 

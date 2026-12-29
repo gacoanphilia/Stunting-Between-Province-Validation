@@ -60,6 +60,8 @@ A province-level indicator has the same value for all districts in a province, s
 | Food assistance | Households in the bottom 40% that receive KPS/KKS or food assistance (%) |
 | Skilled birth attendance | Ever-married women aged 15–49 years whose last delivery was assisted by trained health workers in a health facility (%) |
 
+JKN: National Health Insurance; Jamkesda: regional health insurance; KPS: Social Protection Card; KKS: Family Welfare Card.
+
 Wasting and underweight are not predictors in the main models. Both are calculated from anthropometric measurements in the same survey as the target, so they would not be available for districts that have not been surveyed and can act as proxies for the target. Features that are proxies for the target and are unavailable at prediction time are one type of data leakage [7]. We use them only in the leakage test.
 
 ### C. Validation Design
@@ -116,7 +118,7 @@ where $u_p$ is the random effect of province *p*. The variance ratio is estimate
 | XGBoost\* [34] | Number of trees {100, 200, 400, 600}; depth 1–4; learning rate 0.01–0.2 (log); lambda 0.1–30 (log); row and column subsampling 0.8 | 200 trees; depth 4; learning rate 0.017; lambda 1.99 (11/15) | 100 trees; depth 2; learning rate 0.083; lambda 25.3 (25/34) |
 | MLP | Layers {(16), (32, 16), (64, 32)}; weight decay 10⁻⁵ to 10⁻¹ (log); learning rate 3×10⁻⁴ to 10⁻² (log) | (64, 32); weight decay 0.029; learning rate 3.7×10⁻⁴ (17/75) | (64, 32); weight decay 0.076; learning rate 3.2×10⁻⁴ (141/170) |
 
-\* Main pair. (log) = sampled at random on a logarithmic scale. "-" means not tuned. The numbers in parentheses in the last two columns show how often the combination was selected across all outer folds; for the MLP, across all folds and five seeds. The combinations selected for 2022 and the ranges of the selected values are in the repository.
+\* Main pair. (log) = sampled at random on a logarithmic scale. "-" means not tuned. SVR: support vector regression; MLP: multilayer perceptron. The numbers in parentheses in the last two columns show how often the combination was selected across all outer folds; for the MLP, across all folds and five seeds. The combinations selected for 2022 and the ranges of the selected values are in the repository.
 
 Every tuned model receives the same number of trials: eight combinations from a random search [36], scored by the RMSE in the inner folds. The multilayer perceptron (MLP) is trained with Adam and squared error, a batch size of 64, and at most 400 epochs. Training stops when the error on a held-out 15% of the training data does not improve for 30 epochs. Because MLP results depend on initialization, the MLP is run with five seeds (42 to 46) and reported as a mean and standard deviation. The seed changes only the initialization and the data held out for stopping, while the folds and the hyperparameter combinations tried stay the same.
 
