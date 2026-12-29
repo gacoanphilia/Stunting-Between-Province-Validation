@@ -1,23 +1,25 @@
 # paper: Manuscript
 
-This folder contains the manuscript and the pipeline figure. The final paper will be in English.
+This folder contains the manuscript in two languages and the pipeline figure. The final paper is based on the English version in [`en/`](en).
 
 > An overview of the project and the model results is in the [main README](../README.md).
 
 ## Files
 
-| File | Content | Status |
+| English (`en/`) | Indonesian | Content |
 |---|---|---|
-| [`00_judul_abstrak.md`](00_judul_abstrak.md) | Title, authors, abstract, keywords | Indonesian, checked |
-| [`01_pendahuluan.md`](01_pendahuluan.md) | I. Introduction, with the comparison of previous studies (Table I) | Indonesian, checked |
-| [`02_tinjauan_pustaka.md`](02_tinjauan_pustaka.md) | II. Related work | Indonesian, checked |
-| [`03_metodologi.md`](03_metodologi.md) | III. Methodology | Indonesian, checked |
-| [`04_hasil_pembahasan.md`](04_hasil_pembahasan.md) | IV. Results and discussion, with limitations | Indonesian, checked |
-| [`05_kesimpulan.md`](05_kesimpulan.md) | V. Conclusion | Indonesian, checked |
-| [`06_daftar_pustaka.md`](06_daftar_pustaka.md) | AI use statement and 40 references | Indonesian, checked |
-| [`gambar/pipeline.png`](gambar/pipeline.png) | Analysis pipeline (Fig. 1) | Drawn from the protocol and the code |
+| [`00_title_abstract.md`](en/00_title_abstract.md) | [`00_judul_abstrak.md`](00_judul_abstrak.md) | Title, authors, abstract, keywords |
+| [`01_introduction.md`](en/01_introduction.md) | [`01_pendahuluan.md`](01_pendahuluan.md) | I. Introduction, with the comparison of previous studies (Table I) |
+| [`02_related_work.md`](en/02_related_work.md) | [`02_tinjauan_pustaka.md`](02_tinjauan_pustaka.md) | II. Related work |
+| [`03_methodology.md`](en/03_methodology.md) | [`03_metodologi.md`](03_metodologi.md) | III. Methodology |
+| [`04_results_discussion.md`](en/04_results_discussion.md) | [`04_hasil_pembahasan.md`](04_hasil_pembahasan.md) | IV. Results and discussion, with limitations |
+| [`05_conclusion.md`](en/05_conclusion.md) | [`05_kesimpulan.md`](05_kesimpulan.md) | V. Conclusion |
+| [`06_references.md`](en/06_references.md) | [`06_daftar_pustaka.md`](06_daftar_pustaka.md) | AI use statement and 40 references |
+| [`gambar/pipeline_en.png`](gambar/pipeline_en.png) | [`gambar/pipeline.png`](gambar/pipeline.png) | Analysis pipeline (Fig. 1), drawn from the protocol and the code |
 
-"Checked" means that team members have read and approved the file. Citation keys such as `[Jaya 2026]` refer to `06_daftar_pustaka.md` and become numbers in the final paper.
+- **Indonesian version:** checked and approved by team members on December 29, 2026. It no longer changes.
+- **English version:** translated from the Indonesian version and read by team members on December 30, 2026. Language editing is still in progress. If the two versions differ, the English version prevails.
+- **Citations:** the Indonesian files use keys such as `[Jaya 2026]`. The English files use the numbers of the reference list.
 
 ## Where the Numbers Come From
 

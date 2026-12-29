@@ -173,7 +173,7 @@ Stunting-Between-Province-Validation/
 │   ├── raw/              # original BPS CSV files, not edited
 │   └── tabel/            # numbers from the Ministry of Health and IKPS reports
 ├── notebooks/            # exploration
-├── paper/                # manuscript and pipeline figure
+├── paper/                # manuscript (English in en/) and pipeline figure
 ├── reports/              # tables and figures produced by run.py
 └── scripts/              # final pipeline
 ```
@@ -188,7 +188,7 @@ The project was carried out in Indonesian, and the final paper is written in Eng
 | Model code (`train.py`, `validation.py`, `preprocess.py`), including its comments | The saved predictions are tied to the exact text of these three files, so even a translated comment would force a full retraining. The comments in the other scripts are in English |
 | Program messages, names in the code, file names, column names, and result tables | They are kept as they were in the official run. The file names are used by the code and referenced in the protocol and the manuscript files |
 | Notebooks | They keep the original text and the saved outputs of the exploration. An English section guide is in [`notebooks/README.md`](notebooks/README.md) |
-| Manuscript files in `paper/` | They are the checked Indonesian version on which the English paper is based |
+| Manuscript files in `paper/`, outside `paper/en/` | They are the checked Indonesian version on which the English paper is based |
 
 Terms needed to read the file names and result tables:
 
@@ -224,7 +224,7 @@ Terms needed to read the file names and result tables:
 | Approval of the protocol, the placebo test as RQ4, the cluster bootstrap, 5 MLP seeds, and the 30-trial tuning check | Drafting the protocol and explaining the options and their weaknesses |
 | The decision that code must build all of the data and that anyone must be able to run the repository | Writing most of the code in `scripts/` and `run.py`, and helping to create the three notebooks |
 | Providing the raw data, and running the notebooks and `run.py` on Kaggle | Checking the data against their sources and checking the run results |
-| Choosing the title and submitting it to the lecturer (approved on December 29, 2026) | Suggesting titles, searching for previous studies, and drafting the READMEs and the paper text |
+| Choosing the title and submitting it to the lecturer (approved on December 29, 2026) | Suggesting titles, searching for previous studies, drafting the READMEs and the paper text, and translating the paper into English |
 | Short answers for the discussion, conclusion, and research gap, and checking all seven chapters | Correcting those answers and turning them into draft sentences |
 
 **Verification:**
@@ -233,7 +233,7 @@ Terms needed to read the file names and result tables:
 - **By the team:** the protocol and its changes were approved before the final run. The code was verified by team members on December 28, 2026.
 - **Previous studies:** team members read the ten comparison studies in the original papers, for the parts that are cited.
 - **Method references:** team members read six main and nine supporting references, for the parts that are cited.
-- **Manuscript:** team members checked all seven chapters of the Indonesian version on December 29, 2026.
+- **Manuscript:** team members checked all seven files of the Indonesian version on December 29, 2026, and read the English translation on December 30, 2026.
 
 The team takes full responsibility for the entire content of this repository.
 
