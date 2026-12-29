@@ -1,7 +1,9 @@
-# requirements.txt untuk ketiga notebook. Python 3.13.
-# Hasil scan import: 01_eda, 02_modeling, 03_robustness.
+# Libraries for run.py, scripts/, and the three notebooks. Use Python 3.13 or 3.12.
+# Install with: python -m pip install -r requirements.txt
+# The versions are pinned so that the results can be reproduced. The official run is recorded in reports/lingkungan.json.
 
-# Versi yang tercatat di output notebook saat dijalankan di Kaggle (27-12-2026)
+# Used by run.py and the notebooks. Same versions as in the official run on Kaggle (December 29, 2026),
+# except seaborn, which is used only by the notebooks
 numpy==2.1.3
 pandas==2.3.3
 scipy==1.16.3
@@ -9,15 +11,13 @@ scikit-learn==1.6.1
 xgboost==3.4.1
 matplotlib==3.10.0
 seaborn==0.13.2
-
-# Dicek pengguna di Kaggle (28-12-2026)
 torch==2.11.0
-
-# Versi Kaggle tidak tercatat. Dipilih karena cocok dengan daftar di atas.
-shap==0.54.1
 joblib==1.6.0
+
+# Used only by the notebooks. The Kaggle versions were not recorded, so compatible versions were chosen
+shap==0.54.1
 ipython==9.19.1
 
-# Untuk menjalankan notebook secara lokal
+# Needed to run the notebooks on a computer
 notebook==7.7.0
 ipykernel==7.4.0

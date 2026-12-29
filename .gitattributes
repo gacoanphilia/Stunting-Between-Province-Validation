@@ -1,4 +1,5 @@
-# File data tidak boleh diubah akhir barisnya oleh Git di Windows, karena MD5-nya dicek
+# Git on Windows can change line endings when a repository is cloned. The code checks the MD5 of the data,
+# so the data files must stay exactly as they are ("-text"), and the row order file always uses LF.
 data/raw/** -text
 data/tabel/** -text
 configs/*.txt text eol=lf

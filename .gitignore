@@ -1,10 +1,12 @@
-# Python dan lingkungan lokal
+# Files that Git must not upload. Lines that start with "!" are exceptions that are uploaded.
+
+# Python and local environment
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Output notebook (bisa dibuat ulang dengan menjalankannya)
+# Notebook outputs, ZIP files, and temporary Office files (outputs can be recreated by running the notebooks)
 outputs_v3/
 B_outputs/
 eda_outputs/
@@ -13,7 +15,9 @@ notebooks/*_lokal.ipynb
 *.zip
 ~$*
 
-# Tabel BPS ikut diunggah (boleh disebarkan dengan mencantumkan sumber). Dataset akhir disusun oleh kode, teks buku tidak diunggah
+# Data. In data/raw/, only the BPS tables are uploaded, because BPS allows redistribution if the source is cited.
+# The final dataset is built by the code, and the text of the official reports is not uploaded.
+# data/processed/ holds the saved predictions of run.py.
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/BPS_2022/
@@ -23,7 +27,8 @@ notebooks/*.csv
 notebooks/*_kaggle.ipynb
 data/processed/
 
-# Rahasia, PDF berhak cipta, dan log diskusi (selama repo public)
+# Secrets (API keys), copyrighted PDF files, and the internal discussion log.
+# PDF files in reports/ and paper/ are our own, except the reference papers in paper/pdf_referensi/.
 .env
 kaggle.json
 *.pdf
@@ -33,7 +38,7 @@ paper/pdf_referensi/
 LOG.md
 06_LOG.md
 
-# Editor dan sistem operasi
+# Editor and operating system files
 .vscode/
 .DS_Store
 Thumbs.db
