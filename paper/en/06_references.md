@@ -4,7 +4,7 @@
 
 ## AI Use Statement
 
-During the preparation of this work, the authors used Claude (Anthropic) to search for previous studies, draft the protocol, write most of the code, check the results, draw the analysis pipeline, draft the text, translate it from Indonesian into English, and polish the language. The authors decided the direction of the research, approved the protocol before the final pipeline was run, ran the analysis, and selected the content to be used. A summary of AI use is available in the research repository (`LOG_AI.md`). After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of this paper.
+During the preparation of this work, the authors used Claude (Anthropic) to suggest the title and analysis options, search for previous studies, draft the protocol, write most of the code, check the results and the cited sources, draw the analysis pipeline, draft the text, translate it from Indonesian into English, and polish the language. The authors decided the direction of the research, approved the protocol before the final pipeline was run, ran the analysis, read the cited parts of the references, and selected the content to be used. They also wrote their own text for the abstract, contributions, discussion, and conclusion, which Claude corrected and polished. A summary of AI use is available in the research repository (`LOG_AI.md`). After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of this paper.
 
 ## References
 

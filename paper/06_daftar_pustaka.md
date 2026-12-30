@@ -1,10 +1,10 @@
 # Pernyataan Penggunaan AI dan Daftar Pustaka
 
-> **Status:** Diperiksa. Naskah bahasa Indonesia, sebelum diterjemahkan ke bahasa Inggris. Pernyataan AI akan diperbarui setelah penerjemahan. Kunci seperti `[Jaya 2026]` dipakai di file bab dan menjadi nomor di naskah akhir.
+> **Status:** Diperiksa. Naskah bahasa Indonesia. Pernyataan AI diperbarui setelah penerjemahan, 30-12-2026. Kunci seperti `[Jaya 2026]` dipakai di file bab dan menjadi nomor di naskah akhir.
 
 ## Pernyataan penggunaan AI
 
-Selama penyusunan karya ini, penulis memakai Claude (Anthropic) untuk mencari penelitian terdahulu, menyusun draf protokol, menulis sebagian besar kode, memeriksa hasil, menggambar alur analisis, serta menulis draf teks. Kelompok menentukan arah penelitian, menyetujui protokol sebelum *pipeline* final dijalankan, menjalankan analisis, dan memilih isi yang dipakai. Ringkasan pemakaian AI tersedia di repositori penelitian (`LOG_AI.md`). Setelah memakai alat ini, penulis meninjau dan menyunting isi sesuai kebutuhan, dan bertanggung jawab penuh atas isi naskah.
+Selama penyusunan karya ini, penulis memakai Claude (Anthropic) untuk mengusulkan judul dan pilihan analisis, mencari penelitian terdahulu, menyusun draf protokol, menulis sebagian besar kode, memeriksa hasil dan sumber yang dikutip, menggambar alur analisis, menulis draf teks, menerjemahkannya dari bahasa Indonesia ke bahasa Inggris, serta merapikan bahasanya. Penulis menentukan arah penelitian, menyetujui protokol sebelum *pipeline* final dijalankan, menjalankan analisis, membaca bagian rujukan yang dikutip, dan memilih isi yang dipakai. Penulis juga menulis sendiri teks bahasa Inggris untuk abstrak, kontribusi, pembahasan, dan kesimpulan, yang kemudian dikoreksi dan dirapikan Claude. Ringkasan pemakaian AI tersedia di repositori penelitian (`LOG_AI.md`). Setelah memakai alat ini, penulis meninjau dan menyunting isi sesuai kebutuhan, dan bertanggung jawab penuh atas isi naskah.
 
 ## Daftar pustaka
 

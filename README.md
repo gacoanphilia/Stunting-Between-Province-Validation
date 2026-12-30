@@ -215,13 +215,13 @@ Terms needed to read the file names and result tables:
 ## AI Use Declaration
 
 - **AI tool:** Claude (Anthropic).
-- **Role of the team:** all AI use in this project was **orchestrated by the team members**. They wrote the working instructions, decided which sources had to be followed, and ordered every stage, including the log that records each interaction. They also controlled the format and content of the paper. A summary is in [`LOG_AI.md`](LOG_AI.md), and the team keeps the full log.
+- **Role of the team:** all AI use in this project was **orchestrated by the team members**. They gave the working instructions, with some of the wording drafted by Claude at their request, decided which sources had to be followed, and ordered every stage, including the log that records each interaction. They also controlled the format and content of the paper. A summary is in [`LOG_AI.md`](LOG_AI.md), and the team keeps the full log.
 - **Role of the AI:** carrying out instructions and making suggestions. Suggestions that affected the analysis were used only after the team approved them, and each approval was recorded in the log or in section 10 of the protocol.
 
 | Decided or done by the team | Assisted by Claude |
 |---|---|
 | Project direction: focus on the paper, notebooks for exploration only, and the logging rules | Writing and updating the log in the requested format |
-| Approval of the protocol, the placebo test as RQ4, the cluster bootstrap, 5 MLP seeds, and the 30-trial tuning check | Drafting the protocol and explaining the options and their weaknesses |
+| Approval of the protocol, the placebo test as RQ4, the cluster bootstrap, 5 MLP seeds, and the 30-trial tuning check | Proposing these options, explaining their weaknesses, and drafting the protocol |
 | The decision that code must build all of the data and that anyone must be able to run the repository | Writing most of the code in `scripts/` and `run.py`, and helping to create the three notebooks |
 | Providing the raw data, and running the notebooks and `run.py` on Kaggle | Checking the data against their sources and checking the run results |
 | Choosing the title and submitting it to the lecturer (approved on December 29, 2026) | Suggesting titles, searching for previous studies, drafting the READMEs and the paper text, and translating the paper into English |
@@ -232,8 +232,9 @@ Terms needed to read the file names and result tables:
 
 - **Automatic:** 128 numbers from `run.py` were compared with the notebooks, and the dataset is checked with MD5. The data for the main analyses (2022 and 2023) were also compared with their original sources, and no values differed ([details](data/SUMBER_DATA.md)).
 - **By the team:** the protocol and its changes were approved before the final run. The code was verified by team members on December 28, 2026.
-- **Previous studies:** team members read the ten comparison studies in the original papers, for the parts that are cited.
+- **Previous studies:** team members read the ten comparison studies in the original papers, for the parts that are cited. On December 30, 2026, passages from seven of them were compared with the manuscript again, and two descriptions were corrected.
 - **Method references:** team members read six main and nine supporting references, for the parts that are cited.
+- **Data sources and official reports:** Claude compared the 14 sources with the manuscript, and team members confirmed them on December 30, 2026.
 - **Manuscript:** team members checked all seven files of the Indonesian version on December 29, 2026, and read the English translation on December 30, 2026. They then rewrote the abstract, contributions, discussion, and conclusion.
 
 The team takes full responsibility for the entire content of this repository.
