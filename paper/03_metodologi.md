@@ -18,7 +18,7 @@ Provinsi dikelompokkan menurut 34 provinsi sebelum pemekaran Papua. Indikator ti
 
 ![Alur analisis](gambar/pipeline.png)
 
-**Gambar 1.** Alur analisis. Tabel data menampilkan 32 kabupaten/kota dari lima provinsi pada 2023; warna yang lebih gelap berarti nilai yang lebih tinggi, dan indikator provinsi bernilai sama di dalam satu provinsi. Setiap tahun dianalisis terpisah (biru). Daerah yang sama dinilai dengan validasi acak dan antarprovinsi (jingga). Imputasi, standardisasi, penalaan, dan pelatihan hanya memakai data latih (hijau dan kotak putus-putus). Prediksi luar lipatan dipakai pada empat evaluasi (toska), dan ketidakpastiannya dihitung dengan pengambilan ulang provinsi (ungu). Selang pada panel ungu dan angka acak pada kotak plasebo hanya contoh, bukan hasil.
+**Gambar 1.** Alur analisis. Panel data menampilkan 32 kabupaten/kota dari lima provinsi pada 2023; warna yang lebih gelap berarti nilai yang lebih tinggi, dan indikator provinsi bernilai sama untuk semua daerah di satu provinsi. Daerah yang sama melewati dua skema validasi. Pada setiap skema, satu baris adalah satu lipatan luar data 2023 dengan daerah diurutkan menurut provinsi; untuk validasi acak, yang digambar adalah ulangan pertama dari tiga ulangan. Persentase pada panah adalah bagian daerah yang dipakai sebagai data latih. Angka acak yang digambar pada RQ4 hanya ilustrasi, bukan hasil.
 
 **Tabel II.** Ringkasan himpunan data
 
