@@ -83,23 +83,23 @@ The eight models and two mean baselines in Table IV are evaluated on the same ou
 
 Ridge [33] minimizes the sum of squared errors with a penalty on the size of the coefficients,
 
-$$
-\min_{\beta_0,\,\boldsymbol\beta}\ \sum_{i=1}^{n}\left(y_i-\beta_0-\mathbf{x}_i^{\top}\boldsymbol\beta\right)^2+\lambda_R\lVert\boldsymbol\beta\rVert_2^2 \tag{1}
-$$
+```math
+\min_{\beta_0,\,\boldsymbol\beta}\ \sum_{i=1}^{n}\left(y_i-\beta_0-\mathbf{x}_i^{\top}\boldsymbol\beta\right)^2+\lambda_R\lVert\boldsymbol\beta\rVert_2^2 \qquad (1)
+```
 
 where $y_i$ is the stunting prevalence of district *i*, $\mathbf{x}_i$ is the vector of standardized predictors, and $\lambda_R$ is the strength of the penalty. XGBoost [34] builds its prediction as a sum of $M$ regression trees that are added step by step. With the configuration used here, the objective function is
 
-$$
-\sum_{i=1}^{n}\frac{1}{2}\left(y_i-\hat{y}_i\right)^2+\frac{\lambda_X}{2}\sum_{m=1}^{M}\lVert\mathbf{w}_m\rVert_2^2 \tag{2}
-$$
+```math
+\sum_{i=1}^{n}\frac{1}{2}\left(y_i-\hat{y}_i\right)^2+\frac{\lambda_X}{2}\sum_{m=1}^{M}\lVert\mathbf{w}_m\rVert_2^2 \qquad (2)
+```
 
 where $\mathbf{w}_m$ is the vector of leaf values in tree *m* and $\lambda_X$ is the leaf penalty.
 
 Two comparison models use province information. The mixed-effects model [35] has the form
 
-$$
-y_{ip}=\beta_0+\mathbf{x}_{ip}^{\top}\boldsymbol\beta+u_p+\varepsilon_{ip},\quad u_p\sim N(0,\tau^2) \tag{3}
-$$
+```math
+y_{ip}=\beta_0+\mathbf{x}_{ip}^{\top}\boldsymbol\beta+u_p+\varepsilon_{ip},\quad u_p\sim N(0,\tau^2) \qquad (3)
+```
 
 where $u_p$ is the random effect of province *p*. The variance ratio is estimated by restricted maximum likelihood. The province mean is the same model without predictors. Under between-province validation, the effect of the held-out province cannot be estimated, so $u_p = 0$.
 
@@ -134,21 +134,21 @@ Because tuning is repeated in every outer fold, no model has a single final set 
 
 The primary metric is the root mean squared error (RMSE) of the out-of-fold predictions,
 
-$$
-\mathrm{RMSE}_s=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat{y}_i^{(s)}\right)^2} \tag{4}
-$$
+```math
+\mathrm{RMSE}_s=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat{y}_i^{(s)}\right)^2} \qquad (4)
+```
 
 where $\hat{y}_i^{(s)}$ is the prediction for district *i* under scheme $s$ from a model that was not trained on that district. We chose RMSE because large errors are more harmful and because it has the same unit as the target, percentage points. The mean absolute error (MAE) and R² are calculated as supplementary metrics. Under random validation, all three metrics are averaged over the three repeats. The numbers in this paper are rounded from the original values. RMSE, MAE, their differences, and R² are given to two decimals, except R² in the placebo test, which is given to three decimals because the differences there can be smaller than 0.01.
 
 For RQ1, the difference between the two models under each scheme and the change in the difference are defined as
 
-$$
-D_s=\mathrm{RMSE}_s^{\mathrm{Ridge}}-\mathrm{RMSE}_s^{\mathrm{XGBoost}} \tag{5}
-$$
+```math
+D_s=\mathrm{RMSE}_s^{\mathrm{Ridge}}-\mathrm{RMSE}_s^{\mathrm{XGBoost}} \qquad (5)
+```
 
-$$
-\Delta=D_{\mathrm{random}}-D_{\mathrm{between}} \tag{6}
-$$
+```math
+\Delta=D_{\mathrm{random}}-D_{\mathrm{between}} \qquad (6)
+```
 
 A positive $D_s$ means that XGBoost is better, and a positive $\Delta$ means that its advantage shrinks in new provinces. In this calculation, the squared error of each district is first averaged over the three repeats of random validation.
 
