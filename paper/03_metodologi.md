@@ -81,23 +81,23 @@ Sepuluh model pada Tabel IV dievaluasi dengan lipatan luar yang sama. Model disu
 
 Ridge [Hoerl 1970] meminimalkan jumlah kuadrat galat dengan penalti pada besar koefisien,
 
-$$
-\min_{\beta_0,\,\boldsymbol\beta}\ \sum_{i=1}^{n}\left(y_i-\beta_0-\mathbf{x}_i^{\top}\boldsymbol\beta\right)^2+\lambda_R\lVert\boldsymbol\beta\rVert_2^2 \tag{1}
-$$
+```math
+\min_{\beta_0,\,\boldsymbol\beta}\ \sum_{i=1}^{n}\left(y_i-\beta_0-\mathbf{x}_i^{\top}\boldsymbol\beta\right)^2+\lambda_R\lVert\boldsymbol\beta\rVert_2^2 \qquad (1)
+```
 
 dengan $y_i$ prevalensi *stunting* daerah ke-*i*, $\mathbf{x}_i$ vektor prediktor yang telah distandardisasi, dan $\lambda_R$ kekuatan penalti. XGBoost [Chen 2016] membangun prediksi sebagai jumlah $M$ pohon regresi yang ditambahkan bertahap. Dengan konfigurasi yang dipakai, fungsi tujuannya adalah
 
-$$
-\sum_{i=1}^{n}\frac{1}{2}\left(y_i-\hat{y}_i\right)^2+\frac{\lambda_X}{2}\sum_{m=1}^{M}\lVert\mathbf{w}_m\rVert_2^2 \tag{2}
-$$
+```math
+\sum_{i=1}^{n}\frac{1}{2}\left(y_i-\hat{y}_i\right)^2+\frac{\lambda_X}{2}\sum_{m=1}^{M}\lVert\mathbf{w}_m\rVert_2^2 \qquad (2)
+```
 
 dengan $\mathbf{w}_m$ vektor nilai daun pada pohon ke-*m* dan $\lambda_X$ penalti daun.
 
 Dua pembanding memakai informasi provinsi. Model efek campuran [Laird 1982] berbentuk
 
-$$
-y_{ip}=\beta_0+\mathbf{x}_{ip}^{\top}\boldsymbol\beta+u_p+\varepsilon_{ip},\quad u_p\sim N(0,\tau^2) \tag{3}
-$$
+```math
+y_{ip}=\beta_0+\mathbf{x}_{ip}^{\top}\boldsymbol\beta+u_p+\varepsilon_{ip},\quad u_p\sim N(0,\tau^2) \qquad (3)
+```
 
 dengan $u_p$ efek acak provinsi *p*. Rasio variansi diduga dengan *restricted maximum likelihood*. Rata-rata provinsi adalah model yang sama tanpa prediktor. Pada validasi antarprovinsi, efek provinsi yang ditahan tidak dapat diduga sehingga $u_p = 0$.
 
@@ -132,21 +132,21 @@ Karena penalaan diulang pada setiap lipatan luar, tidak ada satu nilai akhir unt
 
 Metrik utama adalah *root mean squared error* (RMSE) dari prediksi luar lipatan,
 
-$$
-\mathrm{RMSE}_s=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat{y}_i^{(s)}\right)^2} \tag{4}
-$$
+```math
+\mathrm{RMSE}_s=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat{y}_i^{(s)}\right)^2} \qquad (4)
+```
 
 dengan $\hat{y}_i^{(s)}$ prediksi untuk daerah ke-*i* pada skema $s$ dari model yang tidak dilatih dengan daerah tersebut. RMSE dipilih karena galat besar lebih merugikan dan satuannya sama dengan target, yaitu poin persentase. *Mean absolute error* (MAE) dan R² dihitung sebagai pendamping. Pada validasi acak, ketiga metrik dirata-ratakan dari tiga ulangan. Angka dalam makalah ini dibulatkan dari nilai asli. RMSE, MAE, selisihnya, dan R² ditulis dengan dua desimal, kecuali R² pada uji plasebo yang ditulis dengan tiga desimal karena perbedaannya dapat lebih kecil daripada 0,01.
 
 Untuk RQ1, selisih kedua model pada setiap skema dan perubahan selisihnya didefinisikan sebagai
 
-$$
-D_s=\mathrm{RMSE}_s^{\mathrm{Ridge}}-\mathrm{RMSE}_s^{\mathrm{XGBoost}} \tag{5}
-$$
+```math
+D_s=\mathrm{RMSE}_s^{\mathrm{Ridge}}-\mathrm{RMSE}_s^{\mathrm{XGBoost}} \qquad (5)
+```
 
-$$
-\Delta=D_{\mathrm{acak}}-D_{\mathrm{antarprovinsi}} \tag{6}
-$$
+```math
+\Delta=D_{\mathrm{acak}}-D_{\mathrm{antarprovinsi}} \qquad (6)
+```
 
 Nilai $D_s$ positif berarti XGBoost lebih baik, dan $\Delta$ positif berarti keunggulannya menyusut di provinsi baru. Pada perhitungan ini, galat kuadrat setiap daerah dirata-ratakan lebih dahulu dari tiga ulangan validasi acak.
 
