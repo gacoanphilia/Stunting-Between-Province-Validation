@@ -18,7 +18,7 @@ Provinces are grouped according to the 34 provinces that existed before Papua wa
 
 ![Analysis pipeline](../gambar/pipeline_en.png)
 
-**Fig. 1.** Analysis pipeline. The data table shows 32 districts from five provinces in 2023; darker colors mean higher values, and province-level indicators have the same value within a province. Each year is analyzed separately (blue). The same districts are evaluated under random and between-province validation (orange). Imputation, standardization, tuning, and training use only the training data (green and the dashed box). Out-of-fold predictions are used in four evaluations (teal), and their uncertainty is calculated by resampling provinces (purple). The intervals in the purple panel and the random numbers in the placebo box are examples only, not results.
+**Fig. 1.** Analysis pipeline. The data panel shows 32 districts from five provinces in 2023; darker cells mean higher values, and province-level indicators have the same value for every district in a province. The same districts go through two validation schemes. In each scheme, one row is one outer fold of the 2023 data, with districts sorted by province; for random validation, the first of the three repeats is drawn. The percentages on the arrows are the share of districts used for training. The random numbers drawn for RQ4 are an illustration, not results.
 
 **Table II.** Summary of the datasets
 
