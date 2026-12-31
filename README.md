@@ -21,7 +21,7 @@ This project tests whether the evaluation of machine learning models for stuntin
 
 > **Language.** The final paper, this README, the folder documentation, the AI use log, the figure labels, and most code comments are in English. Everything else is in Indonesian. See [Why Some Parts Are in Indonesian](#why-some-parts-are-in-indonesian).
 >
-> Original title: *Validasi Antarprovinsi dan Kebocoran Data dalam Evaluasi Model Machine Learning untuk Prediksi Prevalensi Stunting Kabupaten/Kota di Indonesia*
+> Indonesian title: *Validasi Antarprovinsi dan Kebocoran Data dalam Evaluasi Model Machine Learning untuk Prediksi Prevalensi Stunting Kabupaten/Kota di Indonesia*
 
 ## Project Goal
 
@@ -75,6 +75,16 @@ RMSE is in percentage points. Numbers in brackets are 95% confidence intervals (
 - Fifteen districts have no 2023 data because their survey response rate was below 70%. Thirteen of them are in the Papua region.
 - The results are predictive, not causal, and do not apply to individual children.
 - The list of districts with lower stunting than predicted is exploratory, not a finding.
+
+## Project Timeline
+
+| Date | What happened |
+|---|---|
+| December 5, 2026 | The project analysis started, and the team first accessed the BPS data. The original topic was positive deviance: finding districts with lower stunting than predicted |
+| December 28, 2026 | The consistency test did not support that topic (p = 0.117, limit 0.05). The team changed the title and focus, fixed the protocol, and started this repository |
+| December 29, 2026 | The lecturer approved the new title, and the full `run.py` run was completed |
+
+The commit history therefore starts on December 28, 2026, and does not show the earlier work.
 
 ## Workflow
 
