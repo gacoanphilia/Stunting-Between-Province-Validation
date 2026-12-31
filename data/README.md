@@ -19,6 +19,8 @@ This folder contains the source data and the final dataset that the code builds 
 
 File names, column names, and `sumber.toml` stay in Indonesian because the code looks for them by name and the files are checked against their original versions.
 
+The final dataset is built by the code, but it is kept in `raw/` because it is the fixed input of the analysis: `scripts/preprocess.py` and the notebooks read it from there, and its MD5 value is recorded in the protocol.
+
 The following exist only on a computer that has run the code, not on GitHub:
 
 | Location | Content |

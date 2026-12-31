@@ -1,6 +1,6 @@
 # paper: Manuscript
 
-This folder contains the manuscript in two languages and the pipeline figure. The final paper is based on the English version in [`en/`](en).
+This folder contains the manuscript in two languages and the pipeline figure. The final paper is based on the English version in [`en/`](en). The report itself is a Word document that is submitted separately and is not in this repository. Its text follows `en/`.
 
 > An overview of the project and the model results is in the [main README](../README.md).
 
